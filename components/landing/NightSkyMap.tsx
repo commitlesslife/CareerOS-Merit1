@@ -21,7 +21,11 @@ const FINAL_DWELL_S = 2.2;
 
 /** Builds the comet's timeline: travel between stars, pause at each, linger at the North Star. */
 function buildTimeline(stops: StarStop[]) {
-  const segLengths = stops.slice(1).map((s, i) => Math.hypot(s.x - stops[i].x, s.y - stops[i].y));
+  // Rounded: Math.hypot's last digits differ between engines (Node vs Firefox),
+  // which would make the server HTML and the client render disagree.
+  const segLengths = stops
+    .slice(1)
+    .map((s, i) => Math.round(Math.hypot(s.x - stops[i].x, s.y - stops[i].y) * 100) / 100);
   const total = segLengths.reduce((a, b) => a + b, 0);
   const duration = DWELL_S + segLengths.length * (TRAVEL_S + DWELL_S) + FINAL_DWELL_S - DWELL_S;
 
