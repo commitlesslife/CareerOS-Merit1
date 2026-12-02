@@ -1,3 +1,5 @@
+<p align="center"><img src="public/brand/careeros-mark.svg" alt="CareerOS logo: a path leading to a marigold North Star" width="96" /></p>
+
 # CareerOS — a career GPS for Indian students
 
 **From confusion to clarity, one chapter at a time.**
@@ -205,6 +207,7 @@ npm run dev                  # http://localhost:3000
 | `GEMINI_TTS_MODELS`                           | No       | Text-to-speech fallback chain. Default: `gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts,gemini-3.1-flash-tts-preview`    |
 | `GITHUB_TOKEN`                                | No       | Raises the GitHub API rate limit for Proof of Work                                                                          |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | No       | Enables Telegram digests (create a bot with @BotFather)                                                                     |
+| `SITE_URL`                                    | No       | Public base URL (e.g. your `run.app` URL) so link previews use absolute social-card URLs                                    |
 
 ## Deploy to Google Cloud Run
 

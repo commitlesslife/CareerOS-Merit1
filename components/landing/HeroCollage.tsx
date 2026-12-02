@@ -1,5 +1,5 @@
 import { Send, ShieldCheck } from "lucide-react";
-import { RouteMap } from "./RouteMap";
+import { NightSkyMap } from "./NightSkyMap";
 
 /**
  * Field-notebook collage around the route map: a test-drive ticket, a
@@ -10,7 +10,7 @@ export function HeroCollage() {
   return (
     <div className="relative mx-auto w-full max-w-xl pt-10 pb-12">
       <div className="sm:w-[84%]">
-        <RouteMap />
+        <NightSkyMap />
       </div>
 
       <div aria-hidden="true" className="pointer-events-none hidden select-none sm:block">
