@@ -1,8 +1,10 @@
 import {
   Bot,
   Compass,
+  FileText,
   GitBranch,
   Map as MapIcon,
+  MessagesSquare,
   ShieldCheck,
   Target,
   UserCheck,
@@ -17,5 +19,7 @@ export const CHAPTER_ICONS: Record<string, LucideIcon> = {
   "/roadmap": MapIcon,
   "/proof": ShieldCheck,
   "/gap": Target,
+  "/resume": FileText,
+  "/interview": MessagesSquare,
   "/agent": Bot,
 };

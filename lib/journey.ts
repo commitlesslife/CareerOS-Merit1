@@ -1,6 +1,6 @@
 import type { StudentProfile } from "./types";
 
-/** One stop on the student's journey. The app reads as seven chapters of a story. */
+/** One stop on the student's journey. The app reads as chapters of one story. */
 export interface Chapter {
   href: string;
   label: string;
@@ -52,6 +52,20 @@ export const CHAPTERS: readonly Chapter[] = [
     shortLabel: "Gap",
     question: "Am I ready for the job?",
     isComplete: (p) => p.gapReports.length > 0,
+  },
+  {
+    href: "/resume",
+    label: "Resume Studio",
+    shortLabel: "Resume",
+    question: "How do I present myself?",
+    isComplete: (p) => Boolean(p.identityKit),
+  },
+  {
+    href: "/interview",
+    label: "Interview Coach",
+    shortLabel: "Interview",
+    question: "Can I crack the interview?",
+    isComplete: (p) => p.interviewSessions.length > 0,
   },
   {
     href: "/agent",

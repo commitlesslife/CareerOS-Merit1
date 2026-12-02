@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { DEMO_PERSONAS, EMPTY_PROFILE } from "@/lib/demo";
 import { sessionScore } from "@/lib/features/interview/records";
 import { ApplicationSchema } from "@/lib/features/tracker/records";
+import { CHAPTER_ICONS } from "@/components/shell/chapterIcons";
+import { CHAPTERS, journeyPercent } from "@/lib/journey";
 import { StudentProfileSchema } from "@/lib/schemas";
 
 describe("profile records added after launch", () => {
@@ -47,5 +49,23 @@ describe("sessionScore", () => {
 
   it("is zero for an unanswered session", () => {
     expect(sessionScore({ answers: [] })).toBe(0);
+  });
+});
+
+describe("journey chapters", () => {
+  it("includes the resume and interview chapters before Agent HQ", () => {
+    const hrefs = CHAPTERS.map((c) => c.href);
+    expect(hrefs.slice(-3)).toEqual(["/resume", "/interview", "/agent"]);
+  });
+
+  it("gives every chapter an icon in the route rail", () => {
+    for (const chapter of CHAPTERS) {
+      expect(CHAPTER_ICONS[chapter.href], chapter.href).toBeDefined();
+    }
+  });
+
+  it("counts a past mock interview towards journey progress", () => {
+    const withoutInterview = { ...DEMO_PERSONAS.arjun, interviewSessions: [] };
+    expect(journeyPercent(DEMO_PERSONAS.arjun)).toBeGreaterThan(journeyPercent(withoutInterview));
   });
 });
