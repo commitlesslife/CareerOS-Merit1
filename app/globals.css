@@ -66,6 +66,8 @@
   --font-display: var(--font-fraunces), Georgia, serif;
 
   --animate-rise: rise 0.5s ease-out both;
+  /* Movement only (no fade), for above-the-fold text so it paints immediately. */
+  --animate-lift: lift 0.5s ease-out both;
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 8s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
@@ -126,6 +128,15 @@
     to {
       opacity: 1;
       scale: 1;
+    }
+  }
+
+  @keyframes lift {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
     }
   }
 

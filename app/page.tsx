@@ -1,16 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, Languages, ShieldCheck, Sparkles } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CareerRibbon } from "@/components/landing/CareerRibbon";
 import { ChapterArt } from "@/components/landing/ChapterArt";
+import { DemoStartButton } from "@/components/landing/DemoStartButton";
 import { HeroCollage } from "@/components/landing/HeroCollage";
 import { Reveal } from "@/components/landing/Reveal";
-import { Button, LinkButton } from "@/components/ui";
-import { useProfile } from "@/lib/store";
-import type { DemoPersonaId } from "@/lib/types";
+import { LinkButton } from "@/components/ui";
 
 interface StoryChapter {
   n: string;
@@ -71,14 +67,6 @@ const STORY: StoryChapter[] = [
 ];
 
 export default function LandingPage() {
-  const router = useRouter();
-  const { loadDemo } = useProfile();
-
-  const startDemo = (persona: DemoPersonaId) => {
-    loadDemo(persona);
-    router.push(persona === "priya" ? "/test-drive" : "/agent");
-  };
-
   return (
     <div className="bg-topo paper-grain relative flex min-h-screen flex-col text-ink-100">
       <header className="border-b border-ink-800">
@@ -99,7 +87,7 @@ export default function LandingPage() {
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-14 pb-10 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
-          <div className="animate-rise">
+          <div className="animate-lift">
             <p className="font-mono text-xs tracking-[0.2em] text-marigold-600 uppercase">
               A career GPS for Indian students
             </p>
@@ -122,19 +110,13 @@ export default function LandingPage() {
                 Start my journey
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
-              <Button variant="outline" size="lg" onClick={() => startDemo("priya")}>
-                Follow Priya&apos;s story
-              </Button>
+              <DemoStartButton persona="priya">Follow Priya&apos;s story</DemoStartButton>
             </div>
             <p className="mt-4 text-sm text-ink-400">
               Or jump to{" "}
-              <button
-                type="button"
-                onClick={() => startDemo("arjun")}
-                className="cursor-pointer font-medium text-brand-300 underline decoration-marigold-400 decoration-2 underline-offset-4 hover:text-brand-200"
-              >
+              <DemoStartButton persona="arjun" appearance="inline">
                 Arjun, a 3rd-year B.Tech student
-              </button>{" "}
+              </DemoStartButton>{" "}
               · No sign-up · Your data stays in your browser
             </p>
           </div>

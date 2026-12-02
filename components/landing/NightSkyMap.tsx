@@ -76,8 +76,20 @@ const BACKGROUND_STARS = Array.from({ length: 95 }, () => ({
   x: Math.round(rand() * 520),
   y: Math.round(rand() * 460),
   r: Number((0.6 + rand() * 1.4).toFixed(2)),
-  delay: Number((rand() * 4).toFixed(2)),
-  duration: Number((2.5 + rand() * 3).toFixed(2)),
+}));
+
+/**
+ * The stars twinkle as three layers rather than 95 separate animations: each
+ * layer is its own element whose opacity the GPU can animate without
+ * repainting the sky every frame.
+ */
+const STAR_LAYERS = [
+  { delay: "0s", duration: "3.2s" },
+  { delay: "-1.1s", duration: "4.1s" },
+  { delay: "-2.3s", duration: "5.3s" },
+].map((timing, layer) => ({
+  ...timing,
+  stars: BACKGROUND_STARS.filter((_, i) => i % 3 === layer),
 }));
 
 /** Four-point sparkle path centred at (0,0). */
@@ -109,6 +121,21 @@ export function NightSkyMap() {
         aria-hidden="true"
         className="animate-shooting-star pointer-events-none absolute top-[34%] right-[-14%] h-px w-20 bg-gradient-to-l from-marigold-300 to-transparent [animation-delay:4.5s] motion-reduce:hidden"
       />
+
+      {/* Twinkling background stars, in three GPU-composited layers */}
+      {STAR_LAYERS.map((layer, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 520 460"
+          aria-hidden="true"
+          className="animate-twinkle pointer-events-none absolute inset-0 h-full w-full will-change-[opacity] motion-reduce:opacity-60"
+          style={{ animationDelay: layer.delay, animationDuration: layer.duration }}
+        >
+          {layer.stars.map((s) => (
+            <circle key={`${s.x}-${s.y}`} cx={s.x} cy={s.y} r={s.r} fill="#f8f3ea" />
+          ))}
+        </svg>
+      ))}
 
       <svg
         viewBox="0 0 520 460"
@@ -145,21 +172,6 @@ export function NightSkyMap() {
           fill="#ffffff"
           fillOpacity="0.035"
         />
-
-        {/* Twinkling background stars */}
-        <g aria-hidden="true">
-          {BACKGROUND_STARS.map((s, i) => (
-            <circle
-              key={i}
-              cx={s.x}
-              cy={s.y}
-              r={s.r}
-              fill="#f8f3ea"
-              className="animate-twinkle motion-reduce:opacity-60"
-              style={{ animationDelay: `${s.delay}s`, animationDuration: `${s.duration}s` }}
-            />
-          ))}
-        </g>
 
         {/* Faint full constellation (always visible) */}
         <path
