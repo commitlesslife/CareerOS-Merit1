@@ -10,12 +10,12 @@ const eslintConfig = defineConfig([
   {
     files: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
     rules: {
-      complexity: ["warn", 10],
-      "max-depth": ["warn", 3],
-      "max-params": ["warn", 4],
-      "max-lines-per-function": ["warn", { max: 80, skipBlankLines: true, skipComments: true }],
-      "max-lines": ["warn", { max: 250, skipBlankLines: true, skipComments: true }],
-      "no-nested-ternary": "warn",
+      complexity: ["error", 10],
+      "max-depth": ["error", 3],
+      "max-params": ["error", 4],
+      "max-lines-per-function": ["error", { max: 80, skipBlankLines: true, skipComments: true }],
+      "max-lines": ["error", { max: 250, skipBlankLines: true, skipComments: true }],
+      "no-nested-ternary": "error",
     },
   },
   // Override default ignores of eslint-config-next.
