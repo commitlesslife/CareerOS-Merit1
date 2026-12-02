@@ -18,13 +18,13 @@ export default function GapPage() {
 
   const addToRoadmap = () => {
     if (!analysis || !reportId) return;
-    const sprint = sprintToMilestones(
-      analysis.sprintWeeks,
-      analysis.targetRole,
-      analysis.missingSkills.map((m) => m.skill),
-      todayIso(),
-      (week) => newId(`m-sprint-w${week}`)
-    );
+    const sprint = sprintToMilestones({
+      sprint: analysis.sprintWeeks,
+      role: analysis.targetRole,
+      skills: analysis.missingSkills.map((m) => m.skill),
+      startDate: todayIso(),
+      makeId: (week) => newId(`m-sprint-w${week}`),
+    });
     const pending = profile.roadmap.milestones.filter((m) => m.status !== "done");
     updateProfile({
       roadmap: { milestones: applyReroute(profile.roadmap.milestones, [...pending, ...sprint]) },

@@ -115,13 +115,13 @@ describe("sprintToMilestones", () => {
   ];
 
   it("schedules one milestone per sprint week, seven days apart from the start", () => {
-    const result = sprintToMilestones(
+    const result = sprintToMilestones({
       sprint,
-      "Backend Intern",
-      ["SQL"],
-      "2026-01-01",
-      (w) => `w${w}`
-    );
+      role: "Backend Intern",
+      skills: ["SQL"],
+      startDate: "2026-01-01",
+      makeId: (w) => `w${w}`,
+    });
 
     expect(result.map((m) => [m.id, m.dueDate, m.status])).toEqual([
       ["w1", "2026-01-08", "todo"],
@@ -133,7 +133,13 @@ describe("sprintToMilestones", () => {
   it("limits attached skills to five", () => {
     const skills = ["a", "b", "c", "d", "e", "f", "g"];
 
-    const [first] = sprintToMilestones(sprint, "Role", skills, "2026-01-01", String);
+    const [first] = sprintToMilestones({
+      sprint,
+      role: "Role",
+      skills,
+      startDate: "2026-01-01",
+      makeId: String,
+    });
 
     expect(first.skills).toEqual(["a", "b", "c", "d", "e"]);
   });

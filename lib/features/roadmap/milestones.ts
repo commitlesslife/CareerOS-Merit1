@@ -63,14 +63,18 @@ export interface SprintWeek {
   deliverable: string;
 }
 
+/** What a gap-report sprint needs to become roadmap milestones. */
+export interface SprintPlan {
+  sprint: SprintWeek[];
+  role: string;
+  skills: string[];
+  startDate: string;
+  makeId: (week: number) => string;
+}
+
 /** Converts a gap-report sprint into weekly roadmap milestones starting from `startDate`. */
-export function sprintToMilestones(
-  sprint: SprintWeek[],
-  role: string,
-  skills: string[],
-  startDate: string,
-  makeId: (week: number) => string
-): Milestone[] {
+export function sprintToMilestones(plan: SprintPlan): Milestone[] {
+  const { sprint, role, skills, startDate, makeId } = plan;
   return sprint.map((w) => ({
     id: makeId(w.week),
     title: `${role} sprint · Week ${w.week}: ${w.focus} — ${w.deliverable}`.slice(0, 500),
