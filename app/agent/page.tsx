@@ -13,12 +13,16 @@ import { useAgentCycle } from "@/components/agent/useAgentCycle";
 import { useAgentDecisions } from "@/components/agent/useAgentDecisions";
 import { AppShell } from "@/components/AppShell";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ApplicationTracker } from "@/components/tracker/ApplicationTracker";
+import { useApplications } from "@/components/tracker/useApplications";
+import { fromOpportunity } from "@/lib/features/tracker/pipeline";
 import { useProfile } from "@/lib/store";
 
 export default function AgentPage() {
   const { profile, setProfile } = useProfile();
   const cycle = useAgentCycle();
   const actions = useAgentDecisions();
+  const tracker = useApplications();
 
   return (
     <AppShell
@@ -44,7 +48,12 @@ export default function AgentPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-2">
-            <OpportunityRadarCard opportunities={profile.opportunities} />
+            <OpportunityRadarCard
+              opportunities={profile.opportunities}
+              trackedIds={tracker.trackedIds}
+              onTrack={(o) => tracker.add(fromOpportunity(o, new Date().toISOString()))}
+            />
+            <ApplicationTracker tracker={tracker} />
             <TelegramAlertsCard
               chatId={profile.telegramChatId}
               onLinked={actions.linkTelegram}

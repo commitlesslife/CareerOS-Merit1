@@ -68,10 +68,15 @@ export function withStatus(
   return apps.map((a) => (a.id === id ? { ...a, status, updatedAt: now } : a));
 }
 
+/** The tracker id for a Scout opportunity, so "already tracked" checks match what was created. */
+export function trackingId(opp: Pick<Opportunity, "id">): string {
+  return `app-${opp.id}`.slice(0, 80);
+}
+
 /** Turns an opportunity the Scout found into a tracked application. */
 export function fromOpportunity(opp: Opportunity, now: string): Application {
   return {
-    id: `app-${opp.id}`.slice(0, 80),
+    id: trackingId(opp),
     title: opp.title.slice(0, 120),
     organisation: "",
     kind: opp.type,

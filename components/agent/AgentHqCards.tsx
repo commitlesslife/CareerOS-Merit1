@@ -1,18 +1,12 @@
 import { AgentActivityFeed } from "@/components/AgentActivityFeed";
 import { AgentChat } from "@/components/agent/AgentChat";
 import { ApprovalsPanel } from "@/components/agent/ApprovalsPanel";
-import { OpportunityList } from "@/components/agent/OpportunityList";
+import { OpportunityList, type OpportunityListProps } from "@/components/agent/OpportunityList";
 import { TelegramConnect } from "@/components/agent/TelegramConnect";
 import { WeeklyPlanCard } from "@/components/agent/WeeklyPlanCard";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 import { SPEECH_LANG } from "@/lib/language";
-import type {
-  AgentEvent,
-  Opportunity,
-  PendingApproval,
-  StudentProfile,
-  WeeklyPlan,
-} from "@/lib/types";
+import type { AgentEvent, PendingApproval, StudentProfile, WeeklyPlan } from "@/lib/types";
 
 /** Pending agent proposals that wait for the student's approve / decline decision. */
 export function ApprovalsCard({
@@ -86,7 +80,7 @@ export function AskAgentCard({
 }
 
 /** Explainable opportunity matches found by the Scout. */
-export function OpportunityRadarCard({ opportunities }: { opportunities: Opportunity[] }) {
+export function OpportunityRadarCard({ opportunities, trackedIds, onTrack }: OpportunityListProps) {
   return (
     <Card>
       <CardHeader>
@@ -96,7 +90,7 @@ export function OpportunityRadarCard({ opportunities }: { opportunities: Opportu
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <OpportunityList opportunities={opportunities} />
+        <OpportunityList opportunities={opportunities} trackedIds={trackedIds} onTrack={onTrack} />
       </CardContent>
     </Card>
   );
