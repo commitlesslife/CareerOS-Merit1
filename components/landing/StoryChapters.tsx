@@ -59,6 +59,24 @@ const STORY: StoryChapter[] = [
     href: "/gap",
     tag: "Dream Job Gap Compiler",
   },
+  {
+    n: "06",
+    question: "How do I present myself?",
+    title: "Her resume tells the truth, and it is still impressive.",
+    story:
+      "The Advocate writes her resume, LinkedIn headline and a 30-second pitch only from work she has actually done. Verified skills carry a check mark.",
+    href: "/resume",
+    tag: "Resume Studio",
+  },
+  {
+    n: "07",
+    question: "Can I crack the interview?",
+    title: "She rehearses the interview before it counts.",
+    story:
+      "The Coach asks five questions pitched at her level, listens to her spoken answers, scores each one and shows her a stronger version to try again.",
+    href: "/interview",
+    tag: "Interview Coach",
+  },
 ];
 
 function ChapterItem({ chapter }: { chapter: StoryChapter }) {
@@ -100,7 +118,7 @@ function ChapterItem({ chapter }: { chapter: StoryChapter }) {
   );
 }
 
-/** Landing-page story section: the five product chapters as a dashed timeline. */
+/** Landing-page story section: the product chapters as a dashed timeline. */
 export function StoryChapters() {
   return (
     <section aria-labelledby="story-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">

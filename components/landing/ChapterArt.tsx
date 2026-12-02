@@ -1,4 +1,4 @@
-/** Hand-drawn style line illustrations for the five story chapters (decorative). */
+/** Hand-drawn style line illustrations for the story chapters (decorative). */
 
 const stroke = "stroke-ink-300";
 const common = {
@@ -159,15 +159,61 @@ function GapArt() {
   );
 }
 
+function ResumeArt() {
+  return (
+    <>
+      <rect
+        x="34"
+        y="8"
+        width="84"
+        height="104"
+        rx="6"
+        className="fill-surface stroke-ink-300"
+        strokeWidth="2"
+      />
+      <circle cx="54" cy="30" r="9" className="fill-marigold-300" />
+      <path d="M70 26 h34 M70 34 h22" className={stroke} {...common} />
+      <path d="M46 56 h60 M46 68 h52 M46 80 h56 M46 92 h40" className={stroke} {...common} />
+      <g transform="translate(134 84) rotate(10)">
+        <circle r="18" className="fill-paper stroke-brand-400" strokeWidth="3" />
+        <path d="M-6 0 l4 5 l8 -9" className="stroke-brand-400" {...common} strokeWidth={3} />
+      </g>
+    </>
+  );
+}
+
+function InterviewArt() {
+  return (
+    <>
+      <path
+        d="M16 20 h78 a8 8 0 0 1 8 8 v30 a8 8 0 0 1 -8 8 h-52 l-14 12 v-12 h-12 a8 8 0 0 1 -8 -8 v-30 a8 8 0 0 1 8 -8 z"
+        className="fill-surface stroke-ink-300"
+        strokeWidth="2"
+      />
+      <path d="M28 36 h56 M28 48 h40" className={stroke} {...common} />
+      <path
+        d="M164 56 h-62 a8 8 0 0 0 -8 8 v26 a8 8 0 0 0 8 8 h40 l12 10 v-10 h10 a8 8 0 0 0 8 -8 v-26 a8 8 0 0 0 -8 -8 z"
+        className="fill-brand-500/20 stroke-brand-400"
+        strokeWidth="2"
+      />
+      <text x="114" y="84" fontSize="13" className="fill-brand-300 font-mono">
+        8/10
+      </text>
+    </>
+  );
+}
+
 const ART: Record<string, () => React.JSX.Element> = {
   "01": TestDriveArt,
   "02": FuturesArt,
   "03": RouteArt,
   "04": ProofArt,
   "05": GapArt,
+  "06": ResumeArt,
+  "07": InterviewArt,
 };
 
-/** Renders the illustration for a chapter number ("01"–"05"). */
+/** Renders the illustration for a chapter number ("01"–"07"). */
 export function ChapterArt({ chapter }: { chapter: string }) {
   const Art = ART[chapter];
   if (!Art) return null;
