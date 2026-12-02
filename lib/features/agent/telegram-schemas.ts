@@ -1,0 +1,25 @@
+import { z } from "zod";
+
+/** Telegram chat ids are (possibly negative) integers. */
+export const TELEGRAM_CHAT_ID_PATTERN = /^-?\d{1,20}$/;
+/** Link codes the app generates for `/start <code>` deep links. */
+export const TELEGRAM_LINK_CODE_PATTERN = /^[A-Za-z0-9]{6,32}$/;
+
+/** Request body for POST /api/telegram. */
+export const TelegramRequestSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("config") }),
+  z.object({ action: z.literal("link"), code: z.string().regex(TELEGRAM_LINK_CODE_PATTERN) }),
+  z.object({ action: z.literal("test"), chatId: z.string().regex(TELEGRAM_CHAT_ID_PATTERN) }),
+]);
+
+export type TelegramRequest = z.infer<typeof TelegramRequestSchema>;
+
+export type TelegramResponse =
+  | { ok: true; kind: "config"; enabled: boolean; botUsername: string | null }
+  | { ok: true; kind: "link"; chatId: string | null }
+  | { ok: true; kind: "test"; sent: boolean };
+
+/** Generates a random link code for the `/start <code>` deep link. */
+export function createLinkCode(): string {
+  return crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+}
