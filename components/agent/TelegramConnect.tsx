@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { BellRing, Send } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 import { Alert, Badge, Button } from "@/components/ui";
 import { postJson } from "@/lib/client/http";
 import { useApiAction } from "@/lib/client/useApiAction";
@@ -18,6 +19,10 @@ export interface TelegramConnectProps {
 }
 
 type Config = { enabled: boolean; botUsername: string | null } | null;
+
+/** How often, and for how long, we quietly check whether the /start message has arrived. */
+const LINK_POLL_MS = 4_000;
+const LINK_POLL_MAX_TRIES = 45;
 
 /** Links the student's Telegram so the Advocate can send weekly digests. */
 export function TelegramConnect({ chatId, onLinked, onUnlink }: TelegramConnectProps) {
@@ -36,6 +41,40 @@ export function TelegramConnect({ chatId, onLinked, onUnlink }: TelegramConnectP
       .catch(() => setConfig({ enabled: false, botUsername: null }));
     return () => controller.abort();
   }, []);
+
+  const handleLinked = useEffectEvent((linkedChatId: string) => {
+    setCode(null);
+    setNotice(null);
+    onLinked(linkedChatId);
+  });
+
+  // While a link code is showing, watch for the /start message so scanning the
+  // QR on a phone connects without touching the laptop.
+  useEffect(() => {
+    if (!code || chatId) return;
+    const controller = new AbortController();
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      if (++tries > LINK_POLL_MAX_TRIES) {
+        window.clearInterval(timer);
+        return;
+      }
+      postJson<TelegramResponse>("/api/telegram", { action: "link", code }, controller.signal)
+        .then((res) => {
+          if (res.kind === "link" && res.chatId) {
+            window.clearInterval(timer);
+            handleLinked(res.chatId);
+          }
+        })
+        .catch(() => {
+          // Silent: the manual "I've tapped Start" button still works.
+        });
+    }, LINK_POLL_MS);
+    return () => {
+      window.clearInterval(timer);
+      controller.abort();
+    };
+  }, [code, chatId]);
 
   if (!config) return <p className="text-sm text-ink-400">Checking Telegram…</p>;
   if (!config.enabled || !config.botUsername) {
@@ -119,6 +158,22 @@ export function TelegramConnect({ chatId, onLinked, onUnlink }: TelegramConnectP
               <span className="sr-only"> (opens in new tab)</span>
             </a>{" "}
             and tap <strong>Start</strong>.
+            <figure className="mt-3 flex items-center gap-4">
+              <QRCodeSVG
+                value={deepLink}
+                size={168}
+                level="M"
+                marginSize={2}
+                bgColor="#ffffff"
+                fgColor="#141a1f"
+                title={`QR code that opens @${config.botUsername} in Telegram`}
+                className="shrink-0 rounded-xl ring-1 ring-ink-800"
+              />
+              <figcaption className="text-xs text-ink-300">
+                Or scan with any phone camera — it opens the bot with your link code. This page
+                connects by itself once you tap Start.
+              </figcaption>
+            </figure>
           </li>
           <li>
             <Button size="sm" variant="secondary" onClick={checkLink} disabled={api.loading}>

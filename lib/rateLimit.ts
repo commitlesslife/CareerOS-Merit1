@@ -80,8 +80,14 @@ export const aiRateLimiter = createRateLimiter({
   maxRequests: 30,
 });
 
-/** Stricter limit for audio generation, which is slower and costlier. */
+/** Separate budget for read-aloud, which fetches one request per audio chunk. */
 export const speechRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 40,
+});
+
+/** Separate budget for Telegram, so link polling never eats into the AI budget. */
+export const telegramRateLimiter = createRateLimiter({
   windowMs: 60_000,
   maxRequests: 40,
 });
