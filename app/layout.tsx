@@ -21,9 +21,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Absolute base for link previews: SITE_URL, else Vercel's production domain, else local dev. */
+function siteUrl(): string {
+  if (process.env.SITE_URL) return process.env.SITE_URL;
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercelHost ? `https://${vercelHost}` : "http://localhost:3000";
+}
+
 export const metadata: Metadata = {
-  // Absolute base for the Open Graph image; set SITE_URL to the deployed URL.
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: "CareerOS@Merit — Your Career GPS",
   description:
     "AI-native Career GPS for Indian students: Career Test Drives, Parallel Futures, Proof-of-Work viva, and autonomous Career Agents.",
