@@ -1,0 +1,185 @@
+[
+  {
+    "id": "exam-jee",
+    "title": "JEE Main",
+    "description": "National engineering entrance exam conducted by NTA for NITs, IIITs and other centrally funded technical institutions, and the qualifier for JEE Advanced; tests Physics, Chemistry, and Mathematics.",
+    "eligibility": "Class 12 / Intermediate with MPC (75% aggregate, 65% for SC/ST, or top 20 percentile in the board for NIT/IIIT admission).",
+    "tags": [
+      "exam",
+      "intermediate",
+      "engineering",
+      "mpc",
+      "maths",
+      "physics",
+      "chemistry",
+      "nit",
+      "iiit",
+      "btech",
+      "jee"
+    ],
+    "deadline": "Rolling",
+    "link": "https://jeemain.nta.nic.in/"
+  },
+  {
+    "id": "exam-jee-advanced",
+    "title": "JEE Advanced",
+    "description": "Entrance exam for admission to the Indian Institutes of Technology (IITs), open to top JEE Main qualifiers and organised by a different IIT each year.",
+    "eligibility": "Qualify JEE Main in the top cut-off rank list and meet age and attempt limits, with Class 12 / Intermediate in MPC.",
+    "tags": [
+      "exam",
+      "intermediate",
+      "engineering",
+      "mpc",
+      "maths",
+      "physics",
+      "chemistry",
+      "iit",
+      "btech",
+      "jee"
+    ],
+    "deadline": "Rolling",
+    "link": "https://jeeadv.ac.in/"
+  },
+  {
+    "id": "exam-neet",
+    "title": "NEET UG",
+    "description": "Single national medical entrance exam for MBBS, BDS, AYUSH, and AIIMS/JIPMER seats across India, conducted by NTA.",
+    "eligibility": "Class 12 / Intermediate with BiPC (Physics, Chemistry, Biology/Biotechnology) and minimum 17 years of age.",
+    "tags": ["exam", "intermediate", "medicine", "mbbs", "bipc", "biology", "doctor"],
+    "deadline": "Rolling",
+    "link": "https://neet.nta.nic.in/"
+  },
+  {
+    "id": "exam-ts-eapcet",
+    "title": "TS EAPCET (formerly TS EAMCET)",
+    "description": "Telangana state common entrance test for B.Tech/B.E., B.Pharmacy, agriculture and allied degree programmes; the Engineering stream uses MPC and the Agriculture and Pharmacy stream uses BiPC.",
+    "eligibility": "Class 12 / Intermediate with MPC (Engineering) or BiPC (Agriculture and Pharmacy), with Telangana local or non-local status rules.",
+    "tags": [
+      "exam",
+      "intermediate",
+      "engineering",
+      "pharmacy",
+      "mpc",
+      "bipc",
+      "maths",
+      "biology",
+      "telangana",
+      "eamcet",
+      "eapcet"
+    ],
+    "deadline": "Rolling",
+    "link": "https://eapcet.tgche.ac.in/"
+  },
+  {
+    "id": "exam-eamcet-clat-nift",
+    "title": "TS EAMCET / CLAT / NIFT Entrance",
+    "description": "Overview of three common post-12th entrance routes: Telangana engineering and pharmacy (TS EAPCET), national law (CLAT), and design (NIFT).",
+    "eligibility": "Class 12 / Intermediate in relevant stream (MPC/BiPC for EAPCET; any stream for CLAT and NIFT B.Des).",
+    "tags": [
+      "exam",
+      "intermediate",
+      "telangana",
+      "hyderabad",
+      "law",
+      "clat",
+      "design",
+      "nift",
+      "eamcet",
+      "eapcet"
+    ],
+    "deadline": "Rolling",
+    "link": "https://eapcet.tgche.ac.in/"
+  },
+  {
+    "id": "exam-clat",
+    "title": "CLAT UG",
+    "description": "Common Law Admission Test for five-year integrated LLB programmes at the National Law Universities, conducted by the Consortium of NLUs.",
+    "eligibility": "Class 12 / Intermediate in any stream (or appearing), with minimum marks set by the Consortium (45% general).",
+    "tags": [
+      "exam",
+      "intermediate",
+      "law",
+      "clat",
+      "nlu",
+      "llb",
+      "humanities",
+      "commerce",
+      "reasoning"
+    ],
+    "deadline": "Rolling",
+    "link": "https://consortiumofnlus.ac.in/"
+  },
+  {
+    "id": "exam-cuet-ug",
+    "title": "CUET UG",
+    "description": "Common University Entrance Test conducted by NTA for undergraduate admission to central, state, and participating universities across disciplines.",
+    "eligibility": "Class 12 / Intermediate pass or appearing; subject eligibility depends on the university and programme.",
+    "tags": [
+      "exam",
+      "intermediate",
+      "cuet",
+      "university",
+      "arts",
+      "science",
+      "commerce",
+      "humanities",
+      "nta"
+    ],
+    "deadline": "Rolling",
+    "link": "https://cuet.nta.nic.in/"
+  },
+  {
+    "id": "exam-nid-dat",
+    "title": "NID DAT (Design Aptitude Test)",
+    "description": "Entrance test for B.Des programmes at the National Institute of Design, with a prelims followed by a studio test and interview.",
+    "eligibility": "Class 12 / Intermediate in any stream.",
+    "tags": ["exam", "intermediate", "design", "nid", "bdes", "drawing", "creativity"],
+    "deadline": "Rolling",
+    "link": "https://admissions.nid.edu/"
+  },
+  {
+    "id": "exam-uceed",
+    "title": "UCEED",
+    "description": "Undergraduate Common Entrance Exam for Design, conducted by IIT Bombay for B.Des programmes at participating IITs and IIITDM Jabalpur.",
+    "eligibility": "Class 12 / Intermediate in any stream (or appearing) with age and attempt limits as per the brochure.",
+    "tags": ["exam", "intermediate", "design", "uceed", "iit", "bdes", "drawing", "creativity"],
+    "deadline": "Rolling",
+    "link": "https://www.uceed.iitb.ac.in/"
+  },
+  {
+    "id": "exam-nift",
+    "title": "NIFT Entrance Exam",
+    "description": "Entrance exam for B.Des and B.FTech programmes at the National Institute of Fashion Technology campuses, including a written test and situation test or group discussion.",
+    "eligibility": "Class 12 / Intermediate; any stream for B.Des, while B.FTech requires Mathematics, Physics and Chemistry.",
+    "tags": ["exam", "intermediate", "design", "nift", "fashion", "bdes", "creativity"],
+    "deadline": "Rolling",
+    "link": "https://www.nift.ac.in/"
+  },
+  {
+    "id": "exam-ca-foundation",
+    "title": "CA Foundation",
+    "description": "First level of the Chartered Accountancy course run by ICAI, testing accounting, business law, quantitative aptitude, and business economics.",
+    "eligibility": "Class 10 pass to register with ICAI; Class 12 appearing or passed to sit the Foundation exam.",
+    "tags": ["exam", "class10", "intermediate", "commerce", "ca", "accounting", "finance", "icai"],
+    "deadline": "Rolling",
+    "link": "https://www.icai.org/"
+  },
+  {
+    "id": "exam-ts-polycet",
+    "title": "TS POLYCET",
+    "description": "Telangana state common entrance test for admission to diploma (polytechnic) programmes in engineering, agriculture and related branches after Class 10.",
+    "eligibility": "Class 10 pass (or appearing) with Mathematics, Physical Science and Biological Science.",
+    "tags": [
+      "exam",
+      "class10",
+      "polytechnic",
+      "diploma",
+      "polycet",
+      "engineering",
+      "maths",
+      "telangana"
+    ],
+    "deadline": "Rolling",
+    "link": "https://polycet.sbtet.telangana.gov.in/"
+  }
+]

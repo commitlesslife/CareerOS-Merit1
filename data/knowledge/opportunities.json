@@ -1,0 +1,257 @@
+[
+  {
+    "id": "opp-nsp-scholarship",
+    "title": "National Scholarship Portal (NSP) — Central & State Schemes",
+    "description": "Unified Government of India portal for Pre-Matric, Post-Matric, and Merit-cum-Means scholarships for school, Intermediate, and college students.",
+    "eligibility": "Indian students meeting family income and academic merit criteria for the specific scheme.",
+    "tags": ["scholarship", "nsp", "class10", "intermediate", "undergrad", "funding", "india"],
+    "deadline": "Rolling",
+    "link": "https://scholarships.gov.in/"
+  },
+  {
+    "id": "opp-telangana-epass",
+    "title": "Telangana ePASS Scholarships",
+    "description": "Telangana government portal for post-matric scholarships and fee reimbursement for eligible SC, ST, BC, EBC, minority, and disabled students.",
+    "eligibility": "Telangana students in eligible categories within the family income limits of the scheme.",
+    "tags": ["scholarship", "class10", "intermediate", "undergrad", "telangana", "funding"],
+    "deadline": "Rolling",
+    "link": "https://telanganaepass.cgg.gov.in/"
+  },
+  {
+    "id": "opp-inspire-she",
+    "title": "INSPIRE Scholarship for Higher Education (SHE)",
+    "description": "Department of Science and Technology scheme that supports students pursuing natural and basic sciences at B.Sc and integrated M.Sc level.",
+    "eligibility": "Students in the top percentile of their Class 12 board or with qualifying entrance ranks, enrolled in a basic or natural science course.",
+    "tags": [
+      "scholarship",
+      "intermediate",
+      "undergrad",
+      "science",
+      "research",
+      "biology",
+      "maths",
+      "funding"
+    ],
+    "deadline": "Rolling",
+    "link": "https://online-inspire.gov.in/"
+  },
+  {
+    "id": "opp-hbcse-olympiads",
+    "title": "Science and Maths Olympiads (HBCSE)",
+    "description": "Indian National Olympiads in Mathematics, Physics, Chemistry, Biology, Astronomy, and Informatics coordinated by HBCSE-TIFR, leading to selection camps for international olympiads.",
+    "eligibility": "Students of Class 8 to 12 as specified for each subject olympiad, usually via a first-stage exam.",
+    "tags": [
+      "hackathon",
+      "olympiad",
+      "class10",
+      "intermediate",
+      "maths",
+      "physics",
+      "chemistry",
+      "biology",
+      "coding",
+      "research"
+    ],
+    "deadline": "Rolling",
+    "link": "https://olympiads.hbcse.tifr.res.in/"
+  },
+  {
+    "id": "opp-atl-marathon",
+    "title": "ATL Marathon (Atal Innovation Mission)",
+    "description": "Annual innovation challenge by Atal Innovation Mission where school students build prototypes to solve problems, mainly through Atal Tinkering Labs.",
+    "eligibility": "Students of Class 6 to 12, typically from schools with an Atal Tinkering Lab.",
+    "tags": [
+      "hackathon",
+      "class10",
+      "intermediate",
+      "innovation",
+      "prototype",
+      "robotics",
+      "coding",
+      "india"
+    ],
+    "deadline": "Rolling",
+    "link": "https://aim.gov.in/"
+  },
+  {
+    "id": "opp-sih-hackathon",
+    "title": "Smart India Hackathon (SIH) — Software & Hardware Edition",
+    "description": "Nationwide innovation competition by the Ministry of Education Innovation Cell where student teams solve real ministry and industry problem statements.",
+    "eligibility": "College students (B.Tech / Undergraduate / Postgraduate) forming 6-member teams with campus SPOC nomination.",
+    "tags": ["hackathon", "undergrad", "btech", "india", "coding", "team", "innovation"],
+    "deadline": "Rolling",
+    "link": "https://www.sih.gov.in/"
+  },
+  {
+    "id": "opp-gsoc",
+    "title": "Google Summer of Code",
+    "description": "Global programme where contributors work on open-source projects with mentoring organisations and receive a stipend from Google for completed work.",
+    "eligibility": "Adults aged 18 or older who are new or beginner contributors to open source, as per the programme rules.",
+    "tags": [
+      "internship",
+      "undergrad",
+      "graduate",
+      "open-source",
+      "coding",
+      "python",
+      "github",
+      "remote"
+    ],
+    "deadline": "Rolling",
+    "link": "https://summerofcode.withgoogle.com/"
+  },
+  {
+    "id": "opp-mlh-hackathons",
+    "title": "Major League Hacking (MLH) Hackathons",
+    "description": "Student hackathon league listing in-person and virtual hackathons across India and worldwide for building projects over a weekend.",
+    "eligibility": "Student status or age rules depend on each hackathon; most welcome beginners.",
+    "tags": ["hackathon", "undergrad", "coding", "react", "python", "ai", "team", "remote"],
+    "deadline": "Rolling",
+    "link": "https://www.mlh.com/"
+  },
+  {
+    "id": "opp-microsoft-lsa",
+    "title": "Microsoft Learn Student Ambassadors",
+    "description": "Microsoft community programme where student leaders learn technology, run workshops, and build projects on campus.",
+    "eligibility": "University students aged 16 or older with interest in technology, per the programme rules.",
+    "tags": ["fellowship", "undergrad", "coding", "ai", "cloud", "community", "leadership"],
+    "deadline": "Rolling",
+    "link": "https://mvp.microsoft.com/studentambassadors"
+  },
+  {
+    "id": "opp-google-student-careers",
+    "title": "Google Student Careers (Internships)",
+    "description": "Google student hiring page listing internship and student programmes for engineering and other roles.",
+    "eligibility": "Eligibility varies by role and typically requires current enrolment in a degree programme.",
+    "tags": ["internship", "undergrad", "graduate", "coding", "software", "ai", "google"],
+    "deadline": "Rolling",
+    "link": "https://careers.google.com/students/"
+  },
+  {
+    "id": "opp-internshala",
+    "title": "Internshala Internships",
+    "description": "Online platform listing internships in technology, design, marketing, finance, law, and other fields across India, including remote roles.",
+    "eligibility": "College students and recent graduates; individual employers set their own criteria.",
+    "tags": [
+      "internship",
+      "undergrad",
+      "graduate",
+      "design",
+      "commerce",
+      "marketing",
+      "coding",
+      "remote"
+    ],
+    "deadline": "Rolling",
+    "link": "https://internshala.com/"
+  },
+  {
+    "id": "opp-aicte-internship",
+    "title": "AICTE Internship Portal",
+    "description": "AICTE-run portal for students in AICTE-approved institutions to find and apply for internships with industry and government organisations.",
+    "eligibility": "Students enrolled in AICTE-approved institutions; each internship lists its own criteria.",
+    "tags": ["internship", "undergrad", "btech", "diploma", "india", "coding"],
+    "deadline": "Rolling",
+    "link": "https://internship.aicte-india.org/"
+  },
+  {
+    "id": "opp-reliance-ug",
+    "title": "Reliance Foundation Undergraduate Scholarships",
+    "description": "Merit-and-need-based scholarships for first-year undergraduate students from across India, with additional support through mentoring.",
+    "eligibility": "Indian students entering a full-time undergraduate degree who meet the academic and income criteria published each year.",
+    "tags": ["scholarship", "undergrad", "funding", "india", "engineering", "science"],
+    "deadline": "Rolling",
+    "link": "https://www.reliancefoundation.org/"
+  },
+  {
+    "id": "opp-iasc-summer-fellowship",
+    "title": "IAS-INSA-NASI Summer Research Fellowship",
+    "description": "Joint fellowship of the three national science academies that places students in research labs and institutes for about two months of summer research.",
+    "eligibility": "Students of B.Sc, B.Tech, M.Sc, or similar programmes with good academic records, as specified in the annual call.",
+    "tags": [
+      "fellowship",
+      "undergrad",
+      "research",
+      "science",
+      "biology",
+      "maths",
+      "physics",
+      "chemistry",
+      "india"
+    ],
+    "deadline": "Rolling",
+    "link": "https://insaindia.res.in/"
+  },
+  {
+    "id": "opp-kaggle-competitions",
+    "title": "Kaggle Competitions",
+    "description": "Online platform hosting machine-learning and data-science competitions with public datasets, notebooks, and leaderboards.",
+    "eligibility": "Open to anyone with a free Kaggle account; individual competitions set their own rules.",
+    "tags": ["hackathon", "undergrad", "graduate", "ai", "ml", "python", "data-science", "remote"],
+    "deadline": "Rolling",
+    "link": "https://www.kaggle.com/"
+  },
+  {
+    "id": "opp-unstop-competitions",
+    "title": "Unstop Competitions & Hackathons",
+    "description": "Platform listing college competitions, hackathons, case challenges, quizzes, and design contests, including those for commerce, design, and law students.",
+    "eligibility": "Open to students; each competition lists its own eligibility.",
+    "tags": ["hackathon", "undergrad", "coding", "design", "commerce", "law", "case-study", "team"],
+    "deadline": "Rolling",
+    "link": "https://unstop.com/"
+  },
+  {
+    "id": "opp-startup-sde-intern",
+    "title": "Product Startup SDE Summer/Winter Internship Track",
+    "description": "Internships at Bengaluru and Hyderabad SaaS and AI startups, listed on startup job boards, that prioritise GitHub proof-of-work.",
+    "eligibility": "2nd/3rd/4th year undergrads with deployed full-stack or backend projects.",
+    "tags": [
+      "internship",
+      "undergrad",
+      "sde",
+      "startup",
+      "hyderabad",
+      "bengaluru",
+      "react",
+      "python"
+    ],
+    "deadline": "Rolling",
+    "link": "https://wellfound.com/"
+  },
+  {
+    "id": "opp-apprenticeship-india",
+    "title": "Apprenticeship India Portal",
+    "description": "Government portal where ITI, diploma, and degree students find apprenticeship opportunities with employers across trades and sectors.",
+    "eligibility": "Students and graduates meeting the apprenticeship norms for the trade or sector chosen.",
+    "tags": [
+      "internship",
+      "class10",
+      "intermediate",
+      "undergrad",
+      "iti",
+      "vocational",
+      "diploma",
+      "india"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.apprenticeshipindia.gov.in/"
+  },
+  {
+    "id": "opp-clat-ug-application",
+    "title": "CLAT UG Application (National Law Universities)",
+    "description": "Annual application cycle for five-year integrated law programmes at National Law Universities, run by the Consortium of NLUs.",
+    "eligibility": "Class 12 / Intermediate students in any stream, as per the Consortium of NLUs.",
+    "tags": ["exam", "intermediate", "law", "clat", "humanities", "commerce", "reasoning"],
+    "deadline": "Rolling",
+    "link": "https://consortiumofnlus.ac.in/"
+  },
+  {
+    "id": "opp-nid-dat-application",
+    "title": "NID B.Des Admission (DAT)",
+    "description": "Annual admission cycle for the B.Des programme at the National Institute of Design through the Design Aptitude Test.",
+    "eligibility": "Class 12 / Intermediate students in any stream.",
+    "tags": ["exam", "intermediate", "design", "drawing", "creativity", "bdes"],
+    "deadline": "Rolling",
+    "link": "https://admissions.nid.edu/"
+  }
+]

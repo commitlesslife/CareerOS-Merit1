@@ -1,0 +1,124 @@
+[
+  {
+    "id": "career-sde",
+    "title": "Software Development Engineer (Product Startup)",
+    "description": "Build and ship web, backend, and AI-powered products in fast-moving Indian startups. Strong GitHub proof-of-work and DSA fundamentals matter more than college tier.",
+    "eligibility": "B.Tech / B.Sc CS / self-taught with verifiable projects, TypeScript/Python/Go, and system fundamentals.",
+    "tags": ["career", "software", "sde", "startup", "coding", "react", "python", "btech", "tier3"],
+    "deadline": "Rolling",
+    "link": "https://roadmap.sh/"
+  },
+  {
+    "id": "career-physician",
+    "title": "Clinical Physician / Surgeon (MBBS -> MD/MS)",
+    "description": "Diagnose and treat patients in hospitals or clinics. Requires 5.5 years MBBS (including internship) plus 3 years PG specialization for most consultants.",
+    "eligibility": "BiPC in Class 12 + NEET UG qualification.",
+    "tags": ["career", "medicine", "mbbs", "doctor", "biology", "clinical"],
+    "deadline": "Rolling",
+    "link": "https://www.nmc.org.in/"
+  },
+  {
+    "id": "career-biomed-design",
+    "title": "Medical Illustrator & Healthcare UX Designer",
+    "description": "Combine biology, anatomy, and visual design to craft surgical diagrams, patient-education tools, and clinical software interfaces.",
+    "eligibility": "B.Des (NID/NIFT/IIT) or Life Sciences degree + visual portfolio.",
+    "tags": ["career", "biology", "drawing", "design", "ux", "illustration", "nift"],
+    "deadline": "Rolling",
+    "link": "https://admissions.nid.edu/"
+  },
+  {
+    "id": "career-data-scientist",
+    "title": "Data Scientist",
+    "description": "Analyse data and build statistical and machine-learning models to answer business and research questions, working with Python, SQL, and visualisation tools.",
+    "eligibility": "B.Tech/B.Sc in CS, Statistics, Maths or a related field, plus a portfolio of data projects.",
+    "tags": [
+      "career",
+      "data",
+      "data-science",
+      "python",
+      "ai",
+      "ml",
+      "statistics",
+      "maths",
+      "coding",
+      "btech"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.kaggle.com/"
+  },
+  {
+    "id": "career-ux-designer",
+    "title": "UX Designer",
+    "description": "Research users and design usable, accessible digital products through wireframes, prototypes, and usability testing.",
+    "eligibility": "Design, engineering, or any degree with a portfolio; B.Des routes include NID DAT and UCEED.",
+    "tags": ["career", "design", "ux", "ui", "figma", "research", "creativity", "bdes"],
+    "deadline": "Rolling",
+    "link": "https://www.nid.edu/"
+  },
+  {
+    "id": "career-chartered-accountant",
+    "title": "Chartered Accountant (CA)",
+    "description": "Provide auditing, taxation, accounting, and financial advisory services; qualification is awarded by ICAI after Foundation, Intermediate, Final, and articleship training.",
+    "eligibility": "Register with ICAI after Class 10 or 12 and clear the CA Foundation, Intermediate, and Final exams.",
+    "tags": ["career", "commerce", "ca", "accounting", "finance", "audit", "tax", "icai"],
+    "deadline": "Rolling",
+    "link": "https://www.icai.org/"
+  },
+  {
+    "id": "career-lawyer",
+    "title": "Lawyer / Advocate",
+    "description": "Advise and represent clients in courts, tribunals, or corporate legal teams; enrolment with a State Bar Council is required to practise.",
+    "eligibility": "Five-year integrated LLB after Class 12 (for example through CLAT) or LLB after a graduate degree, then Bar Council enrolment.",
+    "tags": ["career", "law", "llb", "clat", "advocate", "legal", "humanities", "commerce"],
+    "deadline": "Rolling",
+    "link": "https://www.barcouncilofindia.org/"
+  },
+  {
+    "id": "career-civil-engineer",
+    "title": "Civil Engineer",
+    "description": "Plan, design, and supervise construction of buildings, roads, bridges, water systems, and other infrastructure.",
+    "eligibility": "B.Tech/B.E. in Civil Engineering after MPC, or a diploma in Civil Engineering with lateral entry to B.Tech.",
+    "tags": [
+      "career",
+      "engineering",
+      "civil",
+      "construction",
+      "infrastructure",
+      "maths",
+      "physics",
+      "btech",
+      "mpc",
+      "diploma"
+    ],
+    "deadline": "Rolling",
+    "link": "https://iei.org.in/"
+  },
+  {
+    "id": "career-biotech-researcher",
+    "title": "Biotechnology Researcher",
+    "description": "Study living systems to develop vaccines, diagnostics, crops, and biomaterials in laboratories, institutes, and biotech companies; research roles typically require postgraduate study.",
+    "eligibility": "B.Sc/B.Tech in Biotechnology or Life Sciences, followed by M.Sc/M.Tech and often a PhD.",
+    "tags": ["career", "biotech", "biology", "research", "lab", "science", "bipc", "chemistry"],
+    "deadline": "Rolling",
+    "link": "https://www.dst.gov.in/"
+  },
+  {
+    "id": "career-product-manager",
+    "title": "Product Manager",
+    "description": "Decide what a software product should build by working with users, designers, engineers, and business teams, and by prioritising problems using data.",
+    "eligibility": "Any degree; commonly engineering or MBA backgrounds, with product, analytics, and communication skills shown through projects.",
+    "tags": [
+      "career",
+      "product",
+      "management",
+      "startup",
+      "software",
+      "strategy",
+      "data",
+      "ux",
+      "btech"
+    ],
+    "deadline": "Rolling",
+    "link": "https://roadmap.sh/"
+  }
+]

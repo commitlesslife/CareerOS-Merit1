@@ -1,0 +1,125 @@
+[
+  {
+    "id": "stream-mpc",
+    "title": "MPC (Mathematics, Physics, Chemistry)",
+    "description": "Intermediate (+2) science stream in Telangana and Andhra Pradesh that leads to B.Tech/B.E., Architecture, Data Science, Defence (NDA), and pure sciences.",
+    "eligibility": "Class 10 pass with strong interest in Mathematics and Physical Sciences.",
+    "tags": [
+      "class10",
+      "intermediate",
+      "engineering",
+      "cs",
+      "math",
+      "maths",
+      "physics",
+      "chemistry",
+      "telangana",
+      "andhra"
+    ],
+    "deadline": "Rolling",
+    "link": "https://tgbie.cgg.gov.in/"
+  },
+  {
+    "id": "stream-bipc",
+    "title": "BiPC (Biology, Physics, Chemistry)",
+    "description": "Intermediate (+2) life-sciences stream leading to MBBS, BDS, Biotechnology, Pharmacy, Bioinformatics, and Allied Health programmes.",
+    "eligibility": "Class 10 pass with interest in Biology, Medicine, or Life Sciences.",
+    "tags": [
+      "class10",
+      "intermediate",
+      "biology",
+      "physics",
+      "chemistry",
+      "medicine",
+      "mbbs",
+      "neet",
+      "biotech",
+      "telangana",
+      "andhra"
+    ],
+    "deadline": "Rolling",
+    "link": "https://tgbie.cgg.gov.in/"
+  },
+  {
+    "id": "stream-cec-mec",
+    "title": "CEC / MEC (Commerce, Economics, Civics / Mathematics)",
+    "description": "Intermediate (+2) commerce and quantitative streams: CEC (Civics, Economics, Commerce) and MEC (Maths, Economics, Commerce), leading to Chartered Accountancy, Law (CLAT), Economics, Finance, and BBA/Management.",
+    "eligibility": "Class 10 pass; MEC is generally preferred for Economics, Actuarial, or Quantitative Finance.",
+    "tags": [
+      "class10",
+      "intermediate",
+      "commerce",
+      "economics",
+      "maths",
+      "law",
+      "clat",
+      "finance",
+      "ca",
+      "cec",
+      "mec",
+      "telangana",
+      "andhra"
+    ],
+    "deadline": "Rolling",
+    "link": "https://tgbie.cgg.gov.in/"
+  },
+  {
+    "id": "stream-hec",
+    "title": "HEC (History, Economics, Civics)",
+    "description": "Intermediate (+2) humanities stream in Telangana and Andhra Pradesh leading to BA programmes, Law, Civil Services preparation, Journalism, Teaching, and Social Sciences.",
+    "eligibility": "Class 10 pass with interest in History, Society, Economics, and Governance.",
+    "tags": [
+      "class10",
+      "intermediate",
+      "humanities",
+      "arts",
+      "history",
+      "civics",
+      "economics",
+      "law",
+      "clat",
+      "civil-services",
+      "telangana",
+      "andhra"
+    ],
+    "deadline": "Rolling",
+    "link": "https://tgbie.cgg.gov.in/"
+  },
+  {
+    "id": "stream-polytechnic",
+    "title": "Polytechnic Diploma (POLYCET)",
+    "description": "Three-year diploma in engineering and technology branches (such as Civil, Mechanical, Electrical, Electronics and Computer Engineering) after Class 10, with admission in Telangana through TS POLYCET and lateral entry to B.Tech available afterwards.",
+    "eligibility": "Class 10 pass; admission through the state POLYCET rank.",
+    "tags": [
+      "class10",
+      "diploma",
+      "polytechnic",
+      "polycet",
+      "engineering",
+      "maths",
+      "physics",
+      "technical",
+      "telangana"
+    ],
+    "deadline": "Rolling",
+    "link": "https://polycet.sbtet.telangana.gov.in/"
+  },
+  {
+    "id": "stream-iti",
+    "title": "ITI (Industrial Training Institute) Trades",
+    "description": "Vocational training courses of 6 months to 2 years in trades such as Electrician, Fitter, Welder, and COPA under the Directorate General of Training, leading to National Trade Certificates and apprenticeships.",
+    "eligibility": "Class 8 or Class 10 pass depending on the trade.",
+    "tags": [
+      "class10",
+      "iti",
+      "vocational",
+      "skill",
+      "trade",
+      "technical",
+      "apprenticeship",
+      "telangana"
+    ],
+    "deadline": "Rolling",
+    "link": "https://dgt.gov.in/"
+  }
+]
