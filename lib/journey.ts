@@ -94,3 +94,12 @@ export function journeyPercent(profile: StudentProfile): number {
   const done = CHAPTERS.filter((c) => c.isComplete(profile)).length;
   return Math.round((done / CHAPTERS.length) * 100);
 }
+
+/**
+ * Pages that get the floating Ask CareerOS button: Base Camp, Account and every chapter
+ * except Agent HQ, which has the chat built in. Never the landing or public portfolio pages.
+ */
+export function showsAskCareerOS(pathname: string): boolean {
+  if (pathname === "/agent") return false;
+  return pathname === BASE_CAMP.href || pathname === "/account" || chapterIndex(pathname) >= 0;
+}

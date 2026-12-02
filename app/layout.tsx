@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { AccountProvider } from "@/components/account/AccountProvider";
+import { AskCareerOS } from "@/components/ask/AskCareerOS";
 import { DemoLinkLoader } from "@/components/DemoLinkLoader";
 import { HtmlLangSync } from "@/components/HtmlLangSync";
 import { ProfileProvider } from "@/lib/store";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <HtmlLangSync />
           <DemoLinkLoader />
           <AccountProvider>{children}</AccountProvider>
+          <AskCareerOS />
         </ProfileProvider>
       </body>
     </html>
