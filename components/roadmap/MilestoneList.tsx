@@ -16,14 +16,62 @@ const STATUS_LABEL: Record<MilestoneStatus, string> = {
   missed: "Missed",
 };
 
+const STATUS_BADGE: Record<MilestoneStatus, "default" | "emerald" | "rose"> = {
+  todo: "default",
+  done: "emerald",
+  missed: "rose",
+};
+
+const STATUSES = Object.keys(STATUS_LABEL) as MilestoneStatus[];
+
+type StatusChangeHandler = (id: string, status: MilestoneStatus) => void;
+
+/** Due date in Indian short format, e.g. "5 Jan 2026". */
+function formatDue(dueDate: string): string {
+  return new Date(dueDate).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/** Editable status dropdown with a screen-reader label naming the milestone. */
+function StatusSelect({
+  milestone,
+  onStatusChange,
+}: {
+  milestone: Milestone;
+  onStatusChange: StatusChangeHandler;
+}) {
+  const selectId = useId();
+  return (
+    <div>
+      <label htmlFor={selectId} className="sr-only">
+        Status of {milestone.title}
+      </label>
+      <select
+        id={selectId}
+        value={milestone.status}
+        onChange={(e) => onStatusChange(milestone.id, e.target.value as MilestoneStatus)}
+        className="h-8 rounded-lg border border-ink-700 bg-paper px-2 text-xs text-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+      >
+        {STATUSES.map((s) => (
+          <option key={s} value={s}>
+            {STATUS_LABEL[s]}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 function MilestoneItem({
   milestone,
   onStatusChange,
 }: {
   milestone: Milestone;
-  onStatusChange?: (id: string, status: MilestoneStatus) => void;
+  onStatusChange?: StatusChangeHandler;
 }) {
-  const selectId = useId();
   return (
     <li className="relative pl-6">
       <span
@@ -40,14 +88,7 @@ function MilestoneItem({
             {milestone.title}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-ink-400">
-            <span>
-              Due{" "}
-              {new Date(milestone.dueDate).toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}
-            </span>
+            <span>Due {formatDue(milestone.dueDate)}</span>
             {milestone.kind ? <Badge variant="outline">{milestone.kind}</Badge> : null}
             {milestone.skills.slice(0, 3).map((s) => (
               <Badge key={s}>{s}</Badge>
@@ -55,35 +96,9 @@ function MilestoneItem({
           </div>
         </div>
         {onStatusChange ? (
-          <div>
-            <label htmlFor={selectId} className="sr-only">
-              Status of {milestone.title}
-            </label>
-            <select
-              id={selectId}
-              value={milestone.status}
-              onChange={(e) => onStatusChange(milestone.id, e.target.value as MilestoneStatus)}
-              className="h-8 rounded-lg border border-ink-700 bg-paper px-2 text-xs text-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-            >
-              {(Object.keys(STATUS_LABEL) as MilestoneStatus[]).map((s) => (
-                <option key={s} value={s}>
-                  {STATUS_LABEL[s]}
-                </option>
-              ))}
-            </select>
-          </div>
+          <StatusSelect milestone={milestone} onStatusChange={onStatusChange} />
         ) : (
-          <Badge
-            variant={
-              milestone.status === "missed"
-                ? "rose"
-                : milestone.status === "done"
-                  ? "emerald"
-                  : "default"
-            }
-          >
-            {STATUS_LABEL[milestone.status]}
-          </Badge>
+          <Badge variant={STATUS_BADGE[milestone.status]}>{STATUS_LABEL[milestone.status]}</Badge>
         )}
       </div>
     </li>
