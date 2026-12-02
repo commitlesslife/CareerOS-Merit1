@@ -96,7 +96,7 @@ export function AppShell({ title, description, children }: AppShellProps) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 focus:outline-none sm:px-8 sm:py-10"
+          className="mx-auto w-full max-w-6xl flex-1 px-4 pt-8 pb-28 focus:outline-none sm:px-8 sm:pt-10"
         >
           <PageHeading index={index} chapter={chapter} title={title} description={description} />
           {children}

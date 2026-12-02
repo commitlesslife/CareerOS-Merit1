@@ -24,6 +24,7 @@ describe("showsAskCareerOS", () => {
     expect(showsAskCareerOS("/roadmap")).toBe(true);
     expect(showsAskCareerOS("/account")).toBe(true);
     expect(showsAskCareerOS("/agent")).toBe(false);
+    expect(showsAskCareerOS("/onboard")).toBe(false);
     expect(showsAskCareerOS("/")).toBe(false);
     expect(showsAskCareerOS("/portfolio")).toBe(false);
   });

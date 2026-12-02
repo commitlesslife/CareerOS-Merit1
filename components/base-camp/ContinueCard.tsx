@@ -29,11 +29,15 @@ export function ContinueCard({ summary }: { summary: BaseCampSummary }) {
           </p>
         )}
         {summary.milestone ? (
-          <p className="flex items-center gap-2 border-t border-ink-800 pt-4 text-sm text-ink-300">
-            <Flag className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
-            Next milestone: <span className="text-ink-100">{summary.milestone.title}</span>
-            <span className="font-mono text-xs text-ink-400">due {summary.milestone.dueDate}</span>
-          </p>
+          <div className="flex gap-2 border-t border-ink-800 pt-4 text-sm text-ink-300">
+            <Flag className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
+            <p>
+              Next milestone: <span className="text-ink-100">{summary.milestone.title}</span>{" "}
+              <span className="font-mono text-xs whitespace-nowrap text-ink-400">
+                · due {summary.milestone.dueDate}
+              </span>
+            </p>
+          </div>
         ) : null}
       </CardContent>
     </Card>

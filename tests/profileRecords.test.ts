@@ -68,4 +68,12 @@ describe("journey chapters", () => {
     const withoutInterview = { ...DEMO_PERSONAS.arjun, interviewSessions: [] };
     expect(journeyPercent(DEMO_PERSONAS.arjun)).toBeGreaterThan(journeyPercent(withoutInterview));
   });
+
+  it("only counts the roadmap once a path is chosen, matching the Roadmap page", () => {
+    const roadmap = CHAPTERS.find((c) => c.href === "/roadmap");
+    const priya = DEMO_PERSONAS.priya;
+    expect(priya.roadmap.milestones.length).toBeGreaterThan(0);
+    expect(roadmap?.isComplete(priya)).toBe(false);
+    expect(roadmap?.isComplete({ ...priya, chosenPath: "Doctor (MBBS)" })).toBe(true);
+  });
 });

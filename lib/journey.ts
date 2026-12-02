@@ -40,7 +40,8 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Roadmap",
     shortLabel: "Route",
     question: "How do I get there?",
-    isComplete: (p) => p.roadmap.milestones.length > 0,
+    // Starter milestones can exist before a path is chosen; the roadmap itself needs one.
+    isComplete: (p) => Boolean(p.chosenPath) && p.roadmap.milestones.length > 0,
   },
   {
     href: "/proof",
@@ -97,9 +98,10 @@ export function journeyPercent(profile: StudentProfile): number {
 
 /**
  * Pages that get the floating Ask CareerOS button: Base Camp, Account and every chapter
- * except Agent HQ, which has the chat built in. Never the landing or public portfolio pages.
+ * except onboarding (a focused flow) and Agent HQ (which has the chat built in).
+ * Never the landing or public portfolio pages.
  */
 export function showsAskCareerOS(pathname: string): boolean {
-  if (pathname === "/agent") return false;
+  if (pathname === "/agent" || pathname === "/onboard") return false;
   return pathname === BASE_CAMP.href || pathname === "/account" || chapterIndex(pathname) >= 0;
 }
