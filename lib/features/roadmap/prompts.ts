@@ -36,14 +36,17 @@ Create the roadmap for the next 3–12 months toward the chosen path.
 - milestones: 5–8 items in order, each with title, weeksFromNow (when it is due), up to 5 skills it builds, and kind.`;
 }
 
+/** Everything the Planner needs to recalculate a route: who the student is and their current roadmap. */
+export interface RerouteContext {
+  student: ProfileBrief;
+  chosenPath: string;
+  skills: Pick<SkillNode, "name" | "level" | "verified">[];
+  milestones: Milestone[];
+}
+
 /** Prompt for rerouting after milestones slipped. */
-export function buildReroutePrompt(
-  student: ProfileBrief,
-  chosenPath: string,
-  skills: Pick<SkillNode, "name" | "level" | "verified">[],
-  milestones: Milestone[],
-  today: string
-): string {
+export function buildReroutePrompt(input: RerouteContext, today: string): string {
+  const { student, chosenPath, skills, milestones } = input;
   const lines = milestones.map((m) => `- [${m.status.toUpperCase()}] due ${m.dueDate}: ${m.title}`);
   return `${context(student, chosenPath, skills)}
 Today is ${today}.
