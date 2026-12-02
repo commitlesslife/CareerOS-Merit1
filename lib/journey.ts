@@ -1,0 +1,79 @@
+import type { StudentProfile } from "./types";
+
+/** One stop on the student's journey. The app reads as seven chapters of a story. */
+export interface Chapter {
+  href: string;
+  label: string;
+  shortLabel: string;
+  /** The question this chapter answers for the student. */
+  question: string;
+  isComplete: (profile: StudentProfile) => boolean;
+}
+
+export const CHAPTERS: readonly Chapter[] = [
+  {
+    href: "/onboard",
+    label: "My Profile",
+    shortLabel: "Profile",
+    question: "Who am I?",
+    isComplete: (p) => Boolean(p.name) && p.interests.length > 0,
+  },
+  {
+    href: "/test-drive",
+    label: "Test Drive",
+    shortLabel: "Drive",
+    question: "What fits me?",
+    isComplete: (p) => p.testDriveResults.length > 0,
+  },
+  {
+    href: "/futures",
+    label: "Parallel Futures",
+    shortLabel: "Futures",
+    question: "Which future do I choose?",
+    isComplete: (p) => Boolean(p.chosenPath),
+  },
+  {
+    href: "/roadmap",
+    label: "Roadmap",
+    shortLabel: "Route",
+    question: "How do I get there?",
+    isComplete: (p) => p.roadmap.milestones.length > 0,
+  },
+  {
+    href: "/proof",
+    label: "Proof of Work",
+    shortLabel: "Proof",
+    question: "Can I prove my skills?",
+    isComplete: (p) => p.skills.some((s) => s.verified),
+  },
+  {
+    href: "/gap",
+    label: "Gap Compiler",
+    shortLabel: "Gap",
+    question: "Am I ready for the job?",
+    isComplete: (p) => p.gapReports.length > 0,
+  },
+  {
+    href: "/agent",
+    label: "Agent HQ",
+    shortLabel: "Agent",
+    question: "Who keeps me on track?",
+    isComplete: (p) => p.weeklyPlans.length > 0,
+  },
+];
+
+/** Index of the chapter for a pathname, or -1 for non-chapter pages. */
+export function chapterIndex(pathname: string): number {
+  return CHAPTERS.findIndex((c) => c.href === pathname);
+}
+
+/** Two-digit chapter number, e.g. 0 → "01". */
+export function chapterNumber(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
+/** Percentage of chapters completed (0–100). */
+export function journeyPercent(profile: StudentProfile): number {
+  const done = CHAPTERS.filter((c) => c.isComplete(profile)).length;
+  return Math.round((done / CHAPTERS.length) * 100);
+}
