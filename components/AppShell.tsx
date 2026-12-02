@@ -4,6 +4,7 @@ import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CHAPTERS, chapterIndex, chapterNumber, type Chapter } from "@/lib/journey";
+import { AccountButton } from "./account/AccountButton";
 import { BrandLogo } from "./BrandLogo";
 import { MobileNav } from "./shell/MobileNav";
 import { NextChapter } from "./shell/NextChapter";
@@ -34,7 +35,10 @@ function TopBar({ index, chapter }: { index: number; chapter?: Chapter }) {
         <p className="hidden truncate font-mono text-xs text-ink-400 lg:block">
           {chapter ? `Chapter ${chapterNumber(index)} of ${CHAPTERS.length}` : "CareerOS"}
         </p>
-        <PersonaSwitcher />
+        <div className="flex items-center gap-2">
+          <AccountButton />
+          <PersonaSwitcher />
+        </div>
       </div>
     </header>
   );

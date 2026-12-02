@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// CareerOS Firestore security rules.
+// Everything is denied unless a rule below allows it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isShortString(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    // A student's full saved journey: only they can read or write it.
+    match /profiles/{uid} {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid)
+        && request.resource.data.keys().hasOnly(['profile', 'savedAt'])
+        && request.resource.data.profile is map
+        && isShortString(request.resource.data.savedAt, 40);
+    }
+
+    // The public portfolio: anyone with the link can read it; only the owner can change it.
+    match /portfolios/{uid} {
+      allow read: if true;
+      allow delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid)
+        && request.resource.data.owner == uid
+        && request.resource.data.keys().hasOnly([
+          'owner', 'name', 'headline', 'location', 'education', 'goal',
+          'verifiedSkills', 'learningSkills', 'projects', 'updatedAt'
+        ])
+        && isShortString(request.resource.data.name, 80)
+        && isShortString(request.resource.data.headline, 220)
+        && isShortString(request.resource.data.location, 160)
+        && isShortString(request.resource.data.education, 200)
+        && isShortString(request.resource.data.goal, 500)
+        && request.resource.data.verifiedSkills is list
+        && request.resource.data.verifiedSkills.size() <= 20
+        && request.resource.data.learningSkills is list
+        && request.resource.data.learningSkills.size() <= 20
+        && request.resource.data.projects is list
+        && request.resource.data.projects.size() <= 4;
+    }
+  }
+}

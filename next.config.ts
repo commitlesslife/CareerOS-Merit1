@@ -9,7 +9,9 @@ const cspDirectives = [
   "img-src 'self' data: https:",
   "font-src 'self' data:",
   "media-src 'self' blob:",
-  "connect-src 'self'",
+  // Firebase sign-in and Firestore (only used when the optional account is switched on).
+  "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com",
+  "frame-src https://*.firebaseapp.com https://accounts.google.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
