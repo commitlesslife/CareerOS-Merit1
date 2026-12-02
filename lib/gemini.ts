@@ -22,6 +22,18 @@ const modelHealth = new ModelHealth(60_000);
 /** Search grounding has its own quota, so it gets a separate breaker. */
 const groundedModelHealth = new ModelHealth(5 * 60_000);
 const CALL_TIMEOUT_MS = 30_000;
+/** Speech has its own models and quota, so it gets its own breaker. */
+const speechModelHealth = new ModelHealth(60_000);
+const DEFAULT_TTS_CHAIN =
+  "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts,gemini-3.1-flash-tts-preview";
+
+/** Ordered text-to-speech model chain (env GEMINI_TTS_MODELS). */
+export function getSpeechModelChain(): string[] {
+  return (process.env.GEMINI_TTS_MODELS || DEFAULT_TTS_CHAIN)
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+}
 
 export function getModelChain(): string[] {
   const rawList = (process.env.GEMINI_MODELS || DEFAULT_MODEL_CHAIN)
@@ -301,4 +313,67 @@ export async function runFunctionCallingLoop(
   }
 
   return { text: finalText, stepsUsed };
+}
+
+export interface GeneratedSpeech {
+  audio: Uint8Array;
+  mimeType: string;
+}
+
+/**
+ * Generates natural speech with a Gemini TTS model. Used when the browser has
+ * no voice for the language (common for Telugu and Hindi on desktop).
+ */
+export async function generateSpeech(text: string, languageName: string): Promise<GeneratedSpeech> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) throw new Error("GEMINI_API_KEY is not set in environment variables.");
+
+  // Direct REST call: the SDK's speechConfig mapping is rejected by the TTS models.
+  return runWithModelFallback({
+    health: speechModelHealth,
+    models: getSpeechModelChain(),
+    call: async (model) => {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  {
+                    text: `Read the following aloud in ${languageName}, warmly and clearly:
+${text}`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+            },
+          }),
+        }
+      );
+      if (!res.ok) {
+        // Shape matches what classifyAIError inspects (status + message).
+        throw Object.assign(new Error(`TTS request failed with status ${res.status}`), {
+          status: res.status,
+        });
+      }
+      const json = (await res.json()) as {
+        candidates?: {
+          content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] };
+        }[];
+      };
+      const inline = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+      if (!inline?.data) throw new Error("TTS model returned no audio");
+      return {
+        audio: Uint8Array.from(Buffer.from(inline.data, "base64")),
+        mimeType: inline.mimeType ?? "audio/wav",
+      };
+    },
+  });
 }

@@ -79,3 +79,9 @@ export const aiRateLimiter = createRateLimiter({
   windowMs: 60_000,
   maxRequests: 30,
 });
+
+/** Stricter limit for audio generation, which is slower and costlier. */
+export const speechRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 40,
+});

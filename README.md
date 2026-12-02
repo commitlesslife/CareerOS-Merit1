@@ -107,7 +107,9 @@ flowchart LR
   interest overlap, **verified vs self-reported** skills and deadline urgency, each with a
   human-readable reason.
 - **Voice and multilingual.** Speech input (en-IN / hi-IN / te-IN) for Test Drive answers, viva
-  answers and chat. Read-aloud for viva questions and parent briefs.
+  answers and chat. Read-aloud uses an installed browser voice when one exists; otherwise (typical
+  for Telugu and Hindi on desktop) it streams **Gemini text-to-speech** sentence by sentence,
+  prefetching the next chunk while the current one plays.
 
 ## Quality, security and accessibility
 
@@ -154,7 +156,7 @@ flowchart LR
 ## Testing
 
 ```bash
-npm test          # Vitest: 260 tests across 36 files
+npm test          # Vitest: 271 tests across 37 files
 npm run check     # lint + typecheck + tests + production build
 ```
 
@@ -174,17 +176,18 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every p
 
 ## API routes
 
-| Method & route           | Purpose                                                    |
-| ------------------------ | ---------------------------------------------------------- |
-| `POST /api/test-drive`   | Start, continue or evaluate a Career Test Drive            |
-| `POST /api/futures`      | Compare 2–3 paths as parallel futures (knowledge-grounded) |
-| `POST /api/parent-brief` | Parent brief in en / hi / te                               |
-| `POST /api/proof`        | List repos, audit a repo, grade a viva answer              |
-| `POST /api/gap`          | Hireability gap report and 4-week sprint                   |
-| `POST /api/roadmap`      | Generate a roadmap or propose a reroute                    |
-| `POST /api/agent/cycle`  | Run the weekly multi-agent cycle (returns proposals only)  |
-| `POST /api/agent`        | Tool-using chat with the Career Agent                      |
-| `POST /api/telegram`     | Telegram config, link via `/start` code, test alert        |
+| Method & route           | Purpose                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `POST /api/test-drive`   | Start, continue or evaluate a Career Test Drive                    |
+| `POST /api/futures`      | Compare 2–3 paths as parallel futures (knowledge-grounded)         |
+| `POST /api/parent-brief` | Parent brief in en / hi / te                                       |
+| `POST /api/proof`        | List repos, audit a repo, grade a viva answer                      |
+| `POST /api/gap`          | Hireability gap report and 4-week sprint                           |
+| `POST /api/roadmap`      | Generate a roadmap or propose a reroute                            |
+| `POST /api/agent/cycle`  | Run the weekly multi-agent cycle (returns proposals only)          |
+| `POST /api/agent`        | Tool-using chat with the Career Agent                              |
+| `POST /api/telegram`     | Telegram config, link via `/start` code, test alert                |
+| `POST /api/tts`          | Gemini text-to-speech for one sentence chunk (returns `audio/wav`) |
 
 ## Run locally
 
@@ -199,6 +202,7 @@ npm run dev                  # http://localhost:3000
 | `GEMINI_API_KEY`                              | Yes      | Google AI Studio key                                                                                                        |
 | `GEMINI_MODELS`                               | No       | Comma-separated fallback chain. Default: `gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.5-flash,gemini-3.8-flash` |
 | `GEMINI_MODEL`                                | No       | Optional override, tried first                                                                                              |
+| `GEMINI_TTS_MODELS`                           | No       | Text-to-speech fallback chain. Default: `gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts,gemini-3.1-flash-tts-preview`    |
 | `GITHUB_TOKEN`                                | No       | Raises the GitHub API rate limit for Proof of Work                                                                          |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | No       | Enables Telegram digests (create a bot with @BotFather)                                                                     |
 
