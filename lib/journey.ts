@@ -1,5 +1,8 @@
 import type { StudentProfile } from "./types";
 
+/** Home dashboard; sits above the chapters in navigation but is not one of them. */
+export const BASE_CAMP = { href: "/base-camp", label: "Base Camp", shortLabel: "Home" } as const;
+
 /** One stop on the student's journey. The app reads as chapters of one story. */
 export interface Chapter {
   href: string;

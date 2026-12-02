@@ -18,7 +18,7 @@ function LandingHeader() {
         >
           <BrandLogo size="lg" />
         </Link>
-        <LinkButton href="/agent" variant="ghost" size="sm">
+        <LinkButton href="/base-camp" variant="ghost" size="sm">
           Open workspace
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </LinkButton>

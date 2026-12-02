@@ -39,4 +39,18 @@ describe("AppShell", () => {
       expect(links[0]).not.toHaveAttribute("aria-current");
     }
   });
+
+  it("links to Base Camp above the chapters", () => {
+    render(
+      <ProfileProvider>
+        <AppShell title="Career Agent HQ">
+          <div>Body</div>
+        </AppShell>
+      </ProfileProvider>
+    );
+    for (const link of screen.getAllByRole("link", { name: /Base Camp/ })) {
+      expect(link).toHaveAttribute("href", "/base-camp");
+      expect(link).not.toHaveAttribute("aria-current");
+    }
+  });
 });
