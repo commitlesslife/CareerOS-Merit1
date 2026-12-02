@@ -5,9 +5,9 @@ import {
   interviewPhase,
   mockInterviewReducer,
   scoreTone,
-  suggestTargetRole,
   type MockInterviewState,
 } from "@/lib/features/interview/session";
+import { suggestTargetRole } from "@/lib/features/target-role";
 
 const question = {
   question: "Why this role?",

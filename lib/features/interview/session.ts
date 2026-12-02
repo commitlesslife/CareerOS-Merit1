@@ -1,4 +1,3 @@
-import type { StudentProfile } from "@/lib/types";
 import type { InterviewAnswer } from "./records";
 import type { InterviewQuestion } from "./schemas";
 
@@ -42,11 +41,6 @@ export function interviewPhase(state: MockInterviewState): InterviewPhase {
   if (state.questions.length === 0) return "setup";
   if (state.index >= state.questions.length) return "summary";
   return state.answers.length > state.index ? "reviewing" : "answering";
-}
-
-/** Best guess at the role to practise for: the latest gap report, then the chosen path. */
-export function suggestTargetRole(profile: Pick<StudentProfile, "gapReports" | "chosenPath">) {
-  return profile.gapReports[0]?.targetRole ?? profile.chosenPath ?? "";
 }
 
 /** Badge colour for a 0–10 score: ready, close, or practise first. */

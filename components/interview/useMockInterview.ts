@@ -10,9 +10,9 @@ import {
   INITIAL_INTERVIEW,
   interviewPhase,
   mockInterviewReducer,
-  suggestTargetRole,
 } from "@/lib/features/interview/session";
 import { toProfileBrief } from "@/lib/features/profile-brief";
+import { suggestTargetRole } from "@/lib/features/target-role";
 import { useProfile } from "@/lib/store";
 
 const MAX_SAVED_SESSIONS = 20;
