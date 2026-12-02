@@ -1,26 +1,11 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import { STAGE_OPTIONS, type OnboardingInput } from "@/lib/features/onboarding";
-import type { StepProps } from "./AboutYouStep";
+import { STAGE_OPTIONS } from "@/lib/features/onboarding";
+import { StageDetailsFields } from "./StageDetailsFields";
 import { TextField } from "./TextField";
-import { isCollegeStage } from "./useOnboardingForm";
+import { isCollegeStage, type OnboardingFormState } from "./useOnboardingForm";
 
-type EducationLevel = OnboardingInput["educationLevel"];
-
-/** Field copy for school students versus college students. */
-const STAGE_COPY = {
-  school: {
-    branchLabel: "Board / stream",
-    branchPlaceholder: "e.g. SSC, CBSE, MPC",
-    institution: "School",
-  },
-  college: {
-    branchLabel: "Degree & branch",
-    branchPlaceholder: "e.g. B.Tech CSE, 3rd year",
-    institution: "College",
-  },
-} as const;
+type EducationLevel = OnboardingFormState["form"]["educationLevel"];
 
 interface StagePickerProps {
   value: EducationLevel;
@@ -54,55 +39,31 @@ function StagePicker({ value, onChange }: StagePickerProps) {
   );
 }
 
-/** Step 2: education stage, then the course and institution fields that fit it. */
-export function StageStep({ form, errors, set }: StepProps) {
-  const college = isCollegeStage(form.educationLevel);
-  const copy = STAGE_COPY[college ? "college" : "school"];
+/** Step 2: the stage, then only the pick-lists that fit it, then the institution. */
+export function StageStep({ wizard }: { wizard: OnboardingFormState }) {
+  const { form, set } = wizard;
+  const institution = isCollegeStage(form.educationLevel) ? "College" : "School";
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Where are you right now?</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <StagePicker
-          value={form.educationLevel}
-          onChange={(level) => set("educationLevel", level)}
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField
-            label={copy.branchLabel}
-            value={form.branch}
-            maxLength={120}
-            placeholder={copy.branchPlaceholder}
-            onChange={(e) => set("branch", e.target.value)}
-          />
-          <TextField
-            label={
-              <>
-                {copy.institution} <span className="text-ink-400">(optional)</span>
-              </>
-            }
-            value={form.college}
-            maxLength={160}
-            onChange={(e) => set("college", e.target.value)}
-          />
-          {college ? (
-            <TextField
-              label={
-                <>
-                  GitHub username <span className="text-ink-400">(for Proof-of-Work)</span>
-                </>
-              }
-              value={form.githubUsername}
-              maxLength={39}
-              autoComplete="off"
-              spellCheck={false}
-              aria-invalid={Boolean(errors.githubUsername)}
-              onChange={(e) => set("githubUsername", e.target.value)}
-            />
-          ) : null}
-        </div>
-      </CardContent>
-    </Card>
+    <div className="space-y-5">
+      <StagePicker value={form.educationLevel} onChange={wizard.setStage} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StageDetailsFields level={form.educationLevel} wizard={wizard} />
+      </div>
+      <TextField
+        label={
+          <>
+            {institution} <span className="text-ink-400">(optional)</span>
+          </>
+        }
+        value={form.college}
+        maxLength={160}
+        onChange={(e) => set("college", e.target.value)}
+      />
+      {form.branch ? (
+        <p className="text-xs text-ink-400" aria-live="polite">
+          Saved as: <span className="text-ink-200">{form.branch}</span>
+        </p>
+      ) : null}
+    </div>
   );
 }

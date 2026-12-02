@@ -1,11 +1,12 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
-import type { OnboardingInput } from "@/lib/features/onboarding";
+import { useId } from "react";
+import { CITY_SUGGESTIONS, INDIAN_STATES } from "@/lib/features/onboarding-catalog";
 import { LANGUAGE_LABELS } from "@/lib/language";
 import type { Language } from "@/lib/types";
+import { SelectField } from "./SelectField";
 import { TextField } from "./TextField";
-import type { FieldErrors, SetField } from "./useOnboardingForm";
+import type { OnboardingFormState } from "./useOnboardingForm";
 
 const LANGUAGES = Object.keys(LANGUAGE_LABELS) as Language[];
 
@@ -40,54 +41,60 @@ function LanguagePicker({ value, onChange }: LanguagePickerProps) {
   );
 }
 
-export interface StepProps {
-  form: OnboardingInput;
-  errors: FieldErrors;
-  set: SetField;
+/** City input with suggestions for the chosen state; any city can still be typed. */
+function CityField({ wizard }: { wizard: OnboardingFormState }) {
+  const listId = useId();
+  const suggestions = CITY_SUGGESTIONS[wizard.form.state] ?? [];
+  return (
+    <div>
+      <TextField
+        label="City or town"
+        value={wizard.form.city}
+        maxLength={80}
+        list={listId}
+        autoComplete="address-level2"
+        onChange={(e) => wizard.set("city", e.target.value)}
+      />
+      <datalist id={listId}>
+        {suggestions.map((c) => (
+          <option key={c} value={c} />
+        ))}
+      </datalist>
+    </div>
+  );
 }
 
-/** Step 1: name, age, location and language. */
-export function AboutYouStep({ form, errors, set }: StepProps) {
+/** Step 1: name, age, where they live and the language they prefer. */
+export function AboutYouStep({ wizard }: { wizard: OnboardingFormState }) {
+  const { form, errors, set } = wizard;
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>About you</CardTitle>
-      </CardHeader>
-      <CardContent className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          label="Your name"
-          value={form.name}
-          maxLength={80}
-          autoComplete="given-name"
-          aria-invalid={Boolean(errors.name)}
-          onChange={(e) => set("name", e.target.value)}
-        />
-        <TextField
-          label="Age"
-          type="number"
-          inputMode="numeric"
-          min={10}
-          max={60}
-          value={Number.isFinite(form.age) ? form.age : ""}
-          aria-invalid={Boolean(errors.age)}
-          onChange={(e) => set("age", Number.parseInt(e.target.value, 10))}
-        />
-        <TextField
-          label="City"
-          value={form.city}
-          maxLength={80}
-          autoComplete="address-level2"
-          onChange={(e) => set("city", e.target.value)}
-        />
-        <TextField
-          label="State"
-          value={form.state}
-          maxLength={80}
-          autoComplete="address-level1"
-          onChange={(e) => set("state", e.target.value)}
-        />
-        <LanguagePicker value={form.language} onChange={(lang) => set("language", lang)} />
-      </CardContent>
-    </Card>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <TextField
+        label="Your name"
+        value={form.name}
+        maxLength={80}
+        autoComplete="given-name"
+        aria-invalid={Boolean(errors.name)}
+        onChange={(e) => set("name", e.target.value)}
+      />
+      <TextField
+        label="Age"
+        type="number"
+        inputMode="numeric"
+        min={10}
+        max={60}
+        value={Number.isFinite(form.age) ? form.age : ""}
+        aria-invalid={Boolean(errors.age)}
+        onChange={(e) => set("age", Number.parseInt(e.target.value, 10))}
+      />
+      <SelectField
+        label="State"
+        value={form.state}
+        options={INDIAN_STATES}
+        onChange={(v) => set("state", v)}
+      />
+      <CityField wizard={wizard} />
+      <LanguagePicker value={form.language} onChange={(lang) => set("language", lang)} />
+    </div>
   );
 }
