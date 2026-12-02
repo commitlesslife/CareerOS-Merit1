@@ -1,30 +1,34 @@
+/** Hostnames that always resolve to the local machine. */
+const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "0.0.0.0", "::1"]);
+
+/** Private, loopback, link-local and "this network" IPv4 ranges, tested on the first two octets. */
+const PRIVATE_IPV4_RANGES: ((a: number, b: number) => boolean)[] = [
+  (a) => a === 10,
+  (a) => a === 127,
+  (a, b) => a === 192 && b === 168,
+  (a, b) => a === 169 && b === 254,
+  (a, b) => a === 172 && b >= 16 && b <= 31,
+  (a) => a === 0,
+];
+
+/** Loopback names and mDNS (.local) hosts that only exist on the server's own network. */
+function isLocalName(host: string): boolean {
+  return LOCAL_HOSTNAMES.has(host) || host.endsWith(".local");
+}
+
+/** True for dotted-quad IPv4 literals inside a private or reserved range. */
+function isPrivateIpv4(host: string): boolean {
+  const match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+  if (!match) return false;
+  const a = Number(match[1]);
+  const b = Number(match[2]);
+  return PRIVATE_IPV4_RANGES.some((inRange) => inRange(a, b));
+}
+
+/** Rejects links that would point users or the server at internal hosts. */
 function isPrivateOrLocalHost(hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  if (
-    host === "localhost" ||
-    host === "127.0.0.1" ||
-    host === "0.0.0.0" ||
-    host === "::1" ||
-    host.endsWith(".local")
-  ) {
-    return true;
-  }
-
-  const ipv4Match = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
-  if (!ipv4Match) return false;
-
-  const [, aStr, bStr] = ipv4Match;
-  const a = Number(aStr);
-  const b = Number(bStr);
-
-  if (a === 10) return true;
-  if (a === 127) return true;
-  if (a === 192 && b === 168) return true;
-  if (a === 169 && b === 254) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  if (a === 0) return true;
-
-  return false;
+  return isLocalName(host) || isPrivateIpv4(host);
 }
 
 export function isSafeHttpsUrl(rawUrl: string): boolean {

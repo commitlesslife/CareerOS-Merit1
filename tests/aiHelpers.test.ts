@@ -140,3 +140,61 @@ describe("ModelHealth circuit breaker", () => {
     expect(health.isCoolingDown("only")).toBe(false);
   });
 });
+
+describe("runWithModelFallback edge cases", () => {
+  it("classifies timeouts as retryable and missing-model messages as skip-model", () => {
+    expect(classifyAIError(new Error("Request timed out"))).toBe("retryable");
+    expect(classifyAIError("model gemini-x was not found")).toBe("skip-model");
+    expect(classifyAIError({ status: "503" })).toBe("retryable");
+  });
+
+  it("stops the chain on a fatal error without trying other models", async () => {
+    const calledModels: string[] = [];
+    const fatal = new Error("Invalid API key");
+    await expect(
+      runWithModelFallback({
+        models: ["m1", "m2"],
+        call: async (model) => {
+          calledModels.push(model);
+          throw fatal;
+        },
+      })
+    ).rejects.toBe(fatal);
+    expect(calledModels).toEqual(["m1"]);
+  });
+
+  it("rethrows a fatal error raised by the delayed retry", async () => {
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    const fatal = new Error("Invalid API key");
+    let attempts = 0;
+    await expect(
+      runWithModelFallback({
+        models: ["m1", "m2"],
+        sleep,
+        call: async () => {
+          attempts += 1;
+          if (attempts === 1) throw { status: 429 };
+          throw fatal;
+        },
+      })
+    ).rejects.toBe(fatal);
+    expect(attempts).toBe(2);
+  });
+
+  it("does not wait on a last model that is already cooling down", async () => {
+    const health = new ModelHealth(60_000, () => 0);
+    health.markUnhealthy("only");
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    await expect(
+      runWithModelFallback({
+        models: ["only"],
+        sleep,
+        health,
+        call: async () => {
+          throw new Error("503 UNAVAILABLE");
+        },
+      })
+    ).rejects.toThrow("503 UNAVAILABLE");
+    expect(sleep).not.toHaveBeenCalled();
+  });
+});

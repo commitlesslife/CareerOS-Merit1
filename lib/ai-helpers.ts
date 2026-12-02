@@ -27,33 +27,57 @@ export function safeParseJson(text: string): unknown {
   return JSON.parse(cleaned) as unknown;
 }
 
-export function classifyAIError(err: unknown): AIErrorKind {
-  const msg = err instanceof Error ? `${err.name} ${err.message}` : String(err);
-  const status =
-    typeof err === "object" && err !== null && "status" in err
-      ? Number((err as { status?: unknown }).status)
-      : NaN;
+/** HTTP statuses meaning the model id does not exist for this key, so retrying is pointless. */
+const MISSING_MODEL_STATUSES = new Set([404]);
+/** HTTP statuses for overload or quota limits that usually clear after a short wait. */
+const TRANSIENT_STATUSES = new Set([429, 503]);
 
+/** Message patterns that identify a missing model when no status code is attached. */
+const MISSING_MODEL_PATTERNS = [/404/i, /NOT_FOUND/i, /model.*not found/i];
+/** Message patterns for overload, quota and timeout failures when no status code is attached. */
+const TRANSIENT_PATTERNS = [
+  /(429|503)/,
+  /RESOURCE_EXHAUSTED/i,
+  /UNAVAILABLE/i,
+  /AbortError|TimeoutError|timed out/i,
+];
+
+/** Flattens any thrown value into one string so message patterns can be matched against it. */
+function describeError(err: unknown): string {
+  return err instanceof Error ? `${err.name} ${err.message}` : String(err);
+}
+
+/** Reads the HTTP status SDKs attach to errors; NaN when there is none. */
+function readStatus(err: unknown): number {
+  if (typeof err !== "object" || err === null || !("status" in err)) return NaN;
+  return Number((err as { status?: unknown }).status);
+}
+
+/** True when the error carries one of the statuses or matches one of the message patterns. */
+function matchesKind(
+  status: number,
+  message: string,
+  rule: { statuses: Set<number>; patterns: RegExp[] }
+): boolean {
+  return rule.statuses.has(status) || rule.patterns.some((p) => p.test(message));
+}
+
+export function classifyAIError(err: unknown): AIErrorKind {
+  const message = describeError(err);
+  const status = readStatus(err);
   if (
-    status === 404 ||
-    /\b404\b/i.test(msg) ||
-    /NOT_FOUND/i.test(msg) ||
-    /model.*not found/i.test(msg)
+    matchesKind(status, message, {
+      statuses: MISSING_MODEL_STATUSES,
+      patterns: MISSING_MODEL_PATTERNS,
+    })
   ) {
     return "skip-model";
   }
-
   if (
-    status === 429 ||
-    status === 503 ||
-    /\b(429|503)\b/.test(msg) ||
-    /RESOURCE_EXHAUSTED/i.test(msg) ||
-    /UNAVAILABLE/i.test(msg) ||
-    /AbortError|TimeoutError|timed out/i.test(msg)
+    matchesKind(status, message, { statuses: TRANSIENT_STATUSES, patterns: TRANSIENT_PATTERNS })
   ) {
     return "retryable";
   }
-
   return "fatal";
 }
 
@@ -92,6 +116,72 @@ export class ModelHealth {
   }
 }
 
+/** Outcome of calling one model: its value, or the error to fail over with. */
+type Attempt<T> = { ok: true; value: T } | { ok: false; error: unknown };
+
+/** Settings shared by every model attempt inside one fallback run. */
+interface AttemptPlan<T> {
+  call: (model: string) => Promise<T>;
+  sleep: (ms: number) => Promise<void>;
+  retryDelayMs: number;
+  health?: ModelHealth;
+}
+
+/** Calls the model once and captures a failure as data so it can be classified. */
+async function callOnce<T>(
+  call: (model: string) => Promise<T>,
+  model: string
+): Promise<Attempt<T>> {
+  try {
+    return { ok: true, value: await call(model) };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+
+/**
+ * Whether a transient failure deserves a delayed retry on the same model.
+ * With a circuit breaker we fail over at once while other models remain, and
+ * never wait on a model that was already cooling down; only the last option retries.
+ */
+function allowsDelayedRetry(
+  health: ModelHealth | undefined,
+  model: string,
+  isLast: boolean
+): boolean {
+  if (!health) return true;
+  return isLast && !health.isCoolingDown(model);
+}
+
+/**
+ * Tries one model, with at most one delayed retry for transient errors.
+ * Fatal errors are thrown; anything else marks the model unhealthy and is
+ * returned so the caller can move on to the next model.
+ */
+async function tryModel<T>(
+  model: string,
+  plan: AttemptPlan<T>,
+  mayRetry: boolean
+): Promise<Attempt<T>> {
+  let outcome = await callOnce(plan.call, model);
+  if (!outcome.ok && mayRetry && classifyAIError(outcome.error) === "retryable") {
+    await plan.sleep(plan.retryDelayMs);
+    outcome = await callOnce(plan.call, model);
+  }
+  if (outcome.ok) {
+    plan.health?.markHealthy(model);
+    return outcome;
+  }
+  if (classifyAIError(outcome.error) === "fatal") throw outcome.error;
+  plan.health?.markUnhealthy(model);
+  return outcome;
+}
+
+/** Default wait between a transient failure and its single retry. */
+function defaultSleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function runWithModelFallback<T>(opts: {
   models: string[];
   call: (model: string) => Promise<T>;
@@ -100,53 +190,20 @@ export async function runWithModelFallback<T>(opts: {
   /** Optional circuit breaker shared across requests. */
   health?: ModelHealth;
 }): Promise<T> {
-  const sleep = opts.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
-  const retryDelayMs = opts.retryDelayMs ?? 1500;
-  const health = opts.health;
-  const models = health ? health.order(opts.models) : opts.models;
+  const plan: AttemptPlan<T> = {
+    call: opts.call,
+    sleep: opts.sleep ?? defaultSleep,
+    retryDelayMs: opts.retryDelayMs ?? 1500,
+    health: opts.health,
+  };
+  const models = plan.health ? plan.health.order(opts.models) : opts.models;
   let lastError: unknown;
 
   for (const [index, model] of models.entries()) {
-    const alreadyCooling = health?.isCoolingDown(model) ?? false;
-    // With a circuit breaker, fail over immediately while other models remain;
-    // only the last option is worth a delayed retry.
-    const failFast = Boolean(health) && index < models.length - 1;
-    try {
-      const result = await opts.call(model);
-      health?.markHealthy(model);
-      return result;
-    } catch (err) {
-      lastError = err;
-      const kind = classifyAIError(err);
-
-      if (kind === "skip-model") {
-        health?.markUnhealthy(model);
-        continue;
-      }
-
-      if (kind === "retryable") {
-        if (alreadyCooling || failFast) {
-          health?.markUnhealthy(model);
-          continue;
-        }
-        await sleep(retryDelayMs);
-        try {
-          const result = await opts.call(model);
-          health?.markHealthy(model);
-          return result;
-        } catch (retryErr) {
-          lastError = retryErr;
-          const retryKind = classifyAIError(retryErr);
-          if (retryKind === "fatal") {
-            throw retryErr;
-          }
-          health?.markUnhealthy(model);
-          continue;
-        }
-      }
-
-      throw err;
-    }
+    const mayRetry = allowsDelayedRetry(plan.health, model, index === models.length - 1);
+    const outcome = await tryModel(model, plan, mayRetry);
+    if (outcome.ok) return outcome.value;
+    lastError = outcome.error;
   }
 
   throw new AIUnavailableError(
