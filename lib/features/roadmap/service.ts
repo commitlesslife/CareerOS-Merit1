@@ -33,11 +33,9 @@ export async function proposeReroute(
   req: Omit<RerouteInput, "action">,
   today = todayIso()
 ): Promise<RerouteProposal> {
-  const plan = await generateJSON(
-    buildReroutePrompt(req.student, req.chosenPath, req.skills, req.milestones, today),
-    ReroutePlanSchema,
-    { systemInstruction: ROADMAP_SYSTEM }
-  );
+  const plan = await generateJSON(buildReroutePrompt(req, today), ReroutePlanSchema, {
+    systemInstruction: ROADMAP_SYSTEM,
+  });
   return {
     summary: plan.summary,
     changes: plan.changes,

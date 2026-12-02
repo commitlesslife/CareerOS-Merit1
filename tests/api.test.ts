@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
+import { AIUnavailableError } from "@/lib/ai-helpers";
 import { withApi } from "@/lib/api";
+import { UserFacingError } from "@/lib/errors";
 import { createRateLimiter } from "@/lib/rateLimit";
 
 const TestSchema = z.object({
@@ -85,6 +87,54 @@ describe("withApi", () => {
     const json = (await res.json()) as { error: string };
     expect(json.error).toBe("Something went wrong. Please try again.");
     expect(json.error).not.toContain("SECRET_DB_PASSWORD_LEAK");
+    consoleSpy.mockRestore();
+  });
+});
+
+describe("withApi error mapping", () => {
+  const post = (body: unknown, headers: Record<string, string> = {}) =>
+    new Request("http://localhost/api/test", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    });
+  const limiter = () => createRateLimiter({ windowMs: 60_000, maxRequests: 10 });
+
+  it("rejects a declared oversize body before reading it", async () => {
+    const handler = withApi(TestSchema, async () => ({ ok: true }), {
+      rateLimiter: limiter(),
+      maxBodyBytes: 64,
+    });
+    const res = await handler(post({ prompt: "hi" }, { "content-length": "100000" }));
+    expect(res.status).toBe(413);
+  });
+
+  it("returns a user-facing error's own message and status", async () => {
+    const handler = withApi(
+      TestSchema,
+      async () => {
+        throw new UserFacingError("GitHub user not found", 404);
+      },
+      { rateLimiter: limiter() }
+    );
+    const res = await handler(post({ prompt: "hello" }));
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ ok: false, error: "GitHub user not found" });
+  });
+
+  it("maps AIUnavailableError to a generic 503", async () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const handler = withApi(
+      TestSchema,
+      async () => {
+        throw new AIUnavailableError("model-x quota exceeded");
+      },
+      { rateLimiter: limiter() }
+    );
+    const res = await handler(post({ prompt: "hello" }));
+    expect(res.status).toBe(503);
+    const json = (await res.json()) as { error: string };
+    expect(json.error).toBe("AI service is temporarily unavailable. Please try again shortly.");
     consoleSpy.mockRestore();
   });
 });
