@@ -7,7 +7,7 @@ import { useId } from "react";
  * dot) toward a marigold star (your goal), over faint map contours.
  * Kept in sync with app/icon.svg and public/brand/careeros-mark.svg.
  */
-export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
   const uid = useId().replace(/:/g, "");
   const bg = `logo-bg-${uid}`;
   const clip = `logo-clip-${uid}`;

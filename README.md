@@ -151,14 +151,14 @@ flowchart LR
   `aria-label`s.
 - `aria-live` regions for AI results, the agent feed and the chat log. `role="alert"` for errors,
   and `aria-busy` while loading.
-- Full keyboard support: WAI-ARIA tabs, a focus-trapped modal and visible focus rings.
+- Full keyboard support with native buttons and links, `aria-pressed` toggles and visible focus rings.
 - Colour tokens are chosen for ≥ 4.5:1 text contrast. `prefers-reduced-motion` is respected,
   `<html lang>` follows the student's language, and print styles are provided for the parent brief.
 
 ## Testing
 
 ```bash
-npm test          # Vitest: 271 tests across 37 files
+npm test          # Vitest: 273 tests across 37 files
 npm run check     # lint + typecheck + tests + production build
 ```
 

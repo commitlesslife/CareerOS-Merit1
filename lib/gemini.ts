@@ -28,14 +28,14 @@ const DEFAULT_TTS_CHAIN =
   "gemini-3.8-flash-tts,gemini-2.5-flash-preview-tts,gemini-3.1-flash-tts-preview";
 
 /** Ordered text-to-speech model chain (env GEMINI_TTS_MODELS). */
-export function getSpeechModelChain(): string[] {
+function getSpeechModelChain(): string[] {
   return (process.env.GEMINI_TTS_MODELS || DEFAULT_TTS_CHAIN)
     .split(",")
     .map((m) => m.trim())
     .filter(Boolean);
 }
 
-export function getModelChain(): string[] {
+function getModelChain(): string[] {
   const rawList = (process.env.GEMINI_MODELS || DEFAULT_MODEL_CHAIN)
     .split(",")
     .map((m) => m.trim())
@@ -47,11 +47,7 @@ export function getModelChain(): string[] {
   return [override, ...rawList.filter((m) => m !== override)];
 }
 
-export function getDefaultModel(): string {
-  return getModelChain()[0];
-}
-
-export function getGeminiClient(): GoogleGenAI {
+function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not set in environment variables.");
@@ -191,29 +187,6 @@ export async function generateGrounded(
       return { text: response.text ?? "", sources };
     },
   });
-}
-
-export async function* streamText(
-  prompt: string,
-  opts: GenerateOptions = {}
-): AsyncGenerator<string> {
-  const ai = getGeminiClient();
-  const model = opts.model || getDefaultModel();
-  const stream = await ai.models.generateContentStream({
-    model,
-    contents: prompt,
-    config: {
-      abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
-      systemInstruction: buildSystemInstruction(opts.systemInstruction),
-      ...(opts.useSearchGrounding ? { tools: [{ googleSearch: {} }] } : {}),
-    },
-  });
-
-  for await (const chunk of stream) {
-    if (chunk.text) {
-      yield chunk.text;
-    }
-  }
 }
 
 export interface FunctionCallHandler {

@@ -1,10 +1,8 @@
 export { Button, buttonClassName } from "./Button";
 export { LinkButton } from "./LinkButton";
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./Card";
+export { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./Card";
 export { Badge } from "./Badge";
 export { Progress } from "./Progress";
-export { Tabs } from "./Tabs";
 export { Skeleton } from "./Skeleton";
 export { EmptyState } from "./EmptyState";
-export { Modal } from "./Modal";
 export { Alert } from "./Alert";

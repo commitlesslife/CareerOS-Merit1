@@ -6,7 +6,7 @@ import type { Milestone } from "@/lib/types";
 const Line = (max: number) => z.string().min(1).max(max);
 
 /** AI output: one milestone, scheduled relative to today. */
-export const PlannedMilestoneSchema = z.object({
+const PlannedMilestoneSchema = z.object({
   title: Line(160),
   weeksFromNow: z.number().int().min(1).max(104),
   skills: z.array(Line(40)).max(5),

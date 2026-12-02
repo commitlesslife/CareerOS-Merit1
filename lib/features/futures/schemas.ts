@@ -7,7 +7,7 @@ export const MAX_PATHS = 3;
 const Short = z.string().min(1).max(200);
 
 /** AI output: one simulated future for a career path. */
-export const FutureProjectionSchema = z.object({
+const FutureProjectionSchema = z.object({
   title: z.string().min(1).max(120),
   streamOrDegree: Short,
   keyExams: z.array(z.string().min(1).max(80)).max(5),

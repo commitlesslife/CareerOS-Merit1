@@ -49,7 +49,7 @@ export const TestDriveEvaluationSchema = z.object({
   nextStep: z.string().min(1).max(300),
 });
 
-export const TestDriveTurnSchema = z.object({
+const TestDriveTurnSchema = z.object({
   situation: Situation,
   question: Question,
   answer: z.string().trim().min(1).max(600),
