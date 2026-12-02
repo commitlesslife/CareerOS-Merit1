@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Mic, MicOff } from "lucide-react";
+import { useVoiceInput } from "./speech/useVoiceInput";
 import { Button } from "./ui/Button";
 
 import type { SpeechLang } from "@/lib/language";
@@ -14,109 +14,35 @@ const LANG_LABELS: Record<SpeechLang, string> = {
   "te-IN": "Telugu",
 };
 
-const emptySubscribe = () => () => {};
-
-interface SpeechRecognitionAlternativeLike {
-  transcript: string;
+/** Disabled stand-in shown when the browser has no speech recognition. */
+function VoiceUnavailable({ langLabel }: { langLabel: string }) {
+  return (
+    <div className="inline-flex items-center gap-2">
+      <Button
+        variant="outline"
+        size="sm"
+        disabled
+        aria-label={`Voice input in ${langLabel} unavailable in this browser`}
+      >
+        <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Voice unavailable (use Chrome or Edge)</span>
+      </Button>
+    </div>
+  );
 }
 
-interface SpeechRecognitionResultLike {
-  0: SpeechRecognitionAlternativeLike;
-}
-
-interface SpeechRecognitionEventLike {
-  results: ArrayLike<SpeechRecognitionResultLike>;
-}
-
-interface SpeechRecognitionLike {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-}
-
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
-
-export function VoiceInput({
-  lang = "en-IN",
-  onTranscript,
-  disabled = false,
-}: {
+export interface VoiceInputProps {
   lang?: SpeechLang;
   onTranscript: (text: string) => void;
   disabled?: boolean;
-}) {
-  const supported = useSyncExternalStore(
-    emptySubscribe,
-    () => {
-      const win = window as unknown as {
-        SpeechRecognition?: SpeechRecognitionCtor;
-        webkitSpeechRecognition?: SpeechRecognitionCtor;
-      };
-      return Boolean(win.SpeechRecognition || win.webkitSpeechRecognition);
-    },
-    () => false
-  );
-  const [listening, setListening] = useState(false);
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+}
 
-  useEffect(() => {
-    return () => {
-      recognitionRef.current?.stop();
-    };
-  }, []);
-
-  const toggle = () => {
-    if (!supported) return;
-    if (listening) {
-      recognitionRef.current?.stop();
-      setListening(false);
-      return;
-    }
-
-    const win = window as unknown as {
-      SpeechRecognition?: SpeechRecognitionCtor;
-      webkitSpeechRecognition?: SpeechRecognitionCtor;
-    };
-    const Ctor = win.SpeechRecognition || win.webkitSpeechRecognition;
-    if (!Ctor) return;
-
-    const rec = new Ctor();
-    rec.lang = lang;
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-    rec.onresult = (event) => {
-      const transcript = event.results?.[0]?.[0]?.transcript ?? "";
-      if (transcript.trim()) onTranscript(transcript.trim());
-    };
-    rec.onerror = () => setListening(false);
-    rec.onend = () => setListening(false);
-    recognitionRef.current = rec;
-    setListening(true);
-    rec.start();
-  };
-
+/** Microphone toggle that dictates speech in the chosen language into a text field. */
+export function VoiceInput({ lang = "en-IN", onTranscript, disabled = false }: VoiceInputProps) {
+  const { supported, listening, toggle } = useVoiceInput(lang, onTranscript);
   const langLabel = LANG_LABELS[lang];
 
-  if (!supported) {
-    return (
-      <div className="inline-flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          disabled
-          aria-label={`Voice input in ${langLabel} unavailable in this browser`}
-        >
-          <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Voice unavailable (use Chrome or Edge)</span>
-        </Button>
-      </div>
-    );
-  }
+  if (!supported) return <VoiceUnavailable langLabel={langLabel} />;
 
   return (
     <Button
