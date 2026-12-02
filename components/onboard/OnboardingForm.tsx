@@ -62,7 +62,7 @@ function StepNavigation({ wizard }: { wizard: OnboardingFormState }) {
 export interface OnboardingFormProps {
   initial: OnboardingInput;
   onSubmit: (value: OnboardingInput) => void;
-  /** Optional slot above the steps, e.g. "Fill from my resume". */
+  /** Optional slot above the first step, e.g. "Fill from my resume". */
   renderHelper?: (prefill: OnboardingFormState["prefill"]) => ReactNode;
 }
 
@@ -74,7 +74,7 @@ export function OnboardingForm({ initial, onSubmit, renderHelper }: OnboardingFo
   return (
     <form onSubmit={wizard.submit} noValidate className="space-y-6">
       <StepProgress current={wizard.step} />
-      {renderHelper?.(wizard.prefill)}
+      {wizard.step === 0 ? renderHelper?.(wizard.prefill) : null}
       <ErrorSummary errors={wizard.errors} />
       <Card>
         <CardHeader>

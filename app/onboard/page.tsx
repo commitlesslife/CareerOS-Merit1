@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { OnboardingForm } from "@/components/onboard/OnboardingForm";
+import { ResumeImport } from "@/components/onboard/ResumeImport";
 import { Button } from "@/components/ui";
 import { makeEvent } from "@/lib/client/activity";
 import { EDUCATION_LABELS } from "@/lib/features/profile-brief";
@@ -48,7 +49,7 @@ export default function OnboardPage() {
   return (
     <AppShell
       title="Your profile"
-      description="Two minutes about you. Every agent uses this to personalise your journey."
+      description="Four quick steps about you. Every agent uses this to personalise your journey."
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-sm text-ink-300">
@@ -65,6 +66,7 @@ export default function OnboardPage() {
         key={`${profile.id}-${hydrated}-${profile.name}`}
         initial={initial}
         onSubmit={save}
+        renderHelper={(prefill) => <ResumeImport onPrefill={prefill} />}
       />
     </AppShell>
   );

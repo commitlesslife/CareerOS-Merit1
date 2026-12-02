@@ -11,6 +11,13 @@ export interface GenerateOptions {
   systemInstruction?: string;
   useSearchGrounding?: boolean;
   model?: string;
+  /** Files sent alongside the prompt, e.g. an uploaded resume PDF (base64). */
+  attachments?: readonly GeminiAttachment[];
+}
+
+export interface GeminiAttachment {
+  mimeType: string;
+  data: string;
 }
 
 /** Per-call timeout so one stuck model cannot hold a request open. */

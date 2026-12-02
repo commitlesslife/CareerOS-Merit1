@@ -8,10 +8,11 @@ import {
   getModelChain,
   modelHealth,
   preferModel,
+  type GeminiAttachment,
   type GenerateOptions,
 } from "./gemini/client";
 
-export type { GenerateOptions } from "./gemini/client";
+export type { GeminiAttachment, GenerateOptions } from "./gemini/client";
 export {
   runFunctionCallingLoop,
   type FunctionCallHandler,
@@ -23,6 +24,13 @@ export { generateSpeech, type GeneratedSpeech } from "./gemini/speech";
 /** Adds Google Search grounding to a request only when the caller asked for it. */
 function searchTools(useSearchGrounding?: boolean) {
   return useSearchGrounding ? { tools: [{ googleSearch: {} }] } : {};
+}
+
+/** Plain prompt, or one user turn with the prompt followed by any attached files. */
+function promptContents(prompt: string, attachments: readonly GeminiAttachment[] = []) {
+  if (attachments.length === 0) return prompt;
+  const files = attachments.map((a) => ({ inlineData: { mimeType: a.mimeType, data: a.data } }));
+  return [{ role: "user", parts: [{ text: prompt }, ...files] }];
 }
 
 /** Tells the model why its last answer was rejected so the single repair attempt can fix it. */
@@ -44,7 +52,7 @@ export async function generateJSON<T>(
   const callModelOnce = async (model: string, attemptPrompt: string): Promise<string> => {
     const response = await ai.models.generateContent({
       model,
-      contents: attemptPrompt,
+      contents: promptContents(attemptPrompt, opts.attachments),
       config: {
         abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
         systemInstruction,
