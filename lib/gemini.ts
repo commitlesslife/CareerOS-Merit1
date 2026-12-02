@@ -324,7 +324,7 @@ export interface GeneratedSpeech {
  * Generates natural speech with a Gemini TTS model. Used when the browser has
  * no voice for the language (common for Telugu and Hindi on desktop).
  */
-export async function generateSpeech(text: string, languageName: string): Promise<GeneratedSpeech> {
+export async function generateSpeech(text: string, languageCode: string): Promise<GeneratedSpeech> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not set in environment variables.");
 
@@ -340,19 +340,15 @@ export async function generateSpeech(text: string, languageName: string): Promis
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
           body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: `Read the following aloud in ${languageName}, warmly and clearly:
-${text}`,
-                  },
-                ],
-              },
-            ],
+            // Only the words to speak go in the content — any instruction here gets read aloud.
+            // The language travels in speechConfig.languageCode instead.
+            contents: [{ parts: [{ text }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
-              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+              speechConfig: {
+                languageCode,
+                voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+              },
             },
           }),
         }

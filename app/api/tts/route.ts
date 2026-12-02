@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { withApi } from "@/lib/api";
 import { TtsRequestSchema } from "@/lib/features/tts/schemas";
 import { generateSpeech } from "@/lib/gemini";
-import { LANGUAGE_PROMPT_NAMES } from "@/lib/language";
+import { SPEECH_LANG } from "@/lib/language";
 import { speechRateLimiter } from "@/lib/rateLimit";
 import { toWav } from "@/lib/speech";
 
@@ -10,7 +10,7 @@ import { toWav } from "@/lib/speech";
 export const POST = withApi(
   TtsRequestSchema,
   async (body) => {
-    const speech = await generateSpeech(body.text, LANGUAGE_PROMPT_NAMES[body.language]);
+    const speech = await generateSpeech(body.text, SPEECH_LANG[body.language]);
     const wav = toWav(speech.audio, speech.mimeType);
     return new NextResponse(Buffer.from(wav), {
       headers: {

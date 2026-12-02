@@ -92,7 +92,8 @@ describe("POST /api/tts", () => {
     expect(res.headers.get("Content-Type")).toBe("audio/wav");
     const bytes = new Uint8Array(await res.arrayBuffer());
     expect(ascii(bytes, 0, 4)).toBe("RIFF");
-    expect(vi.mocked(generateSpeech).mock.calls[0]?.[1]).toContain("Telugu");
+    // Only the text is sent; the language travels as a BCP-47 code, never as spoken instructions.
+    expect(vi.mocked(generateSpeech)).toHaveBeenCalledWith("నమస్తే", "te-IN");
   });
 
   it("rejects unsupported languages and oversized chunks without calling the model", async () => {
