@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { IdentityKitSchema } from "./features/identity/records";
+import { InterviewSessionSchema } from "./features/interview/records";
+import { ApplicationSchema } from "./features/tracker/records";
 
 const NameString = z.string().max(80);
 const ShortString = z.string().max(500);
@@ -196,4 +199,8 @@ export const StudentProfileSchema = z.object({
   opportunities: z.array(OpportunitySchema).max(50),
   pendingApprovals: z.array(PendingApprovalSchema).max(50),
   activityLog: z.array(AgentEventSchema).max(200),
+  // Added after launch: defaults keep profiles saved by earlier versions valid.
+  identityKit: IdentityKitSchema.optional(),
+  interviewSessions: z.array(InterviewSessionSchema).max(20).default([]),
+  applications: z.array(ApplicationSchema).max(50).default([]),
 });

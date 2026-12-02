@@ -1,3 +1,4 @@
+import { ARJUN_EXTRAS, PRIYA_EXTRAS } from "./demo-records";
 import type { DemoPersonaId, StudentProfile } from "./types";
 
 export const EMPTY_PROFILE: StudentProfile = {
@@ -26,6 +27,8 @@ export const EMPTY_PROFILE: StudentProfile = {
   opportunities: [],
   pendingApprovals: [],
   activityLog: [],
+  interviewSessions: [],
+  applications: [],
 };
 
 export const DEMO_PERSONAS: Record<DemoPersonaId, StudentProfile> = {
@@ -97,6 +100,7 @@ export const DEMO_PERSONAS: Record<DemoPersonaId, StudentProfile> = {
           "Loaded Priya Reddy's Class 10 profile (Hyderabad, Telugu preferred). Ready for Career Test Drive.",
       },
     ],
+    ...PRIYA_EXTRAS,
   },
   arjun: {
     id: "demo-arjun",
@@ -227,5 +231,6 @@ export const DEMO_PERSONAS: Record<DemoPersonaId, StudentProfile> = {
         detail: "Found Smart India Hackathon (94% match) based on React + Python skills.",
       },
     ],
+    ...ARJUN_EXTRAS,
   },
 };

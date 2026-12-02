@@ -1,0 +1,51 @@
+import { describe, expect, it } from "vitest";
+import { DEMO_PERSONAS, EMPTY_PROFILE } from "@/lib/demo";
+import { sessionScore } from "@/lib/features/interview/records";
+import { ApplicationSchema } from "@/lib/features/tracker/records";
+import { StudentProfileSchema } from "@/lib/schemas";
+
+describe("profile records added after launch", () => {
+  it("still loads a profile saved before applications and interviews existed", () => {
+    const legacy: Record<string, unknown> = { ...EMPTY_PROFILE };
+    delete legacy.applications;
+    delete legacy.interviewSessions;
+    const parsed = StudentProfileSchema.parse(legacy);
+    expect(parsed.applications).toEqual([]);
+    expect(parsed.interviewSessions).toEqual([]);
+    expect(parsed.identityKit).toBeUndefined();
+  });
+
+  it("keeps both demo personas valid against the schema", () => {
+    for (const persona of Object.values(DEMO_PERSONAS)) {
+      expect(StudentProfileSchema.safeParse(persona).success).toBe(true);
+    }
+  });
+
+  it("rejects application links that are not public https", () => {
+    const base = DEMO_PERSONAS.arjun.applications[0];
+    expect(ApplicationSchema.safeParse({ ...base, url: "javascript:alert(1)" }).success).toBe(
+      false
+    );
+    expect(ApplicationSchema.safeParse({ ...base, url: "http://localhost:3000" }).success).toBe(
+      false
+    );
+    expect(ApplicationSchema.safeParse({ ...base, url: "" }).success).toBe(true);
+  });
+
+  it("rejects malformed deadlines", () => {
+    const base = DEMO_PERSONAS.arjun.applications[0];
+    expect(ApplicationSchema.safeParse({ ...base, deadline: "20/12/2026" }).success).toBe(false);
+  });
+});
+
+describe("sessionScore", () => {
+  it("averages answer scores to one decimal", () => {
+    const answers = DEMO_PERSONAS.arjun.interviewSessions[0].answers;
+    const session = { answers: [answers[0], { ...answers[0], score: 9 }] };
+    expect(sessionScore(session)).toBe(7.5);
+  });
+
+  it("is zero for an unanswered session", () => {
+    expect(sessionScore({ answers: [] })).toBe(0);
+  });
+});

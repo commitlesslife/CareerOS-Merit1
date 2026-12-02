@@ -236,7 +236,7 @@ lib/features/*       per-feature schemas.ts (zod), prompts.ts (pure), service.ts
 lib/agents/          orchestrator, typed tools, chat context builder
 lib/gemini.ts        resilient Gemini client (structured output, grounding, function calling)
 lib/api.ts           secure route wrapper · lib/rateLimit.ts · lib/log.ts · lib/url.ts
-lib/journey.ts       the seven-chapter story model
+lib/journey.ts       the chapter-by-chapter story model
 data/knowledge/      curated Indian streams, exams, careers and opportunities
 tests/               Vitest unit and component tests
 ```
