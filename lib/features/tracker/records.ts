@@ -1,7 +1,14 @@
 import { z } from "zod";
 import { isSafeHttpsUrl } from "@/lib/url";
 
-export const ApplicationKindSchema = z.enum(["internship", "job", "hackathon", "scholarship"]);
+export const ApplicationKindSchema = z.enum([
+  "internship",
+  "job",
+  "hackathon",
+  "scholarship",
+  "fellowship",
+  "exam",
+]);
 
 /** Pipeline stages, in the order an application moves through them. */
 export const ApplicationStatusSchema = z.enum([

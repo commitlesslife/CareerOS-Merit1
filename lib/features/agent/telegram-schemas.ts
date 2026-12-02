@@ -10,6 +10,18 @@ export const TelegramRequestSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("config") }),
   z.object({ action: z.literal("link"), code: z.string().regex(TELEGRAM_LINK_CODE_PATTERN) }),
   z.object({ action: z.literal("test"), chatId: z.string().regex(TELEGRAM_CHAT_ID_PATTERN) }),
+  z.object({
+    action: z.literal("remind"),
+    chatId: z.string().regex(TELEGRAM_CHAT_ID_PATTERN),
+    items: z
+      .array(
+        z.object({
+          title: z.string().trim().min(1).max(120),
+          days: z.number().int().min(0).max(60),
+        })
+      )
+      .max(10),
+  }),
 ]);
 
 export type TelegramRequest = z.infer<typeof TelegramRequestSchema>;
@@ -17,7 +29,8 @@ export type TelegramRequest = z.infer<typeof TelegramRequestSchema>;
 export type TelegramResponse =
   | { ok: true; kind: "config"; enabled: boolean; botUsername: string | null }
   | { ok: true; kind: "link"; chatId: string | null }
-  | { ok: true; kind: "test"; sent: boolean };
+  | { ok: true; kind: "test"; sent: boolean }
+  | { ok: true; kind: "remind"; sent: boolean };
 
 /** Generates a random link code for the `/start <code>` deep link. */
 export function createLinkCode(): string {

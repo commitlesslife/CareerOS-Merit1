@@ -1,26 +1,37 @@
 import { withApi } from "@/lib/api";
-import { telegramRateLimiter } from "@/lib/rateLimit";
 import {
   TelegramRequestSchema,
+  type TelegramRequest,
   type TelegramResponse,
 } from "@/lib/features/agent/telegram-schemas";
+import { formatDeadlineReminder } from "@/lib/features/tracker/reminder";
+import { telegramRateLimiter } from "@/lib/rateLimit";
 import { findChatByLinkCode, getTelegramConfig, sendTelegramMessage } from "@/lib/telegram";
 
-/** POST /api/telegram — check config, link a chat via /start code, or send a test alert. */
-export const POST = withApi(
-  TelegramRequestSchema,
-  async (body): Promise<TelegramResponse> => {
-    if (body.action === "config") {
+const CONNECTED_MESSAGE =
+  "✅ CareerOS is connected. Your agents will send weekly check-ins here — you approve every action in the app.";
+
+/** Handles one Telegram action. Message text is always built on the server, never taken from the client. */
+async function handleTelegram(body: TelegramRequest): Promise<TelegramResponse> {
+  switch (body.action) {
+    case "config":
       return { ok: true, kind: "config", ...getTelegramConfig() };
-    }
-    if (body.action === "link") {
+    case "link":
       return { ok: true, kind: "link", chatId: await findChatByLinkCode(body.code) };
+    case "test":
+      return {
+        ok: true,
+        kind: "test",
+        sent: await sendTelegramMessage(body.chatId, CONNECTED_MESSAGE),
+      };
+    case "remind": {
+      const text = formatDeadlineReminder(body.items);
+      return { ok: true, kind: "remind", sent: await sendTelegramMessage(body.chatId, text) };
     }
-    const sent = await sendTelegramMessage(
-      body.chatId,
-      "✅ CareerOS is connected. Your agents will send weekly check-ins here — you approve every action in the app."
-    );
-    return { ok: true, kind: "test", sent };
-  },
-  { rateLimiter: telegramRateLimiter }
-);
+  }
+}
+
+/** POST /api/telegram — check config, link a chat, send a test alert or a deadline reminder. */
+export const POST = withApi(TelegramRequestSchema, handleTelegram, {
+  rateLimiter: telegramRateLimiter,
+});
