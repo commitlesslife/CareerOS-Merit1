@@ -22,6 +22,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the Open Graph image; set SITE_URL to the deployed URL.
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
   title: "CareerOS@Merit — Your Career GPS",
   description:
     "AI-native Career GPS for Indian students: Career Test Drives, Parallel Futures, Proof-of-Work viva, and autonomous Career Agents.",

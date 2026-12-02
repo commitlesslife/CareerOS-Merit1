@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Languages, ShieldCheck, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CareerRibbon } from "@/components/landing/CareerRibbon";
 import { ChapterArt } from "@/components/landing/ChapterArt";
 import { HeroCollage } from "@/components/landing/HeroCollage";
@@ -82,15 +83,12 @@ export default function LandingPage() {
     <div className="bg-topo paper-grain relative flex min-h-screen flex-col text-ink-100">
       <header className="border-b border-ink-800">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="CareerOS home">
-            <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-              <path
-                d="M16 3c-5 0-9 3.9-9 8.8C7 18.5 16 29 16 29s9-10.5 9-17.2C25 6.9 21 3 16 3z"
-                className="fill-brand-500"
-              />
-              <circle cx="16" cy="12" r="3.6" className="fill-marigold-400" />
-            </svg>
-            <span className="font-display text-xl font-semibold tracking-tight">CareerOS</span>
+          <Link
+            href="/"
+            aria-label="CareerOS home"
+            className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          >
+            <BrandLogo size="lg" />
           </Link>
           <LinkButton href="/agent" variant="ghost" size="sm">
             Open workspace

@@ -18,6 +18,7 @@ import {
 import { CHAPTERS, chapterIndex, chapterNumber, journeyPercent } from "@/lib/journey";
 import { useProfile } from "@/lib/store";
 import type { DemoPersonaId } from "@/lib/types";
+import { BrandLogo } from "./BrandLogo";
 import { LinkButton } from "./ui/LinkButton";
 
 const CHAPTER_ICONS: Record<string, LucideIcon> = {
@@ -30,20 +31,15 @@ const CHAPTER_ICONS: Record<string, LucideIcon> = {
   "/agent": Bot,
 };
 
-/** Brand mark: a marigold route pin. */
+/** Home link with the CareerOS brand. */
 function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-2.5" aria-label="CareerOS home">
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-        <path
-          d="M16 3c-5 0-9 3.9-9 8.8C7 18.5 16 29 16 29s9-10.5 9-17.2C25 6.9 21 3 16 3z"
-          className="fill-brand-500"
-        />
-        <circle cx="16" cy="12" r="3.6" className="fill-marigold-400" />
-      </svg>
-      <span className="font-display text-lg font-semibold tracking-tight text-ink-100">
-        CareerOS
-      </span>
+    <Link
+      href="/"
+      aria-label="CareerOS home"
+      className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+    >
+      <BrandLogo />
     </Link>
   );
 }
