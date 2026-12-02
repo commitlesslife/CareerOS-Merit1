@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { TOOL_REGISTRY } from "@/lib/agents/tools";
+import { parseToolArgs } from "@/lib/agents/tools/args";
 import type { AgentToolContext } from "@/lib/agents/types";
 import { DEMO_PERSONAS } from "@/lib/demo";
 import type { AgentEvent, StudentProfile } from "@/lib/types";
@@ -82,5 +84,22 @@ describe("agent tools", () => {
     expect(getProfile().pendingApprovals.length).toBe(1);
     expect(getProfile().pendingApprovals[0].status).toBe("pending");
     expect(getProfile().pendingApprovals[0].id).toMatch(/^app-/);
+  });
+});
+
+describe("parseToolArgs", () => {
+  const Schema = z.object({ query: z.string().max(3).default("") });
+
+  it("returns parsed data with defaults applied", () => {
+    expect(parseToolArgs(Schema, {}, "demo")).toEqual({ ok: true, data: { query: "" } });
+  });
+
+  it("turns a validation failure into the error payload the model sees", () => {
+    const parsed = parseToolArgs(Schema, { query: "too long" }, "demo");
+    expect(parsed.ok).toBe(false);
+    if (!parsed.ok) {
+      expect(parsed.failure.ok).toBe(false);
+      expect(parsed.failure.error).toEqual(expect.any(String));
+    }
   });
 });
