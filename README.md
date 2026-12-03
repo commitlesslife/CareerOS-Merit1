@@ -347,7 +347,7 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 ## Testing
 
 ```bash
-npm test                # Vitest: 494 tests across 75 files
+npm test                # Vitest: 495 tests across 76 files
 npm run test:coverage   # the same, failing if lib/ drops below 80% coverage (70% branches)
 npm run check           # lint + typecheck + tests with coverage + production build
 ```
