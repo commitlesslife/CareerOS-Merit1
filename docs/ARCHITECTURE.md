@@ -119,7 +119,7 @@ exactly.
 | ----- | ----------------------- | ----------------------------------------------------------- |
 | Lint  | `npm run lint`          | Any ESLint error or warning, including the size limits      |
 | Types | `npm run typecheck`     | Any TypeScript error (strict mode)                          |
-| Tests | `npm run test:coverage` | A failing test, or `lib/` coverage under 80% (branches 70%) |
+| Tests | `npm run test:coverage` | A failing test, or `lib/` coverage under 85% (branches 75%) |
 | Build | `npm run build`         | Any build error                                             |
 
 CI (`.github/workflows/ci.yml`) runs all four on every push and pull request.

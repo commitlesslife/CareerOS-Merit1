@@ -55,6 +55,45 @@ Shareable demo links: append `?demo=priya` or `?demo=arjun` to any page, e.g. `/
    blank. On step 3, try the **1-minute interest quiz**; on step 1, _Have a resume?_ pre-fills
    every step. Press **Back to my profile** in a later demo and the student's own answers return.
 
+## Evaluation scorecard
+
+One rule runs through the code: **the model writes, our code decides.** Scores, matches,
+dates, eligibility, verified skills and plan budgets come from deterministic, tested functions;
+Gemini writes the words around them and its output is validated before anything uses it.
+
+| Criterion                       | What is implemented                                                                                                                                                                                                                                             | Where                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → one-line route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once    | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
+| **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings     | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
+| **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call            | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
+| **Testing**                     | 495 Vitest tests in 76 files: unit, route-handler, component and axe-core accessibility tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 85% (currently about 87%)                                                  | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
+| **Accessibility**               | WCAG 2.1 AA target: skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `components/`, `app/globals.css`, `tests/a11y.test.tsx`                                                                 |
+| **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                     | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
+
+## Requirements traceability
+
+Each requirement, the code that meets it, and the tests that prove it (all in `tests/`).
+
+| Requirement                                  | Implementation                                                        | Tests                                                                                                                                             |
+| -------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Interest and aptitude assessment             | `lib/features/interest-quiz.ts`, `lib/features/test-drive/`           | `interestQuiz.test.tsx` ("ranks the most-ticked types first"), `testDrive.test.ts`, `testDriveRoute.test.ts`                                      |
+| Explainable career recommendations           | `lib/features/test-drive/roles.ts` (`recommendRoles`)                 | `testDrive.test.ts` ("ranks software engineer first for coding, computers and maths"), `learning.test.ts`                                         |
+| Parallel futures and the parent brief        | `lib/features/futures/`, `lib/features/parents/`                      | `futures.test.ts` ("grounds the prompt in the knowledge base"), `parents.test.ts`                                                                 |
+| Dated roadmap that reroutes with approval    | `lib/features/roadmap/`, `lib/features/agent/approvals.ts`            | `roadmapService.test.ts`, `milestones.test.ts`, `approvals.test.ts` ("applies an approved reroute, keeping done milestones")                      |
+| Courses and certifications for the student   | `lib/features/learning/recommend.ts`, `data/knowledge/learning.json`  | `learning.test.ts` ("ranks a skill gap from the last job check above a plain interest")                                                           |
+| Verified skills from real code               | `lib/features/proof/`, `lib/github-files.ts`                          | `proof.test.ts` ("keeps real snippets and blanks invented ones"), `githubFiles.test.ts`, `VivaRunner.test.tsx`                                    |
+| Opportunity matching with reasons            | `lib/features/agent/matching.ts`, `data/knowledge/opportunities.json` | `matching.test.ts` ("scores verified skills higher than self-reported ones"), `learning.test.ts` ("matches open source, competitions and events") |
+| Application tracking and reminders           | `lib/features/tracker/`, `lib/telegram.ts`                            | `tracker.test.ts`, `ApplicationTracker.test.tsx`, `telegramSigning.test.ts`, `calendar.test.ts`                                                   |
+| Job gap analysis and sprint                  | `lib/features/gap/`, `components/gap/useGapCompiler.ts`               | `gap.test.ts`, `gapPage.test.tsx` ("adds its four-week sprint to the roadmap once")                                                               |
+| Resume, LinkedIn and interview practice      | `lib/features/identity/`, `lib/features/interview/`                   | `identity.test.ts` ("keeps skills and education from our records, not from the model"), `interview.test.ts`                                       |
+| Readiness and progress tracking              | `lib/features/base-camp/`                                             | `readiness.test.ts`, `baseCampSummary.test.ts`, `BaseCamp.test.tsx`                                                                               |
+| Weekly multi-agent cycle, student in control | `lib/features/agent/cycle.ts`, `lib/agents/`                          | `agentCycle.test.ts`, `agentRoute.test.ts` ("returns tool changes and their events"), `tools.test.ts`                                             |
+| Career Agent chat with memory                | `lib/agents/context.ts`, `lib/agents/orchestrator.ts`                 | `agentContext.test.ts` ("carries the recent conversation"), `AskCareerOS.test.tsx`                                                                |
+| Safe API boundary                            | `lib/api.ts`, `lib/rateLimit.ts`                                      | `api.test.ts` ("never leaks internal error text"), `rateLimit.test.ts`, `resumeImportRoute.test.ts`                                               |
+| Resilient AI calls                           | `lib/ai-helpers.ts`, `lib/gemini/`                                    | `aiHelpers.test.ts` ("skips a cooling model on the next request"), `generateJson.test.ts`                                                         |
+| Student data stays theirs                    | `lib/store.tsx`, `lib/demo-session.ts`, `firestore.rules`             | `store.test.tsx`, `demoSession.test.tsx` ("restores it exactly on exit"), `firebase.test.ts`                                                      |
+| Accessible screens                           | `components/`                                                         | `a11y.test.tsx` (axe-core on every chapter page), `OnboardingForm.test.tsx` (focus on each step)                                                  |
+
 ## The problem
 
 Career guidance in India is scattered across coaching centres, relatives, YouTube, job portals and
@@ -348,7 +387,7 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 
 ```bash
 npm test                # Vitest: 495 tests across 76 files
-npm run test:coverage   # the same, failing if lib/ drops below 80% coverage (70% branches)
+npm run test:coverage   # the same, failing if lib/ drops below 85% coverage (75% branches)
 npm run check           # lint + typecheck + tests with coverage + production build
 ```
 
@@ -470,6 +509,24 @@ docs/ARCHITECTURE.md how the code is organised and how to add a feature
 firestore.rules      Firestore security rules for synced journeys and public portfolios
 tests/               Vitest unit and component tests
 ```
+
+## Limitations
+
+Said plainly, so nothing here is oversold:
+
+- **Curated catalog.** Opportunities, courses and exams come from a hand-checked list of about
+  75 entries. Dates change every year, so the app shows the usual window and asks the student to
+  confirm on the official site. Live Google Search adds fresh leads when switched on.
+- **Local-first by default.** Without sign-in the journey lives in one browser. Google sign-in and
+  cloud sync are optional and only run where the `FIREBASE_*` settings are configured.
+- **Proof of Work checks understanding, not account ownership.** A skill is verified by a viva on
+  the repository's code; tying it to the student's own GitHub account needs GitHub sign-in.
+- **Agents run when asked.** The weekly cycle runs when the student starts it; a scheduler for
+  fully automatic digests is future scope.
+- **Rate limiting is per server instance**, in memory. Several Cloud Run instances each keep their
+  own count, and the platform's own limits sit in front.
+- **AI output can be wrong.** Everything consequential is a proposal the student approves, and
+  facts come from the catalog or search sources, not from model text.
 
 ## Scalability and future scope
 
