@@ -4,7 +4,7 @@ import { CAREER_AREAS, type CareerArea } from "@/lib/career-areas";
 /** One area: its number, the student's question, what CareerOS does and where to go. */
 function AreaTile({ area }: { area: CareerArea }) {
   return (
-    <li className="flex flex-col rounded-2xl border border-ink-800 bg-surface/80 p-4">
+    <li className="flex flex-col rounded-2xl border border-ink-800 bg-surface/80 p-4 transition-transform duration-(--duration-fast) ease-standard hover:-translate-y-0.5">
       <p className="font-mono text-xs text-marigold-600">{String(area.id).padStart(2, "0")}</p>
       <h3 className="mt-1 font-display text-lg leading-snug text-ink-50">{area.title}</h3>
       <p className="text-sm text-ink-400 italic">{area.question}</p>

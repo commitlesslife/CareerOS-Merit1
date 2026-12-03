@@ -8,7 +8,7 @@ function Stat({ label, value, href }: { label: string; value: ReactNode; href: s
   return (
     <Link
       href={href}
-      className="block rounded-2xl border border-ink-800 bg-surface p-4 transition-colors hover:border-ink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+      className="block rounded-2xl border border-ink-800 bg-surface p-4 transition-[transform,border-color] duration-(--duration-fast) ease-standard hover:-translate-y-0.5 hover:border-ink-600 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
     >
       <span className="block text-xs text-ink-400">{label}</span>
       <span className="mt-1 block font-display text-2xl text-ink-50">{value}</span>

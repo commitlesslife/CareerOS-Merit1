@@ -26,7 +26,7 @@ export function Progress({ value, max = 100, label, className = "" }: ProgressPr
         className="h-2 w-full overflow-hidden rounded-full bg-ink-800/90"
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300 transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-300 transition-[width] duration-(--duration-story) ease-route"
           style={{ width: `${pct}%` }}
         />
       </div>

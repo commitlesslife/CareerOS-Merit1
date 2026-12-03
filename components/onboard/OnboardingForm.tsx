@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Alert, Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import type { OnboardingInput } from "@/lib/features/onboarding";
@@ -59,6 +59,20 @@ function StepNavigation({ wizard }: { wizard: OnboardingFormState }) {
   );
 }
 
+/** Moves focus to the new step's heading after Continue or Back, so screen readers announce it. */
+function useStepFocus(step: number) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    headingRef.current?.focus();
+  }, [step]);
+  return headingRef;
+}
+
 export interface OnboardingFormProps {
   initial: OnboardingInput;
   onSubmit: (value: OnboardingInput) => void;
@@ -70,15 +84,18 @@ export interface OnboardingFormProps {
 export function OnboardingForm({ initial, onSubmit, renderHelper }: OnboardingFormProps) {
   const wizard = useOnboardingForm(initial, onSubmit);
   const step = ONBOARDING_STEPS[wizard.step];
+  const headingRef = useStepFocus(wizard.step);
 
   return (
     <form onSubmit={wizard.submit} noValidate className="space-y-6">
       <StepProgress current={wizard.step} />
       {wizard.step === 0 ? renderHelper?.(wizard.prefill) : null}
       <ErrorSummary errors={wizard.errors} />
-      <Card>
+      <Card key={wizard.step} className="animate-step-in">
         <CardHeader>
-          <CardTitle>{step?.title}</CardTitle>
+          <CardTitle ref={headingRef} tabIndex={-1} className="focus:outline-none">
+            {step?.title}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <CurrentStep wizard={wizard} />

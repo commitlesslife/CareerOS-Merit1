@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { OnboardingForm } from "@/components/onboard/OnboardingForm";
 import { fieldErrorsFrom, isCollegeStage } from "@/components/onboard/steps/useOnboardingForm";
 import type { OnboardingInput } from "@/lib/features/onboarding";
+import { ONBOARDING_STEPS } from "@/lib/features/onboarding-steps";
 
 const blank: OnboardingInput = {
   name: "",
@@ -62,6 +63,12 @@ describe("OnboardingForm", () => {
     expect(screen.getByText("Please fix these before continuing")).toBeInTheDocument();
     expect(screen.getByLabelText("Your name")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByText(/Step 1 of 4/)).toBeInTheDocument();
+  });
+
+  it("moves focus to the next step's heading so it is announced", () => {
+    render(<OnboardingForm initial={blank} onSubmit={vi.fn()} />);
+    fillAboutYou();
+    expect(screen.getByRole("heading", { name: ONBOARDING_STEPS[1]?.title })).toHaveFocus();
   });
 
   it("suggests cities for the chosen state", () => {

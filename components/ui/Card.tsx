@@ -23,11 +23,8 @@ export function CardHeader({
   );
 }
 
-export function CardTitle({
-  className = "",
-  children,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+/** Card heading; accepts a ref so a flow can move focus to it. */
+export function CardTitle({ className = "", children, ...props }: React.ComponentProps<"h3">) {
   return (
     <h3
       className={`font-display text-lg font-semibold tracking-tight text-ink-100 ${className}`}

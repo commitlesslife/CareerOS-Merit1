@@ -52,7 +52,7 @@ export function AskCareerOS() {
         aria-labelledby={titleId}
         hidden={!panel.open}
         onKeyDown={panel.onKeyDown}
-        className="max-h-[70vh] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-ink-700 bg-paper p-4 shadow-2xl"
+        className="animate-panel-in max-h-[70vh] w-[min(26rem,calc(100vw-2rem))] origin-bottom-right overflow-y-auto rounded-2xl border border-ink-700 bg-paper p-4 shadow-2xl"
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 id={titleId} className="font-display text-lg text-ink-50">

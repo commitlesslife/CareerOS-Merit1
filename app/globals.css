@@ -65,13 +65,27 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-fraunces), Georgia, serif;
 
-  --animate-rise: rise 0.5s ease-out both;
+  /*
+   * Motion vocabulary: a few named easings and durations, used through these
+   * tokens instead of one-off values, so every movement feels like the same product.
+   */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  --ease-route: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-rise: rise var(--duration-slow) var(--ease-enter) both;
+  /* A wizard step arriving from the right as the student moves forward. */
+  --animate-step-in: step-in var(--duration-moderate) var(--ease-enter) both;
+  /* Floating panels grow out of the button that opened them. */
+  --animate-panel-in: panel-in var(--duration-base) var(--ease-enter) both;
   /* Movement only (no fade), for above-the-fold text so it paints immediately. */
   --animate-lift: lift 0.5s ease-out both;
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 8s ease-in-out infinite;
   --animate-marquee: marquee 40s linear infinite;
-  --animate-pop: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  --animate-pop: pop 0.6s var(--ease-spring) both;
   --animate-twinkle: twinkle 3s ease-in-out infinite;
   --animate-shooting-star: shooting-star 9s ease-in infinite;
 
@@ -140,6 +154,28 @@
     }
   }
 
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -154,6 +190,12 @@
 
 :root {
   color-scheme: light;
+  --duration-instant: 90ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-moderate: 320ms;
+  --duration-slow: 480ms;
+  --duration-story: 700ms;
 }
 
 html,
@@ -176,8 +218,8 @@ body {
   opacity: 0;
   transform: translateY(18px);
   transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
+    opacity var(--duration-story) var(--ease-enter),
+    transform var(--duration-story) var(--ease-enter);
 }
 .reveal[data-visible="true"] {
   opacity: 1;
