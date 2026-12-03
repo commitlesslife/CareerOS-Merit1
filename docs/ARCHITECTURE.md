@@ -116,11 +116,12 @@ exactly.
 
 ## Quality gates
 
-| Gate  | Command                 | Fails on                                                    |
-| ----- | ----------------------- | ----------------------------------------------------------- |
-| Lint  | `npm run lint`          | Any ESLint error or warning, including the size limits      |
-| Types | `npm run typecheck`     | Any TypeScript error (strict mode)                          |
-| Tests | `npm run test:coverage` | A failing test, or `lib/` coverage under 85% (branches 75%) |
-| Build | `npm run build`         | Any build error                                             |
+| Gate   | Command                 | Fails on                                                    |
+| ------ | ----------------------- | ----------------------------------------------------------- |
+| Lint   | `npm run lint`          | Any ESLint error or warning, including the size limits      |
+| Format | `npm run format:check`  | Any file Prettier would change                              |
+| Types  | `npm run typecheck`     | Any TypeScript error (strict mode)                          |
+| Tests  | `npm run test:coverage` | A failing test, or `lib/` coverage under 90% (branches 80%) |
+| Build  | `npm run build`         | Any build error                                             |
 
-CI (`.github/workflows/ci.yml`) runs all four on every push and pull request.
+CI (`.github/workflows/ci.yml`) runs all of these on every push and pull request.

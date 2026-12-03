@@ -1,7 +1,14 @@
 /**
  * The eight areas a Career OS has to cover, in the problem statement's own words,
- * and the CareerOS screens that deliver each one. Chapters point back here so a
- * student (or a judge) can always see which part of the journey a screen serves.
+ * and the CareerOS screens that deliver each one.
+ *
+ * The brief: "Build an AI-Powered Career OS — a personalised, intelligent career ecosystem
+ * that helps individuals discover their potential, make informed career decisions, build
+ * relevant skills, gain practical experience and achieve their professional aspirations."
+ *
+ * Chapters point back here so a student (or a judge) can always see which part of the
+ * journey a screen serves. The mapping to pages, routes and tests is in
+ * docs/PROBLEM-STATEMENT.md.
  */
 export interface CareerAreaLink {
   href: string;

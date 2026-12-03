@@ -22,6 +22,10 @@ Run** and **Firebase**.
   _Arjun_ (3rd-year B.Tech CSE, Tier-3 college), one click from the landing page or the top bar.
   Opening a demo never overwrites your own profile.
 - **No login needed.** Everything works in the browser; Google sign-in is optional.
+- **Start here (60 seconds):** open [Base Camp as Arjun](https://careeros-merit-314990470691.asia-southeast1.run.app/base-camp?demo=arjun), press
+  **Plan my 1 hr**, then **Ask CareerOS** at the bottom right. All eight problem-statement areas,
+  quoted from the brief with live links, routes and tests:
+  [docs/PROBLEM-STATEMENT.md](docs/PROBLEM-STATEMENT.md).
 
 ![Base Camp: next step, plan my day, career readiness and the eight Career OS areas](docs/screenshots/base-camp.png)
 
@@ -66,9 +70,22 @@ Gemini writes the words around them and its output is validated before anything 
 | **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → thin route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once        | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
 | **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings     | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
 | **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call            | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
-| **Testing**                     | 499 Vitest tests in 77 files: unit, route-handler, component and axe-core accessibility tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 85% (currently about 87%)                                                  | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
+| **Testing**                     | 539 Vitest tests in 80 files: unit, route-handler, component, axe-core accessibility and colour-contrast tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 91%)                                 | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
 | **Accessibility**               | WCAG 2.1 AA target: skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `components/`, `app/globals.css`, `tests/a11y.test.tsx`                                                                 |
 | **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                     | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
+
+**Code quality, measured** (run `npm run check` to reproduce):
+
+| Measure                                     | Value                                                                                                     |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Source files / lines (app, components, lib) | 297 files, about 18,700 lines, 62 lines per file on average                                               |
+| Largest source file                         | 236 lines (`lib/demo.ts`, demo data); every file is under the 250-line limit                              |
+| ESLint limits, enforced as errors           | complexity 10, nesting depth 3, 4 parameters, 80 lines per function, 250 per file; zero warnings allowed  |
+| TypeScript                                  | `strict`, plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitOverride`, `noFallthroughCasesInSwitch` |
+| Escape hatches                              | 0 `any`, 0 `@ts-ignore`, 0 `eslint-disable` in app code                                                   |
+| Formatting                                  | Prettier, checked in CI; `.editorconfig` for editors                                                      |
+| Tests                                       | 539 tests in 80 files; `lib/` coverage about 91% (CI gate 90%, branches 80%)                              |
+| Dependencies                                | `npm audit`: 0 vulnerabilities                                                                            |
 
 ## Requirements traceability
 
@@ -386,9 +403,9 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 ## Testing
 
 ```bash
-npm test                # Vitest: 499 tests across 77 files
-npm run test:coverage   # the same, failing if lib/ drops below 85% coverage (75% branches)
-npm run check           # lint + typecheck + tests with coverage + production build
+npm test                # Vitest: 539 tests across 80 files
+npm run test:coverage   # the same, failing if lib/ drops below 90% coverage (80% branches)
+npm run check           # lint + format check + typecheck + tests with coverage + build
 ```
 
 Coverage includes:
