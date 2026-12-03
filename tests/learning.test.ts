@@ -58,7 +58,7 @@ describe("recommendLearning", () => {
     );
     expect(picks.map((p) => p.item.id)).toEqual(["gap", "interest"]);
     expect(picks[0]?.kinds).toEqual(["certification"]);
-    expect(picks[0]?.reasons[0]).toMatch(/Builds sql/);
+    expect(picks[0]?.reasons[0]).toBe("Builds SQL, which you are working on");
   });
 
   it("suggests nothing when it has no reason to", () => {

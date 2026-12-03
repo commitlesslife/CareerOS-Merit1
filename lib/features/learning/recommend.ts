@@ -19,10 +19,21 @@ type LearningProfile = Pick<
   "educationLevel" | "interests" | "favouriteSubjects" | "skills" | "chosenPath" | "gapReports"
 >;
 
-function tokens(values: readonly string[]): Set<string> {
-  return new Set(
-    values.flatMap((v) => v.toLowerCase().split(/[^a-z0-9+#]+/)).filter((t) => t.length >= 2)
-  );
+/** Lower-case word → the student's own wording it came from, e.g. "react" → "React.js". */
+function wordIndex(values: readonly string[]): Map<string, string> {
+  const index = new Map<string, string>();
+  for (const value of values) {
+    for (const word of value.toLowerCase().split(/[^a-z0-9+#]+/)) {
+      if (word.length >= 2 && !index.has(word)) index.set(word, value.trim());
+    }
+  }
+  return index;
+}
+
+/** The student's own names for the matched words, without repeats, at most three. */
+function namesFor(words: readonly string[], index: Map<string, string>): string {
+  const names = [...new Set(words.map((w) => index.get(w) ?? w))].slice(0, 3);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");
 }
 
 /** Skills the student still has to build: the latest job check's gaps, then unverified skills. */
@@ -36,16 +47,17 @@ function skillsToBuild(profile: LearningProfile): string[] {
 function scoreResource(
   item: KnowledgeItem,
   stageTags: readonly string[],
-  goals: Set<string>,
-  gaps: Set<string>
+  goals: Map<string, string>,
+  gaps: Map<string, string>
 ): LearningPick | null {
   if (item.category !== "learning" || !item.tags.some((t) => stageTags.includes(t))) return null;
   const kinds = LEARNING_KINDS.filter((k) => item.tags.includes(k));
   const gapHits = item.tags.filter((t) => gaps.has(t));
   const goalHits = item.tags.filter((t) => goals.has(t) && !gaps.has(t));
   const reasons: string[] = [];
-  if (gapHits.length > 0) reasons.push(`Builds ${gapHits.slice(0, 3).join(", ")}, a skill to grow`);
-  if (goalHits.length > 0) reasons.push(`Fits your interest in ${goalHits.slice(0, 3).join(", ")}`);
+  if (gapHits.length > 0)
+    reasons.push(`Builds ${namesFor(gapHits, gaps)}, which you are working on`);
+  if (goalHits.length > 0) reasons.push(`Fits your interest in ${namesFor(goalHits, goals)}`);
   const score = gapHits.length * 15 + goalHits.length * 10 + (item.tags.includes("free") ? 2 : 0);
   return { item, kinds, score, reasons };
 }
@@ -61,8 +73,8 @@ export function recommendLearning(
   limit = 4
 ): LearningPick[] {
   const stageTags = STAGE_TAGS[profile.educationLevel];
-  const goals = tokens([...profile.interests, ...profile.favouriteSubjects, profile.chosenPath]);
-  const gaps = tokens(skillsToBuild(profile));
+  const goals = wordIndex([...profile.interests, ...profile.favouriteSubjects, profile.chosenPath]);
+  const gaps = wordIndex(skillsToBuild(profile));
   return catalog
     .map((item) => scoreResource(item, stageTags, goals, gaps))
     .filter((pick): pick is LearningPick => pick !== null && pick.score > 2)
