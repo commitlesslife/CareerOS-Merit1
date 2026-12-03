@@ -1,6 +1,6 @@
 import "server-only";
 import { z, type ZodType } from "zod";
-import { runWithModelFallback, safeParseJson } from "./ai-helpers";
+import { AIUnavailableError, runWithModelFallback, safeParseJson } from "../ai-helpers";
 import {
   buildSystemInstruction,
   CALL_TIMEOUT_MS,
@@ -10,16 +10,16 @@ import {
   preferModel,
   type GeminiAttachment,
   type GenerateOptions,
-} from "./gemini/client";
+} from "./client";
 
-export type { GeminiAttachment, GenerateOptions } from "./gemini/client";
+export type { GeminiAttachment, GenerateOptions } from "./client";
 export {
   runFunctionCallingLoop,
   type FunctionCallHandler,
   type FunctionCallingLoopOptions,
-} from "./gemini/function-calling";
-export { generateGrounded, type GroundedResult, type GroundedSource } from "./gemini/grounding";
-export { generateSpeech, type GeneratedSpeech } from "./gemini/speech";
+} from "./function-calling";
+export { generateGrounded, type GroundedResult, type GroundedSource } from "./grounding";
+export { generateSpeech, type GeneratedSpeech } from "./speech";
 
 /** Adds Google Search grounding to a request only when the caller asked for it. */
 function searchTools(useSearchGrounding?: boolean) {
@@ -80,29 +80,15 @@ export async function generateJSON<T>(
     return zodSchema.parse(safeParseJson(rawText));
   } catch (firstErr) {
     const retryRaw = await generate(repairPrompt(prompt, firstErr));
-    return zodSchema.parse(safeParseJson(retryRaw));
+    return parseRepaired(retryRaw, zodSchema);
   }
 }
 
-export async function generateText(prompt: string, opts: GenerateOptions = {}): Promise<string> {
-  const ai = getGeminiClient();
-  const models = preferModel(getModelChain(), opts.model);
-  const systemInstruction = buildSystemInstruction(opts.systemInstruction);
-
-  return runWithModelFallback({
-    health: modelHealth,
-    models,
-    call: async (model) => {
-      const response = await ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
-          systemInstruction,
-          ...searchTools(opts.useSearchGrounding),
-        },
-      });
-      return response.text ?? "";
-    },
-  });
+/** The repaired answer must be valid; if it still is not, the AI is treated as unavailable (503). */
+function parseRepaired<T>(raw: string, zodSchema: ZodType<T>): T {
+  try {
+    return zodSchema.parse(safeParseJson(raw));
+  } catch {
+    throw new AIUnavailableError("The AI returned an answer in the wrong shape twice.");
+  }
 }

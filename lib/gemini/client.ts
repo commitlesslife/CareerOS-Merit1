@@ -65,8 +65,15 @@ export function getGeminiApiKey(): string {
   return apiKey;
 }
 
+let cachedClient: { apiKey: string; client: GoogleGenAI } | null = null;
+
+/** One shared client per API key, so requests reuse its connection setup. */
 export function getGeminiClient(): GoogleGenAI {
-  return new GoogleGenAI({ apiKey: getGeminiApiKey() });
+  const apiKey = getGeminiApiKey();
+  if (cachedClient?.apiKey !== apiKey) {
+    cachedClient = { apiKey, client: new GoogleGenAI({ apiKey }) };
+  }
+  return cachedClient.client;
 }
 
 /** Appends the untrusted-data rule to every system prompt so it can never be forgotten. */

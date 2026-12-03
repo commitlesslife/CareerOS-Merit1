@@ -388,7 +388,6 @@ build on every push and pull request.
 | `POST /api/agent`          | Tool-using chat with the Career Agent (Agent HQ and Ask CareerOS)          |
 | `POST /api/telegram`       | Telegram config, link via `/start` code, test alert, deadline reminder     |
 | `POST /api/tts`            | Gemini text-to-speech for one sentence chunk (returns `audio/wav`)         |
-| `POST /api/ai`             | Minimal Gemini check (JSON or text) behind the same safeguards             |
 | `GET /api/firebase-config` | Public Firebase web config from server env, or `enabled: false` when unset |
 
 ## Run locally
