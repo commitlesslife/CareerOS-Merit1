@@ -107,12 +107,17 @@ export function journeyPercent(profile: StudentProfile): number {
   return Math.round((done / CHAPTERS.length) * 100);
 }
 
+/** Setup screens shown as a focused flow: no route rail, demo switcher or chapter footer. */
+export function isFocusedFlow(pathname: string): boolean {
+  return pathname === "/onboard";
+}
+
 /**
  * Pages that get the floating Ask CareerOS button: Base Camp, Account and every chapter
- * except onboarding (a focused flow) and Agent HQ (which has the chat built in).
+ * except focused setup flows and Agent HQ (which has the chat built in).
  * Never the landing or public portfolio pages.
  */
 export function showsAskCareerOS(pathname: string): boolean {
-  if (pathname === "/agent" || pathname === "/onboard") return false;
+  if (pathname === "/agent" || isFocusedFlow(pathname)) return false;
   return pathname === BASE_CAMP.href || pathname === "/account" || chapterIndex(pathname) >= 0;
 }

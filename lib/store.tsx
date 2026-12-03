@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import { DEMO_PERSONAS, EMPTY_PROFILE } from "./demo";
+import { stashOwnProfile, takeOwnProfile } from "./demo-session";
 import { StudentProfileSchema } from "./schemas";
 import type { DemoPersonaId, StudentProfile } from "./types";
 
@@ -15,6 +16,8 @@ interface ProfileContextValue {
   setProfile: (next: StudentProfile) => void;
   resetProfile: () => void;
   loadDemo: (personaId: DemoPersonaId) => StudentProfile;
+  /** Leaves the demo: restores the student's own profile if one was set aside. Returns whether it did. */
+  exitDemo: () => boolean;
 }
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
@@ -119,12 +122,28 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
 
   const loadDemo = useCallback(
     (personaId: DemoPersonaId) => {
+      try {
+        stashOwnProfile(window.localStorage, getClientSnapshot());
+      } catch {
+        // Storage unavailable: nothing to protect
+      }
       const seeded = cloneProfile(DEMO_PERSONAS[personaId]);
       persist(seeded);
       return seeded;
     },
     [persist]
   );
+
+  const exitDemo = useCallback(() => {
+    let own: StudentProfile | null = null;
+    try {
+      own = takeOwnProfile(window.localStorage);
+    } catch {
+      // Storage unavailable: fall back to a fresh profile
+    }
+    persist(own ?? cloneProfile(EMPTY_PROFILE));
+    return own !== null;
+  }, [persist]);
 
   return (
     <ProfileContext.Provider
@@ -135,6 +154,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         setProfile: persist,
         resetProfile,
         loadDemo,
+        exitDemo,
       }}
     >
       {children}

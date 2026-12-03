@@ -1,5 +1,6 @@
 "use client";
 
+import { demoPersonaOf } from "@/lib/demo-session";
 import { useProfile } from "@/lib/store";
 import type { DemoPersonaId } from "@/lib/types";
 
@@ -8,15 +9,8 @@ const PERSONAS: { id: DemoPersonaId; label: string }[] = [
   { id: "arjun", label: "Arjun · B.Tech" },
 ];
 
-const PERSONA_BY_PROFILE_ID: Partial<Record<string, DemoPersonaId>> = {
-  "demo-priya": "priya",
-  "demo-arjun": "arjun",
-};
-
 /** Which demo persona a profile id belongs to, or null for a real student. */
-export function activePersona(profileId: string): DemoPersonaId | null {
-  return PERSONA_BY_PROFILE_ID[profileId] ?? null;
-}
+export const activePersona = demoPersonaOf;
 
 /** Header toggle that swaps between the two demo students. */
 export function PersonaSwitcher() {

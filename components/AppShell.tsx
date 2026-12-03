@@ -4,9 +4,17 @@ import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { careerArea } from "@/lib/career-areas";
-import { CHAPTERS, chapterIndex, chapterNumber, type Chapter } from "@/lib/journey";
+import {
+  BASE_CAMP,
+  CHAPTERS,
+  chapterIndex,
+  chapterNumber,
+  isFocusedFlow,
+  type Chapter,
+} from "@/lib/journey";
 import { AccountButton } from "./account/AccountButton";
 import { BrandLogo } from "./BrandLogo";
+import { DemoBanner } from "./shell/DemoBanner";
 import { MobileNav } from "./shell/MobileNav";
 import { NextChapter } from "./shell/NextChapter";
 import { PersonaSwitcher } from "./shell/PersonaSwitcher";
@@ -79,11 +87,45 @@ export interface AppShellProps {
   children: React.ReactNode;
 }
 
+/** Setup frame: just the brand, a way out and the form, so nothing competes with the questions. */
+function FocusedShell({ title, description, children }: AppShellProps) {
+  return (
+    <div className="bg-topo flex min-h-screen flex-col text-ink-100">
+      <header className="border-b border-ink-800 bg-paper/85">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+          <Logo />
+          <Link
+            href={BASE_CAMP.href}
+            className="rounded-lg px-2 py-1 text-sm text-ink-300 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          >
+            Save and exit
+          </Link>
+        </div>
+      </header>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl flex-1 px-4 pt-8 pb-16 focus:outline-none sm:px-8 sm:pt-10"
+      >
+        <PageHeading index={-1} title={title} description={description} />
+        {children}
+      </main>
+    </div>
+  );
+}
+
 /** App frame: route rail, chapter header, content and next-chapter handoff. */
 export function AppShell({ title, description, children }: AppShellProps) {
   const pathname = usePathname();
   const index = chapterIndex(pathname);
   const chapter = index >= 0 ? CHAPTERS[index] : undefined;
+  if (isFocusedFlow(pathname)) {
+    return (
+      <FocusedShell title={title} description={description}>
+        {children}
+      </FocusedShell>
+    );
+  }
 
   return (
     <div className="bg-topo flex min-h-screen flex-col text-ink-100 lg:flex-row">
@@ -95,6 +137,7 @@ export function AppShell({ title, description, children }: AppShellProps) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0 lg:pl-72">
+        <DemoBanner />
         <TopBar index={index} chapter={chapter} />
         <main
           id="main-content"
