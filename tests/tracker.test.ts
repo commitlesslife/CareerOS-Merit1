@@ -14,6 +14,9 @@ import type { Application } from "@/lib/features/tracker/records";
 import { formatDeadlineReminder } from "@/lib/features/tracker/reminder";
 import { sendTelegramMessage } from "@/lib/telegram";
 
+/** The shape of the handle the server signs when a chat links. */
+const SIGNED_HANDLE = `12345.${"A".repeat(43)}`;
+
 vi.mock("@/lib/telegram", () => ({
   sendTelegramMessage: vi.fn(async () => true),
   getTelegramConfig: vi.fn(() => ({ enabled: true, botUsername: "bot" })),
@@ -114,7 +117,7 @@ describe("Telegram deadline reminder", () => {
         headers: { "Content-Type": "application/json", "x-forwarded-for": "10.9.9.1" },
         body: JSON.stringify({
           action: "remind",
-          chatId: "12345",
+          chatId: SIGNED_HANDLE,
           items: [{ title: "Smart India Hackathon", days: 3 }],
         }),
       })
@@ -122,7 +125,7 @@ describe("Telegram deadline reminder", () => {
 
     expect(await res.json()).toEqual({ ok: true, kind: "remind", sent: true });
     expect(sendTelegramMessage).toHaveBeenCalledWith(
-      "12345",
+      SIGNED_HANDLE,
       expect.stringContaining("• Smart India Hackathon: 3 days left")
     );
   });

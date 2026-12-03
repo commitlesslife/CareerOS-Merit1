@@ -11,8 +11,11 @@ describe("TelegramRequestSchema", () => {
     expect(TelegramRequestSchema.safeParse({ action: "link", code: "abc123XYZ" }).success).toBe(
       true
     );
+    // The app sends back the signed handle it got when the chat linked.
+    const handle = `-100123.${"A".repeat(43)}`;
+    expect(TelegramRequestSchema.safeParse({ action: "test", chatId: handle }).success).toBe(true);
     expect(TelegramRequestSchema.safeParse({ action: "test", chatId: "-100123" }).success).toBe(
-      true
+      false
     );
   });
 

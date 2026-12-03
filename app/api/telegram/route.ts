@@ -6,7 +6,12 @@ import {
 } from "@/lib/features/agent/telegram-schemas";
 import { formatDeadlineReminder } from "@/lib/features/tracker/reminder";
 import { telegramRateLimiter } from "@/lib/rateLimit";
-import { findChatByLinkCode, getTelegramConfig, sendTelegramMessage } from "@/lib/telegram";
+import {
+  findChatByLinkCode,
+  getTelegramConfig,
+  sendTelegramMessage,
+  signChatId,
+} from "@/lib/telegram";
 
 const CONNECTED_MESSAGE =
   "✅ CareerOS is connected. Your agents will send weekly check-ins here — you approve every action in the app.";
@@ -16,8 +21,10 @@ async function handleTelegram(body: TelegramRequest): Promise<TelegramResponse> 
   switch (body.action) {
     case "config":
       return { ok: true, kind: "config", ...getTelegramConfig() };
-    case "link":
-      return { ok: true, kind: "link", chatId: await findChatByLinkCode(body.code) };
+    case "link": {
+      const chatId = await findChatByLinkCode(body.code);
+      return { ok: true, kind: "link", chatId: chatId ? signChatId(chatId) : null };
+    }
     case "test":
       return {
         ok: true,

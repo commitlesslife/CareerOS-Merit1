@@ -2,6 +2,11 @@ import { z } from "zod";
 
 /** Telegram chat ids are (possibly negative) integers. */
 export const TELEGRAM_CHAT_ID_PATTERN = /^-?\d{1,20}$/;
+/**
+ * What the app stores and sends back: "<chat id>.<server signature>". The server only
+ * messages chats it signed when they linked, so a request cannot target someone else's chat.
+ */
+export const TELEGRAM_CHAT_HANDLE_PATTERN = /^-?\d{1,20}\.[A-Za-z0-9_-]{43}$/;
 /** Link codes the app generates for `/start <code>` deep links. */
 export const TELEGRAM_LINK_CODE_PATTERN = /^[A-Za-z0-9]{6,32}$/;
 
@@ -9,10 +14,10 @@ export const TELEGRAM_LINK_CODE_PATTERN = /^[A-Za-z0-9]{6,32}$/;
 export const TelegramRequestSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("config") }),
   z.object({ action: z.literal("link"), code: z.string().regex(TELEGRAM_LINK_CODE_PATTERN) }),
-  z.object({ action: z.literal("test"), chatId: z.string().regex(TELEGRAM_CHAT_ID_PATTERN) }),
+  z.object({ action: z.literal("test"), chatId: z.string().regex(TELEGRAM_CHAT_HANDLE_PATTERN) }),
   z.object({
     action: z.literal("remind"),
-    chatId: z.string().regex(TELEGRAM_CHAT_ID_PATTERN),
+    chatId: z.string().regex(TELEGRAM_CHAT_HANDLE_PATTERN),
     items: z
       .array(
         z.object({
