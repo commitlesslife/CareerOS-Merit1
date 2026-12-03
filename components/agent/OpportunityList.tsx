@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarPlus, Check, Download, ExternalLink, ListPlus } from "lucide-react";
+import { KIND_LABELS } from "@/components/tracker/labels";
 import { Badge } from "@/components/ui";
 import { buildGoogleCalendarUrl, buildIcsContent } from "@/lib/calendar";
 import { trackingId } from "@/lib/features/tracker/pipeline";
@@ -96,7 +97,7 @@ function OpportunityItem({ o, tracked, onTrack }: OpportunityItemProps) {
     <li className="rounded-xl border border-ink-800 bg-surface p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="teal">{o.matchScore}% match</Badge>
-        <Badge variant="outline">{o.type}</Badge>
+        <Badge variant="outline">{KIND_LABELS[o.type]}</Badge>
         <Badge variant={STATUS_BADGE[o.status]}>{o.status}</Badge>
       </div>
       <p className="mt-2 text-sm font-semibold text-ink-100">{o.title}</p>

@@ -3,6 +3,7 @@
 import { Map as MapIcon } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { LearningResourcesCard } from "@/components/learning/LearningResourcesCard";
 import { RerouteProposalCard } from "@/components/roadmap/RerouteProposalCard";
 import { RoadmapDestinationCard } from "@/components/roadmap/RoadmapDestinationCard";
 import { RoadmapMilestonesCard } from "@/components/roadmap/RoadmapMilestonesCard";
@@ -56,10 +57,16 @@ export default function RoadmapPage() {
                 onStatusChange={roadmap.setStatus}
               />
             </div>
-            <RouteSummaryCard progress={roadmap.progress} />
+            <div className="space-y-6">
+              <RouteSummaryCard progress={roadmap.progress} />
+              <LearningResourcesCard />
+            </div>
           </div>
         ) : (
-          <NoDestination />
+          <div className="space-y-6">
+            <NoDestination />
+            <LearningResourcesCard />
+          </div>
         )}
       </ErrorBoundary>
     </AppShell>

@@ -1,18 +1,14 @@
 import type { KnowledgeItem } from "@/lib/knowledge";
+import { OpportunityTypeSchema } from "@/lib/schemas";
 import type { EducationLevel, Opportunity, OpportunityType, StudentProfile } from "@/lib/types";
 
-const OPPORTUNITY_TYPES: OpportunityType[] = [
-  "hackathon",
-  "internship",
-  "scholarship",
-  "exam",
-  "fellowship",
-];
+/** A catalog item's type is the first of its tags that names one. */
+const OPPORTUNITY_TYPES: readonly OpportunityType[] = OpportunityTypeSchema.options;
 
 const DAY_MS = 86_400_000;
 
 /** Stage tags that make a student eligible; college students also see "graduate" entries. */
-const STAGE_TAGS: Record<EducationLevel, string[]> = {
+export const STAGE_TAGS: Record<EducationLevel, string[]> = {
   class10: ["class10"],
   intermediate: ["intermediate", "class12"],
   undergrad: ["undergrad", "btech", "college"],

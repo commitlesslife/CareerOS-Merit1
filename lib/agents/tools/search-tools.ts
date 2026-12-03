@@ -28,7 +28,8 @@ export const searchKnowledgeTool: AgentTool = {
   name: "searchKnowledge",
   declaration: {
     name: "searchKnowledge",
-    description: "Search curated Indian streams, exams, careers, and opportunities.",
+    description:
+      "Search curated Indian streams, exams, careers, opportunities, courses and certifications.",
     parameters: {
       type: Type.OBJECT,
       properties: {

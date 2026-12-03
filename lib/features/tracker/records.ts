@@ -1,13 +1,17 @@
 import { z } from "zod";
 import { isSafeHttpsUrl } from "@/lib/url";
 
+/** Everything an opportunity can be, plus jobs; a tracked opportunity keeps its type. */
 export const ApplicationKindSchema = z.enum([
   "internship",
   "job",
   "hackathon",
+  "competition",
   "scholarship",
   "fellowship",
   "exam",
+  "open-source",
+  "event",
 ]);
 
 /** Pipeline stages, in the order an application moves through them. */

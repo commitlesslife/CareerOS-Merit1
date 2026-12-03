@@ -2,8 +2,10 @@ import streams from "@/data/knowledge/streams.json";
 import exams from "@/data/knowledge/exams.json";
 import careers from "@/data/knowledge/careers.json";
 import opportunities from "@/data/knowledge/opportunities.json";
+import { LEARNING_CATALOG } from "@/lib/features/learning/catalog";
 
-export type KnowledgeCategory = "stream" | "exam" | "career" | "opportunity";
+/** "learning" holds courses, certifications and coding-practice sites. */
+export type KnowledgeCategory = "stream" | "exam" | "career" | "opportunity" | "learning";
 
 export interface KnowledgeItem {
   id: string;
@@ -21,6 +23,7 @@ const ALL_ITEMS: KnowledgeItem[] = [
   ...exams.map((x) => ({ ...x, category: "exam" as const })),
   ...careers.map((x) => ({ ...x, category: "career" as const })),
   ...opportunities.map((x) => ({ ...x, category: "opportunity" as const })),
+  ...LEARNING_CATALOG,
 ];
 
 export function getAllKnowledge(): KnowledgeItem[] {

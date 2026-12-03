@@ -41,7 +41,8 @@
       "statistics",
       "maths",
       "coding",
-      "btech"
+      "btech",
+      "emerging"
     ],
     "deadline": "Rolling",
     "link": "https://www.kaggle.com/"
@@ -116,9 +117,28 @@
       "strategy",
       "data",
       "ux",
-      "btech"
+      "btech",
+      "emerging"
     ],
     "deadline": "Rolling",
     "link": "https://roadmap.sh/"
+  },
+  {
+    "id": "career-cybersecurity-analyst",
+    "title": "Cybersecurity Analyst",
+    "description": "Protect companies and government systems from attacks; one of the fastest-growing tech careers in India, with demand well ahead of supply.",
+    "eligibility": "B.Tech CSE / B.Sc Cyber Security or any tech degree, plus certifications such as CompTIA Security+ and hands-on capture-the-flag practice.",
+    "tags": ["career", "cybersecurity", "security", "coding", "networks", "emerging", "btech"],
+    "deadline": "Rolling",
+    "link": "https://www.cert-in.org.in/"
+  },
+  {
+    "id": "career-climate-analyst",
+    "title": "Climate & Sustainability Analyst",
+    "description": "Measure and reduce emissions for companies, cities and funds; an emerging field driven by India's net-zero goals and ESG reporting rules.",
+    "eligibility": "Any degree with environmental science, data or engineering; an M.Sc in climate science or sustainability helps.",
+    "tags": ["career", "climate", "sustainability", "environment", "data", "science", "emerging"],
+    "deadline": "Rolling",
+    "link": "https://moef.gov.in/"
   }
 ]

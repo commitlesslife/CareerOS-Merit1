@@ -1,0 +1,242 @@
+[
+  {
+    "id": "learn-nptel",
+    "title": "NPTEL online courses and certification",
+    "description": "Free courses from IITs and IISc in engineering, science and humanities, with an optional proctored exam for a certificate many colleges recognise.",
+    "eligibility": "College students and graduates; some courses suit Class 12 students.",
+    "tags": [
+      "certification",
+      "course",
+      "undergrad",
+      "graduate",
+      "engineering",
+      "science",
+      "coding",
+      "maths",
+      "india",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://nptel.ac.in/"
+  },
+  {
+    "id": "learn-swayam",
+    "title": "SWAYAM",
+    "description": "The Government of India's free course platform, from school subjects (NCERT, NIOS) to university credit courses.",
+    "eligibility": "School, college and lifelong learners.",
+    "tags": [
+      "course",
+      "class10",
+      "intermediate",
+      "undergrad",
+      "graduate",
+      "science",
+      "commerce",
+      "humanities",
+      "maths",
+      "india",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://swayam.gov.in/"
+  },
+  {
+    "id": "learn-diksha",
+    "title": "DIKSHA",
+    "description": "NCERT and state-board textbooks, videos and practice for school students, in many Indian languages.",
+    "eligibility": "School students and teachers.",
+    "tags": [
+      "course",
+      "class10",
+      "intermediate",
+      "science",
+      "maths",
+      "humanities",
+      "india",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://diksha.gov.in/"
+  },
+  {
+    "id": "learn-khan-academy",
+    "title": "Khan Academy",
+    "description": "Free, self-paced maths and science lessons with practice exercises, from basics to Class 12 and beyond.",
+    "eligibility": "Anyone; a strong fit for Class 10 and 12 students.",
+    "tags": [
+      "course",
+      "practice",
+      "class10",
+      "intermediate",
+      "maths",
+      "science",
+      "physics",
+      "chemistry",
+      "biology",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.khanacademy.org/"
+  },
+  {
+    "id": "learn-cs50",
+    "title": "Harvard CS50x",
+    "description": "Harvard's introduction to computer science: C, Python, SQL and web, with problem sets and a free certificate.",
+    "eligibility": "Beginners from Class 11 upwards; no prior coding needed.",
+    "tags": [
+      "course",
+      "certification",
+      "intermediate",
+      "undergrad",
+      "coding",
+      "python",
+      "sql",
+      "web",
+      "beginner",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://cs50.harvard.edu/x/"
+  },
+  {
+    "id": "learn-freecodecamp",
+    "title": "freeCodeCamp certifications",
+    "description": "Free project-based certifications in web design, JavaScript, React, Python, data analysis and more.",
+    "eligibility": "Anyone; the projects double as portfolio proof.",
+    "tags": [
+      "certification",
+      "course",
+      "undergrad",
+      "graduate",
+      "coding",
+      "web",
+      "javascript",
+      "react",
+      "python",
+      "data-science",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.freecodecamp.org/"
+  },
+  {
+    "id": "learn-google-career-certificates",
+    "title": "Google Career Certificates",
+    "description": "Job-focused certificates in data analytics, UX design, IT support, cybersecurity, project management and digital marketing.",
+    "eligibility": "College students and graduates; financial aid is available.",
+    "tags": [
+      "certification",
+      "course",
+      "undergrad",
+      "graduate",
+      "data-analytics",
+      "design",
+      "ux",
+      "cybersecurity",
+      "marketing",
+      "it"
+    ],
+    "deadline": "Rolling",
+    "link": "https://grow.google/certificates/"
+  },
+  {
+    "id": "learn-google-cloud-skills-boost",
+    "title": "Google Cloud Skills Boost",
+    "description": "Hands-on labs and skill badges in cloud, data and generative AI on Google Cloud.",
+    "eligibility": "College students and developers.",
+    "tags": [
+      "course",
+      "certification",
+      "undergrad",
+      "graduate",
+      "cloud",
+      "ai",
+      "ml",
+      "data-science"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.cloudskillsboost.google/"
+  },
+  {
+    "id": "learn-aws-cloud-practitioner",
+    "title": "AWS Certified Cloud Practitioner",
+    "description": "An entry-level cloud certification covering core AWS services, security and pricing.",
+    "eligibility": "Students and graduates starting in cloud or DevOps.",
+    "tags": ["certification", "undergrad", "graduate", "cloud", "aws", "devops"],
+    "deadline": "Rolling",
+    "link": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+  },
+  {
+    "id": "learn-azure-ai-900",
+    "title": "Microsoft Azure AI Fundamentals (AI-900)",
+    "description": "A beginner certification on machine learning and AI concepts and Azure AI services.",
+    "eligibility": "Students and graduates new to AI.",
+    "tags": ["certification", "undergrad", "graduate", "ai", "ml", "cloud"],
+    "deadline": "Rolling",
+    "link": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/"
+  },
+  {
+    "id": "learn-kaggle-learn",
+    "title": "Kaggle Learn",
+    "description": "Short, free, hands-on micro-courses in Python, pandas, machine learning and data visualisation.",
+    "eligibility": "Anyone who can write basic Python.",
+    "tags": [
+      "course",
+      "certification",
+      "undergrad",
+      "graduate",
+      "ai",
+      "ml",
+      "python",
+      "data-science",
+      "free"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.kaggle.com/learn"
+  },
+  {
+    "id": "learn-leetcode",
+    "title": "LeetCode",
+    "description": "Coding challenges and contests used to practise data structures, algorithms and interview problems.",
+    "eligibility": "College students preparing for placements and internships.",
+    "tags": ["practice", "undergrad", "graduate", "coding", "dsa", "interview"],
+    "deadline": "Rolling",
+    "link": "https://leetcode.com/"
+  },
+  {
+    "id": "learn-hackerrank",
+    "title": "HackerRank skills and certifications",
+    "description": "Coding challenges by domain with free skill certificates in Python, SQL, problem solving and more.",
+    "eligibility": "Students and graduates; many companies use HackerRank for assessments.",
+    "tags": [
+      "practice",
+      "certification",
+      "undergrad",
+      "graduate",
+      "coding",
+      "dsa",
+      "python",
+      "sql",
+      "interview"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.hackerrank.com/"
+  },
+  {
+    "id": "learn-nism",
+    "title": "NISM certifications",
+    "description": "Securities-market certifications from SEBI's institute, useful for finance, banking and investment careers.",
+    "eligibility": "Commerce students and graduates; some modules suit Class 12 commerce students.",
+    "tags": [
+      "certification",
+      "intermediate",
+      "undergrad",
+      "graduate",
+      "commerce",
+      "finance",
+      "india"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.nism.ac.in/"
+  }
+]

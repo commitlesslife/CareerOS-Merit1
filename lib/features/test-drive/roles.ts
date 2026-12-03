@@ -10,7 +10,9 @@ export type TestDriveIcon =
   | "scale"
   | "building"
   | "flask"
-  | "rocket";
+  | "rocket"
+  | "shield"
+  | "leaf";
 
 /** A career that can be experienced as a short AI roleplay simulation. */
 export interface TestDriveRole {
@@ -23,6 +25,8 @@ export interface TestDriveRole {
   route: string;
   /** Lower-case interest keywords used by the recommender. */
   tags: string[];
+  /** A fast-growing field a student may not have heard of yet. */
+  emerging?: boolean;
 }
 
 export const TEST_DRIVE_ROLES: readonly TestDriveRole[] = [
@@ -78,6 +82,7 @@ export const TEST_DRIVE_ROLES: readonly TestDriveRole[] = [
     field: "AI & Analytics",
     tagline: "Find the hidden pattern that explains a business mystery.",
     icon: "chart",
+    emerging: true,
     route: "MPC / MEC → B.Tech, B.Sc Statistics or B.Sc Data Science",
     tags: ["maths", "mathematics", "statistics", "data", "puzzles", "ai", "coding", "patterns"],
   },
@@ -152,6 +157,26 @@ export const TEST_DRIVE_ROLES: readonly TestDriveRole[] = [
       "startups",
       "speaking",
     ],
+  },
+  {
+    id: "cybersecurity-analyst",
+    title: "Cybersecurity Analyst",
+    field: "Security × Technology",
+    tagline: "Stop a phishing attack before it spreads through a company.",
+    icon: "shield",
+    emerging: true,
+    route: "MPC → B.Tech CSE / B.Sc Cyber Security → Security+ or CEH certification",
+    tags: ["security", "hacking", "privacy", "internet", "networks", "detective"],
+  },
+  {
+    id: "climate-analyst",
+    title: "Climate & Sustainability Analyst",
+    field: "Environment × Data",
+    tagline: "Show a factory how to cut emissions without cutting jobs.",
+    icon: "leaf",
+    emerging: true,
+    route: "Any stream → B.Sc Environmental Science or B.Tech → M.Sc Climate / Sustainability",
+    tags: ["environment", "nature", "climate", "geography", "sustainability", "energy"],
   },
 ];
 

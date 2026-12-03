@@ -253,5 +253,162 @@
     "tags": ["exam", "intermediate", "design", "drawing", "creativity", "bdes"],
     "deadline": "Rolling",
     "link": "https://admissions.nid.edu/"
+  },
+  {
+    "id": "opp-hacktoberfest",
+    "title": "Hacktoberfest (every October)",
+    "description": "A month-long open-source celebration: get pull requests merged into participating GitHub projects and learn how real projects review code.",
+    "eligibility": "Anyone with a GitHub account; beginner-friendly issues are labelled in participating repositories.",
+    "tags": [
+      "open-source",
+      "intermediate",
+      "undergrad",
+      "graduate",
+      "coding",
+      "github",
+      "beginner",
+      "remote"
+    ],
+    "deadline": "Rolling",
+    "link": "https://hacktoberfest.com/"
+  },
+  {
+    "id": "opp-gssoc",
+    "title": "GirlScript Summer of Code (GSSoC)",
+    "description": "An Indian open-source programme where mentors guide first-time contributors through real projects over the summer.",
+    "eligibility": "Students and early-career developers in India; no prior open-source experience needed.",
+    "tags": ["open-source", "undergrad", "coding", "github", "beginner", "india", "remote"],
+    "deadline": "Rolling",
+    "link": "https://gssoc.girlscript.tech/"
+  },
+  {
+    "id": "opp-outreachy",
+    "title": "Outreachy Internships",
+    "description": "Paid, remote internships in open source and open science, with a mentor, for people under-represented in tech.",
+    "eligibility": "Applicants who meet Outreachy's eligibility rules for each round; coding and non-coding projects.",
+    "tags": [
+      "open-source",
+      "undergrad",
+      "graduate",
+      "coding",
+      "documentation",
+      "design",
+      "remote",
+      "paid"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.outreachy.org/"
+  },
+  {
+    "id": "opp-lfx-mentorship",
+    "title": "LFX Mentorship (Linux Foundation)",
+    "description": "Structured, often paid mentorships on Linux Foundation and CNCF open-source projects such as Kubernetes.",
+    "eligibility": "Students and developers; each project lists its own skill requirements.",
+    "tags": ["open-source", "undergrad", "graduate", "cloud", "linux", "coding", "remote"],
+    "deadline": "Rolling",
+    "link": "https://mentorship.lfx.linuxfoundation.org/"
+  },
+  {
+    "id": "opp-codechef-starters",
+    "title": "CodeChef Starters (weekly contests)",
+    "description": "Weekly rated programming contests with problems for every level, from first-timers to advanced coders.",
+    "eligibility": "Anyone; school students are welcome and contests are free.",
+    "tags": [
+      "competition",
+      "class10",
+      "intermediate",
+      "undergrad",
+      "coding",
+      "dsa",
+      "python",
+      "cpp"
+    ],
+    "deadline": "Rolling",
+    "link": "https://www.codechef.com/contests"
+  },
+  {
+    "id": "opp-icpc",
+    "title": "ICPC (International Collegiate Programming Contest)",
+    "description": "The best-known team programming contest for college students, with Indian regionals feeding the world finals.",
+    "eligibility": "Teams of three university students with a coach, within ICPC eligibility rules.",
+    "tags": ["competition", "undergrad", "btech", "coding", "dsa", "team"],
+    "deadline": "Rolling",
+    "link": "https://icpc.global/"
+  },
+  {
+    "id": "opp-inoi",
+    "title": "Indian Computing Olympiad (ZCO, INOI)",
+    "description": "The olympiad route for school students in programming, leading to India's team for the International Olympiad in Informatics.",
+    "eligibility": "School students within the olympiad's class and age limits.",
+    "tags": ["competition", "class10", "intermediate", "coding", "olympiad", "maths", "dsa"],
+    "deadline": "Rolling",
+    "link": "https://www.iarcs.org.in/inoi/"
+  },
+  {
+    "id": "opp-gdg-devfest",
+    "title": "Google Developer Groups DevFest",
+    "description": "Community-run developer conferences and hands-on workshops on AI, Android, web and cloud, held in many Indian cities.",
+    "eligibility": "Open to students and developers; most events are free with registration.",
+    "tags": [
+      "event",
+      "conference",
+      "workshop",
+      "intermediate",
+      "undergrad",
+      "graduate",
+      "ai",
+      "cloud",
+      "android",
+      "web",
+      "community"
+    ],
+    "deadline": "Rolling",
+    "link": "https://gdg.community.dev/"
+  },
+  {
+    "id": "opp-pycon-india",
+    "title": "PyCon India",
+    "description": "India's annual Python conference with talks, workshops and sprints; students can attend, volunteer or propose a talk.",
+    "eligibility": "Open to all; student tickets and financial aid are usually offered.",
+    "tags": [
+      "event",
+      "conference",
+      "workshop",
+      "undergrad",
+      "graduate",
+      "python",
+      "data-science",
+      "ai",
+      "community"
+    ],
+    "deadline": "Rolling",
+    "link": "https://in.pycon.org/"
+  },
+  {
+    "id": "opp-techfest-iitb",
+    "title": "Techfest, IIT Bombay",
+    "description": "A large science and technology festival with workshops, robotics contests, lectures and exhibitions.",
+    "eligibility": "School and college students; workshops and contests have their own registration.",
+    "tags": [
+      "event",
+      "workshop",
+      "intermediate",
+      "undergrad",
+      "robotics",
+      "coding",
+      "innovation",
+      "science"
+    ],
+    "deadline": "Rolling",
+    "link": "https://techfest.org/"
+  },
+  {
+    "id": "opp-isro-yuvika",
+    "title": "ISRO YUVIKA (Young Scientist Programme)",
+    "description": "A two-week residential programme by ISRO introducing school students to space science and technology.",
+    "eligibility": "School students in the class ISRO specifies for that year's round; selection is merit based.",
+    "tags": ["event", "workshop", "class10", "science", "space", "physics", "research", "india"],
+    "deadline": "Rolling",
+    "link": "https://www.isro.gov.in/YUVIKA.html"
   }
 ]

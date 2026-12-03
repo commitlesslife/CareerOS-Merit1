@@ -6,10 +6,12 @@ import {
   ChartLine,
   Code,
   FlaskConical,
+  Leaf,
   LayoutTemplate,
   Palette,
   Rocket,
   Scale,
+  ShieldCheck,
   Stethoscope,
   type LucideIcon,
 } from "lucide-react";
@@ -31,6 +33,8 @@ const ROLE_ICONS: Record<TestDriveIcon, LucideIcon> = {
   building: Building2,
   flask: FlaskConical,
   rocket: Rocket,
+  shield: ShieldCheck,
+  leaf: Leaf,
 };
 
 export interface RoleGridProps {
@@ -82,6 +86,7 @@ export function RoleGrid({
                 </span>
                 <div className="flex flex-wrap justify-end gap-1.5">
                   {rec ? <Badge variant="teal">Recommended</Badge> : null}
+                  {role.emerging ? <Badge variant="outline">Emerging</Badge> : null}
                   {done ? <Badge variant="emerald">Completed</Badge> : null}
                 </div>
               </div>

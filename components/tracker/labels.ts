@@ -17,4 +17,7 @@ export const KIND_LABELS: Record<ApplicationKind, string> = {
   scholarship: "Scholarship",
   fellowship: "Fellowship",
   exam: "Exam",
+  competition: "Competition",
+  "open-source": "Open source",
+  event: "Workshop or event",
 };

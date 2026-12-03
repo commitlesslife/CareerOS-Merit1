@@ -12,10 +12,13 @@ export const LanguageSchema = z.enum(["en", "hi", "te"]);
 export const MilestoneStatusSchema = z.enum(["todo", "done", "missed"]);
 export const OpportunityTypeSchema = z.enum([
   "hackathon",
+  "competition",
   "internship",
   "scholarship",
   "exam",
   "fellowship",
+  "open-source",
+  "event",
 ]);
 export const OpportunityStatusSchema = z.enum(["suggested", "approved", "dismissed", "applied"]);
 export const AgentNameSchema = z.enum([
