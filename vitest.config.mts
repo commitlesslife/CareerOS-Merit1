@@ -17,7 +17,7 @@ export default defineConfig({
       // component tests but are not held to a number.
       include: ["lib/**/*.{ts,tsx}"],
       reporter: ["text-summary", "html"],
-      thresholds: { statements: 85, lines: 85, functions: 85, branches: 75 },
+      thresholds: { statements: 90, lines: 90, functions: 90, branches: 80 },
     },
   },
 });

@@ -1,11 +1,15 @@
-import { describe, expect, it } from "vitest";
-import { buildParentBriefPrompt } from "@/lib/features/parents/prompts";
+import { describe, expect, it, vi } from "vitest";
+import { buildParentBriefPrompt, PARENT_BRIEF_SYSTEM } from "@/lib/features/parents/prompts";
+import { createParentBrief } from "@/lib/features/parents/service";
+import { generateJSON } from "@/lib/gemini";
 import {
   parentBriefToSpeech,
   ParentBriefRequestSchema,
   type ParentBrief,
   type ParentBriefRequest,
 } from "@/lib/features/parents/schemas";
+
+vi.mock("@/lib/gemini", () => ({ generateJSON: vi.fn() }));
 
 const brief: ParentBrief = {
   headline: "HEADLINE",
@@ -77,5 +81,19 @@ describe("buildParentBriefPrompt", () => {
 
     expect(prompt).not.toContain("parents_main_worry");
     expect(prompt).toContain("have not stated a specific worry");
+  });
+});
+
+describe("createParentBrief", () => {
+  it("asks the Advocate for a brief in the family's language and returns it", async () => {
+    vi.mocked(generateJSON).mockResolvedValueOnce(brief);
+    const request = parseRequest({ language: "te", concern: "cost" });
+
+    await expect(createParentBrief(request)).resolves.toEqual({ ok: true, brief });
+
+    const [prompt, , options] = vi.mocked(generateJSON).mock.calls[0] ?? [];
+    expect(prompt).toBe(buildParentBriefPrompt(request));
+    expect(options).toEqual({ systemInstruction: PARENT_BRIEF_SYSTEM });
+    expect(PARENT_BRIEF_SYSTEM).toMatch(/^You are "Advocate"/);
   });
 });
