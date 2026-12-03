@@ -66,7 +66,7 @@ Gemini writes the words around them and its output is validated before anything 
 | **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → thin route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once        | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
 | **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings     | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
 | **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call            | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
-| **Testing**                     | 495 Vitest tests in 76 files: unit, route-handler, component and axe-core accessibility tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 85% (currently about 87%)                                                  | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
+| **Testing**                     | 498 Vitest tests in 77 files: unit, route-handler, component and axe-core accessibility tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 85% (currently about 87%)                                                  | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
 | **Accessibility**               | WCAG 2.1 AA target: skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `components/`, `app/globals.css`, `tests/a11y.test.tsx`                                                                 |
 | **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                     | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
 
@@ -386,7 +386,7 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 ## Testing
 
 ```bash
-npm test                # Vitest: 495 tests across 76 files
+npm test                # Vitest: 498 tests across 77 files
 npm run test:coverage   # the same, failing if lib/ drops below 85% coverage (75% branches)
 npm run check           # lint + typecheck + tests with coverage + production build
 ```
