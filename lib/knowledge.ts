@@ -14,6 +14,8 @@ export interface KnowledgeItem {
   eligibility: string;
   tags: string[];
   deadline: string;
+  /** When applications usually open, for programmes that recur every year. */
+  window?: string;
   link: string;
   category: KnowledgeCategory;
 }

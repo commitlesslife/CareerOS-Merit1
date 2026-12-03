@@ -23,7 +23,7 @@ export function buildWeeklyPlanPrompt(
   today: string
 ): string {
   const opps = opportunities
-    .map((o) => `- ${o.title} (${o.type}, deadline ${o.deadline})`)
+    .map((o) => `- ${o.title} (${o.type}, ${o.window ?? `deadline ${o.deadline}`})`)
     .join("\n");
   return `${formatProfileBrief(toProfileBrief(profile))}
 ${asData("chosen_path", profile.chosenPath || "still exploring")}

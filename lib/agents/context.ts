@@ -29,7 +29,11 @@ function formatHistory(history: readonly ChatTurn[]): string {
 export function buildChatPrompt({ profile, question, history, today }: ChatPromptInput): string {
   const upcoming = formatUpcomingMilestones(profile.roadmap.milestones, 5);
   const matches = matchOpportunities(profile, getAllKnowledge(), today, 5)
-    .map((m) => `- ${m.item.title} (${m.type}, ${m.score}% match): ${m.reasons.join("; ")}`)
+    .map((m) =>
+      [`- ${m.item.title} (${m.type}, ${m.score}% match): ${m.reasons.join("; ")}`, m.item.window]
+        .filter(Boolean)
+        .join(" ")
+    )
     .join("\n");
 
   return [

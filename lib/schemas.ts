@@ -145,6 +145,8 @@ export const OpportunitySchema = z.object({
   title: ShortString.min(1),
   type: OpportunityTypeSchema,
   deadline: ShortString.min(1),
+  /** When applications usually open, for programmes that recur every year. */
+  window: ShortString.optional(),
   link: ShortString,
   matchScore: z.number().min(0).max(100),
   matchReason: LongString,

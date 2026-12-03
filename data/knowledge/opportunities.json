@@ -6,7 +6,8 @@
     "eligibility": "Indian students meeting family income and academic merit criteria for the specific scheme.",
     "tags": ["scholarship", "nsp", "class10", "intermediate", "undergrad", "funding", "india"],
     "deadline": "Rolling",
-    "link": "https://scholarships.gov.in/"
+    "link": "https://scholarships.gov.in/",
+    "window": "Applications usually open around July and close in October or November."
   },
   {
     "id": "opp-telangana-epass",
@@ -33,7 +34,8 @@
       "funding"
     ],
     "deadline": "Rolling",
-    "link": "https://online-inspire.gov.in/"
+    "link": "https://online-inspire.gov.in/",
+    "window": "Applications usually open after Class 12 results, around August to October."
   },
   {
     "id": "opp-hbcse-olympiads",
@@ -53,7 +55,8 @@
       "research"
     ],
     "deadline": "Rolling",
-    "link": "https://olympiads.hbcse.tifr.res.in/"
+    "link": "https://olympiads.hbcse.tifr.res.in/",
+    "window": "The first stage, the National Standard Examinations, is usually held in November."
   },
   {
     "id": "opp-atl-marathon",
@@ -80,7 +83,8 @@
     "eligibility": "College students (B.Tech / Undergraduate / Postgraduate) forming 6-member teams with campus SPOC nomination.",
     "tags": ["hackathon", "undergrad", "btech", "india", "coding", "team", "innovation"],
     "deadline": "Rolling",
-    "link": "https://www.sih.gov.in/"
+    "link": "https://www.sih.gov.in/",
+    "window": "College rounds usually run in August and September; the finals follow in December."
   },
   {
     "id": "opp-gsoc",
@@ -98,7 +102,8 @@
       "remote"
     ],
     "deadline": "Rolling",
-    "link": "https://summerofcode.withgoogle.com/"
+    "link": "https://summerofcode.withgoogle.com/",
+    "window": "Contributor applications usually open in March and close in early April."
   },
   {
     "id": "opp-mlh-hackathons",
@@ -243,7 +248,8 @@
     "eligibility": "Class 12 / Intermediate students in any stream, as per the Consortium of NLUs.",
     "tags": ["exam", "intermediate", "law", "clat", "humanities", "commerce", "reasoning"],
     "deadline": "Rolling",
-    "link": "https://consortiumofnlus.ac.in/"
+    "link": "https://consortiumofnlus.ac.in/",
+    "window": "Applications usually open in July or August for the December exam."
   },
   {
     "id": "opp-nid-dat-application",
@@ -252,7 +258,8 @@
     "eligibility": "Class 12 / Intermediate students in any stream.",
     "tags": ["exam", "intermediate", "design", "drawing", "creativity", "bdes"],
     "deadline": "Rolling",
-    "link": "https://admissions.nid.edu/"
+    "link": "https://admissions.nid.edu/",
+    "window": "Applications usually open between September and November."
   },
   {
     "id": "opp-hacktoberfest",
@@ -270,7 +277,8 @@
       "remote"
     ],
     "deadline": "Rolling",
-    "link": "https://hacktoberfest.com/"
+    "link": "https://hacktoberfest.com/",
+    "window": "Runs every year from 1 to 31 October."
   },
   {
     "id": "opp-gssoc",
@@ -297,7 +305,8 @@
       "paid"
     ],
     "deadline": "Rolling",
-    "link": "https://www.outreachy.org/"
+    "link": "https://www.outreachy.org/",
+    "window": "Two rounds a year; initial applications usually open in January and in August."
   },
   {
     "id": "opp-lfx-mentorship",
@@ -306,7 +315,8 @@
     "eligibility": "Students and developers; each project lists its own skill requirements.",
     "tags": ["open-source", "undergrad", "graduate", "cloud", "linux", "coding", "remote"],
     "deadline": "Rolling",
-    "link": "https://mentorship.lfx.linuxfoundation.org/"
+    "link": "https://mentorship.lfx.linuxfoundation.org/",
+    "window": "Three terms a year; applications open a few weeks before each term starts."
   },
   {
     "id": "opp-codechef-starters",
@@ -333,7 +343,8 @@
     "eligibility": "Teams of three university students with a coach, within ICPC eligibility rules.",
     "tags": ["competition", "undergrad", "btech", "coding", "dsa", "team"],
     "deadline": "Rolling",
-    "link": "https://icpc.global/"
+    "link": "https://icpc.global/",
+    "window": "Registration for the Indian regionals usually opens around September."
   },
   {
     "id": "opp-inoi",
@@ -363,7 +374,8 @@
       "community"
     ],
     "deadline": "Rolling",
-    "link": "https://gdg.community.dev/"
+    "link": "https://gdg.community.dev/",
+    "window": "DevFests mostly run from October to December."
   },
   {
     "id": "opp-pycon-india",
@@ -382,7 +394,8 @@
       "community"
     ],
     "deadline": "Rolling",
-    "link": "https://in.pycon.org/"
+    "link": "https://in.pycon.org/",
+    "window": "Held every year, usually in September or October."
   },
   {
     "id": "opp-techfest-iitb",
@@ -400,7 +413,8 @@
       "science"
     ],
     "deadline": "Rolling",
-    "link": "https://techfest.org/"
+    "link": "https://techfest.org/",
+    "window": "Held every year in December."
   },
   {
     "id": "opp-isro-yuvika",
@@ -409,6 +423,7 @@
     "eligibility": "School students in the class ISRO specifies for that year's round; selection is merit based.",
     "tags": ["event", "workshop", "class10", "science", "space", "physics", "research", "india"],
     "deadline": "Rolling",
-    "link": "https://www.isro.gov.in/YUVIKA.html"
+    "link": "https://www.isro.gov.in/YUVIKA.html",
+    "window": "Registration usually opens in February or March."
   }
 ]

@@ -144,6 +144,7 @@ export function toOpportunity(match: OpportunityMatch): Opportunity {
     title: match.item.title,
     type: match.type,
     deadline: match.item.deadline,
+    ...(match.item.window ? { window: match.item.window } : {}),
     link: match.item.link,
     matchScore: match.score,
     matchReason: match.reasons.join(" · "),

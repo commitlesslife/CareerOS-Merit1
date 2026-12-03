@@ -92,7 +92,7 @@ function OpportunityItem({ o, tracked, onTrack }: OpportunityItemProps) {
   const dated = ISO_DATE.test(o.deadline);
   const deadlineNote = dated
     ? `Indicative deadline ${new Date(o.deadline).toLocaleDateString("en-IN")} — confirm on the official site`
-    : "Rolling deadline — check the official site";
+    : `${o.window ?? "Rolling deadline."} Check the official site for this year's dates.`;
   return (
     <li className="rounded-xl border border-ink-800 bg-surface p-4">
       <div className="flex flex-wrap items-center gap-2">
