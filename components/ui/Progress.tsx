@@ -4,14 +4,22 @@ export interface ProgressProps {
   value: number;
   max?: number;
   label?: string;
+  /** Keep the label for screen readers only, when the caller shows its own text. */
+  hideLabel?: boolean;
   className?: string;
 }
 
-export function Progress({ value, max = 100, label, className = "" }: ProgressProps) {
+export function Progress({
+  value,
+  max = 100,
+  label,
+  hideLabel = false,
+  className = "",
+}: ProgressProps) {
   const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));
   return (
     <div className={`w-full ${className}`}>
-      {label ? (
+      {label && !hideLabel ? (
         <div className="mb-1.5 flex items-center justify-between text-xs text-ink-300">
           <span>{label}</span>
           <span className="font-mono text-brand-300">{pct}%</span>

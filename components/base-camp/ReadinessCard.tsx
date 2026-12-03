@@ -11,26 +11,27 @@ export function ReadinessCard({ readiness }: { readiness: Readiness }) {
         <p className="text-xs text-ink-400">A progress signal, not a job guarantee.</p>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="font-display text-5xl text-ink-50">
+        <p className="font-display text-4xl text-ink-50">
           {readiness.score}
           <span className="ml-1 font-sans text-base text-ink-400">/ 100</span>
         </p>
-        <ul className="space-y-3">
+        <ul className="space-y-2.5">
           {readiness.parts.map((part) => (
             <li key={part.id}>
-              <Progress value={part.value * 100} label={part.label} />
-              <p className="mt-1 flex justify-between gap-2 text-xs text-ink-400">
+              <p className="mb-1 flex items-baseline justify-between gap-2 text-xs">
                 <Link
                   href={part.href}
-                  className="text-ink-300 underline-offset-2 hover:text-brand-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                  className="min-w-0 truncate text-ink-300 underline-offset-2 hover:text-brand-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
                 >
-                  {part.detail}
+                  <span className="font-medium text-ink-100">{part.label}</span> · {part.detail}
                 </Link>
-                <span className="shrink-0 font-mono">{part.weight}% of score</span>
+                <span className="shrink-0 font-mono text-ink-400">{part.weight}%</span>
               </p>
+              <Progress value={part.value * 100} label={part.label} hideLabel />
             </li>
           ))}
         </ul>
+        <p className="text-xs text-ink-400">Percentages show how much each part counts.</p>
       </CardContent>
     </Card>
   );
