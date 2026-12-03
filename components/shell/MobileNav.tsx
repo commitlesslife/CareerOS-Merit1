@@ -19,14 +19,17 @@ export function MobileNav({ pathname }: { pathname: string }) {
             <Link
               key={item.href}
               href={item.href}
-              aria-label={item.label}
               aria-current={active ? "page" : undefined}
               className={`flex min-w-[4.25rem] flex-1 flex-col items-center justify-center rounded-xl py-1.5 text-[10px] font-medium transition-colors ${
                 active ? "bg-brand-900 text-brand-300" : "text-ink-400 hover:text-ink-100"
               }`}
             >
               <Icon className="mb-0.5 h-4 w-4" aria-hidden="true" />
+              {/* The accessible name starts with the visible text (WCAG 2.5.3), then the full name. */}
               <span className="max-w-full truncate px-0.5">{item.shortLabel}</span>
+              {item.shortLabel === item.label ? null : (
+                <span className="sr-only"> ({item.label})</span>
+              )}
             </Link>
           );
         })}
