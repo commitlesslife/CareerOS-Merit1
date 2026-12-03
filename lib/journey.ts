@@ -10,6 +10,8 @@ export interface Chapter {
   shortLabel: string;
   /** The question this chapter answers for the student. */
   question: string;
+  /** The problem-statement area (1–8) this chapter mainly serves; see `lib/career-areas`. */
+  area: number;
   isComplete: (profile: StudentProfile) => boolean;
 }
 
@@ -19,6 +21,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "My Profile",
     shortLabel: "Profile",
     question: "Who am I?",
+    area: 1,
     isComplete: (p) => Boolean(p.name) && p.interests.length > 0,
   },
   {
@@ -26,6 +29,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Test Drive",
     shortLabel: "Drive",
     question: "What fits me?",
+    area: 1,
     isComplete: (p) => p.testDriveResults.length > 0,
   },
   {
@@ -33,6 +37,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Parallel Futures",
     shortLabel: "Futures",
     question: "Which future do I choose?",
+    area: 1,
     isComplete: (p) => Boolean(p.chosenPath),
   },
   {
@@ -40,6 +45,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Roadmap",
     shortLabel: "Route",
     question: "How do I get there?",
+    area: 2,
     // Starter milestones can exist before a path is chosen; the roadmap itself needs one.
     isComplete: (p) => Boolean(p.chosenPath) && p.roadmap.milestones.length > 0,
   },
@@ -48,6 +54,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Proof of Work",
     shortLabel: "Proof",
     question: "Can I prove my skills?",
+    area: 4,
     isComplete: (p) => p.skills.some((s) => s.verified),
   },
   {
@@ -55,6 +62,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Gap Compiler",
     shortLabel: "Gap",
     question: "Am I ready for the job?",
+    area: 7,
     isComplete: (p) => p.gapReports.length > 0,
   },
   {
@@ -62,6 +70,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Resume Studio",
     shortLabel: "Resume",
     question: "How do I present myself?",
+    area: 6,
     isComplete: (p) => Boolean(p.identityKit),
   },
   {
@@ -69,6 +78,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Interview Coach",
     shortLabel: "Interview",
     question: "Can I crack the interview?",
+    area: 6,
     isComplete: (p) => p.interviewSessions.length > 0,
   },
   {
@@ -76,6 +86,7 @@ export const CHAPTERS: readonly Chapter[] = [
     label: "Agent HQ",
     shortLabel: "Agent",
     question: "Who keeps me on track?",
+    area: 8,
     isComplete: (p) => p.weeklyPlans.length > 0,
   },
 ];

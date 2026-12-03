@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CareerAreasGrid } from "@/components/career-areas/CareerAreasGrid";
 import { CareerRibbon } from "@/components/landing/CareerRibbon";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { LandingPillars } from "@/components/landing/LandingPillars";
@@ -51,6 +52,13 @@ export default function LandingPage() {
         <LandingHero />
         <CareerRibbon />
         <StoryChapters />
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+          <CareerAreasGrid
+            headingId="landing-areas"
+            title="One Career OS, eight areas"
+            intro="Discover, plan, learn, build, find opportunities, present yourself, get selected, and an AI agent that keeps it all connected."
+          />
+        </div>
         <LandingPillars />
         <ClosingCallToAction />
       </main>

@@ -3,6 +3,7 @@
 import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { careerArea } from "@/lib/career-areas";
 import { CHAPTERS, chapterIndex, chapterNumber, type Chapter } from "@/lib/journey";
 import { AccountButton } from "./account/AccountButton";
 import { BrandLogo } from "./BrandLogo";
@@ -51,13 +52,15 @@ interface PageHeadingProps {
   description?: string;
 }
 
-/** Chapter eyebrow, page title and optional description. */
+/** Chapter eyebrow (with the Career OS area it serves), page title and optional description. */
 function PageHeading({ index, chapter, title, description }: PageHeadingProps) {
+  const area = chapter ? careerArea(chapter.area) : undefined;
   return (
     <div className="animate-rise mb-8 max-w-3xl">
       {chapter ? (
         <p className="font-mono text-xs tracking-wide text-marigold-600 uppercase">
-          Chapter {chapterNumber(index)} · {chapter.question}
+          Chapter {chapterNumber(index)} ·{" "}
+          {area ? `Area ${area.id} · ${area.title}` : chapter.question}
         </p>
       ) : null}
       <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink-50 sm:text-4xl">
