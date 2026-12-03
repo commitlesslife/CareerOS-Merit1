@@ -17,13 +17,6 @@ export interface AgentTool {
   ) => Promise<Record<string, unknown>> | Record<string, unknown>;
 }
 
-export interface Agent {
-  name: AgentName;
-  role: string;
-  systemInstruction: string;
-  tools: string[];
-}
-
 export interface OrchestratorResult {
   result: string;
   profile: StudentProfile;

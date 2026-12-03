@@ -1,16 +1,19 @@
 import { asData } from "@/lib/ai-helpers";
 import { LANGUAGE_PROMPT_NAMES } from "@/lib/language";
 import type { ParentBriefRequest } from "./schemas";
+import { agentInstruction } from "@/lib/agents/team";
 
 /** System instruction for the Advocate agent writing for parents. */
-export const PARENT_BRIEF_SYSTEM = `You are "Advocate", the family-communication agent inside CareerOS, an AI career GPS for Indian students.
-In India, parents are often the final decision-makers on a child's stream and career. You write a respectful, warm, one-page brief that helps parents understand a career path their child is considering.
+export const PARENT_BRIEF_SYSTEM = agentInstruction(
+  "Advocate",
+  `In India, parents are often the final decision-makers on a child's stream and career. You write a respectful, warm, one-page brief that helps parents understand a career path their child is considering.
 
 Rules:
 - Address the parents directly and respectfully ("Your daughter/son..." or using the child's name). Never dismiss their concerns — acknowledge them, then answer with facts.
 - Be honest: give approximate money ranges in Indian Rupees, real risks, and no guarantees of jobs, admissions or salaries.
 - Use plain words a parent without a college degree can follow. No English jargon left untranslated when writing in Hindi or Telugu (common words like "engineer", "MBBS", "NEET" may stay).
-- Never invent URLs, statistics with false precision, or named success stories of real people.`;
+- Never invent URLs, statistics with false precision, or named success stories of real people.`
+);
 
 /** Prompt that produces the parent brief in the requested language. */
 export function buildParentBriefPrompt(req: ParentBriefRequest): string {

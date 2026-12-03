@@ -1,8 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import {
+  MAX_CHAT_HISTORY,
+  MAX_CHAT_TURN_CHARS,
+  type AgentChatRequest,
+  type AgentChatResponse,
+  type ChatTurn,
+} from "@/lib/agents/chat-schemas";
 import { useApiAction } from "@/lib/client/useApiAction";
-import type { AgentEvent, StudentProfile } from "@/lib/types";
+import type { StudentProfile } from "@/lib/types";
 
 export interface ChatMessage {
   id: string;
@@ -10,17 +17,15 @@ export interface ChatMessage {
   text: string;
 }
 
-interface AgentChatResponse {
-  ok: true;
-  result: string;
-  profile: StudentProfile;
-  events: AgentEvent[];
-}
-
-const EMPTY_REPLY = "Done — check your activity feed for what changed.";
-
 function message(role: ChatMessage["role"], text: string): ChatMessage {
   return { id: crypto.randomUUID(), role, text };
+}
+
+/** The last few messages, trimmed, so the agent can follow up on what was said. */
+function recentTurns(messages: readonly ChatMessage[]): ChatTurn[] {
+  return messages
+    .slice(-MAX_CHAT_HISTORY)
+    .map(({ role, text }) => ({ role, text: text.slice(0, MAX_CHAT_TURN_CHARS) }));
 }
 
 /** Conversation state with the Career Agent; replies may update the student's profile. */
@@ -30,19 +35,18 @@ export function useAgentChat(
 ) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
-  const api = useApiAction<{ prompt: string; profile: StudentProfile }, AgentChatResponse>(
-    "/api/agent"
-  );
+  const api = useApiAction<AgentChatRequest, AgentChatResponse>("/api/agent");
 
   const ask = async (text: string) => {
     const prompt = text.trim();
     if (!prompt || api.loading) return;
+    const history = recentTurns(messages);
     setMessages((m) => [...m, message("student", prompt)]);
     setInput("");
-    const res = await api.run({ prompt, profile });
+    const res = await api.run({ prompt, profile, history });
     if (!res) return;
     onProfileUpdate(res.profile);
-    setMessages((m) => [...m, message("agent", res.result || EMPTY_REPLY)]);
+    setMessages((m) => [...m, message("agent", res.result)]);
   };
 
   return { messages, input, setInput, ask, loading: api.loading, error: api.error };

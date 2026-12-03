@@ -1,6 +1,5 @@
 import "server-only";
-import { asData } from "@/lib/ai-helpers";
-import { formatProfileBrief, toProfileBrief } from "@/lib/features/profile-brief";
+import { toProfileBrief } from "@/lib/features/profile-brief";
 import { findSlippedMilestones, todayIso } from "@/lib/features/roadmap/milestones";
 import { proposeReroute } from "@/lib/features/roadmap/service";
 import { generateGrounded, generateJSON } from "@/lib/gemini";
@@ -25,10 +24,12 @@ import {
 } from "./cycle-schemas";
 import { buildDigest } from "./digest";
 import { matchOpportunities, toOpportunity } from "./matching";
-
-const PLANNER_WEEKLY_SYSTEM = `You are "Planner" inside CareerOS, an AI career GPS for Indian students. Write this week's action plan: 3–5 concrete tasks (each doable in 30–120 minutes) that move the student toward their chosen path, using their roadmap and the opportunities Scout found. Tasks start with a verb. Never invent URLs.`;
-
-const SCOUT_LIVE_SYSTEM = `You are "Scout" inside CareerOS. Search for currently open or upcoming opportunities in India (next ~60 days) that fit the student. Reply in at most 5 short bullet lines: name — who it's for — why it fits. Do not write URLs; sources are attached automatically.`;
+import {
+  buildScoutLivePrompt,
+  buildWeeklyPlanPrompt,
+  PLANNER_WEEKLY_SYSTEM,
+  SCOUT_LIVE_SYSTEM,
+} from "./prompts";
 
 /** Records one step in the cycle's visible activity log. */
 type Emit = (agent: AgentName, action: string, detail: string) => void;
@@ -49,6 +50,12 @@ const ADVOCATE_EVENTS = {
     detail: "Link Telegram to get this summary on your phone.",
   },
 };
+
+/** One step's own event list, so steps can run together and still log in order. */
+function logStep(): { events: AgentEvent[]; emit: Emit } {
+  const events: AgentEvent[] = [];
+  return { events, emit: makeEventFactory(events) };
+}
 
 function makeEventFactory(events: AgentEvent[]): Emit {
   return (agent, action, detail) => {
@@ -81,20 +88,8 @@ async function planWeek(
   opportunities: Opportunity[],
   today: string
 ): Promise<WeeklyPlan> {
-  const upcoming = profile.roadmap.milestones
-    .filter((m) => m.status !== "done")
-    .slice(0, 4)
-    .map((m) => `- [${m.status}] due ${m.dueDate}: ${m.title}`)
-    .join("\n");
-  const opps = opportunities
-    .map((o) => `- ${o.title} (${o.type}, deadline ${o.deadline})`)
-    .join("\n");
   const draft = await generateJSON(
-    `${formatProfileBrief(toProfileBrief(profile))}
-${asData("chosen_path", profile.chosenPath || "still exploring")}
-${asData("roadmap", upcoming || "no roadmap yet")}
-${asData("opportunities", opps || "none this week")}
-Today is ${today}. Write this week's focus (one line) and 3–5 tasks.`,
+    buildWeeklyPlanPrompt(profile, opportunities, today),
     WeeklyPlanDraftSchema,
     { systemInstruction: PLANNER_WEEKLY_SYSTEM }
   );
@@ -107,14 +102,9 @@ Today is ${today}. Write this week's focus (one line) and 3–5 tasks.`,
 }
 
 async function scoutLive(profile: StudentProfile): Promise<{ summary: string; leads: LiveLead[] }> {
-  const stage = toProfileBrief(profile).educationLevel;
-  const interests = [...profile.interests, ...profile.skills.map((s) => s.name)]
-    .slice(0, 8)
-    .join(", ");
-  const result = await generateGrounded(
-    `Find hackathons, internships, scholarships or competitions in India open to a ${stage} student interested in: ${interests || "general"}. Chosen path: ${profile.chosenPath || "exploring"}.`,
-    { systemInstruction: SCOUT_LIVE_SYSTEM }
-  );
+  const result = await generateGrounded(buildScoutLivePrompt(profile), {
+    systemInstruction: SCOUT_LIVE_SYSTEM,
+  });
   return {
     summary: result.text.slice(0, 1500),
     leads: result.sources.filter((s) => isSafeHttpsUrl(s.uri)).slice(0, 5),
@@ -239,18 +229,23 @@ async function sendDigest(
 export async function runAgentCycle(req: AgentCycleRequest): Promise<AgentCycleResponse> {
   const { profile } = req;
   const today = todayIso();
-  const events: AgentEvent[] = [];
-  const emit = makeEventFactory(events);
+  const [start, roadmapLog, scoutLog, liveLog, planLog, end] = Array.from({ length: 6 }, logStep);
 
-  emit("Orchestrator", "Weekly cycle started", "Planner → Scout → Planner → Advocate.");
-
-  const reroute = await checkRoadmap(profile, today, emit);
-  const catalog = scoutCatalog(profile, today, emit);
-  const live = req.liveSearch ? await scoutLiveSafely(profile, emit) : { summary: "", leads: [] };
+  start.emit("Orchestrator", "Weekly cycle started", "Planner → Scout → Planner → Advocate.");
+  const catalog = scoutCatalog(profile, today, scoutLog.emit);
+  // The roadmap check, live search and weekly plan do not depend on each other, so their
+  // model calls run together; each step keeps its own log so the feed still reads in order.
+  const [reroute, live, weeklyPlan] = await Promise.all([
+    checkRoadmap(profile, today, roadmapLog.emit),
+    req.liveSearch ? scoutLiveSafely(profile, liveLog.emit) : { summary: "", leads: [] },
+    planWeek(profile, catalog.opportunities, today),
+  ]);
+  planLog.emit(
+    "Planner",
+    "Weekly plan ready",
+    `${weeklyPlan.focus} (${weeklyPlan.tasks.length} tasks)`
+  );
   const newApprovals = [reroute, catalog.shortlist].filter((a): a is PendingApproval => a !== null);
-
-  const weeklyPlan = await planWeek(profile, catalog.opportunities, today);
-  emit("Planner", "Weekly plan ready", `${weeklyPlan.focus} (${weeklyPlan.tasks.length} tasks)`);
 
   const telegram = await sendDigest(profile, {
     approvals: newApprovals,
@@ -258,12 +253,12 @@ export async function runAgentCycle(req: AgentCycleRequest): Promise<AgentCycleR
     plan: weeklyPlan,
   });
   const advocate = ADVOCATE_EVENTS[telegram === "sent" ? "sent" : "pending"];
-  emit("Advocate", advocate.action, advocate.detail);
+  end.emit("Advocate", advocate.action, advocate.detail);
+  end.emit("Orchestrator", "Cycle complete", `${newApprovals.length} decision(s) waiting for you.`);
 
-  emit("Orchestrator", "Cycle complete", `${newApprovals.length} decision(s) waiting for you.`);
   return {
     ok: true,
-    events,
+    events: [start, roadmapLog, scoutLog, liveLog, planLog, end].flatMap((step) => step.events),
     weeklyPlan,
     newOpportunities: catalog.opportunities,
     newApprovals,

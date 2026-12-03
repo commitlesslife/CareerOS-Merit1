@@ -8,7 +8,8 @@ import {
 import { getMilestonesTool, updateMilestoneTool } from "./roadmap-tools";
 import { searchKnowledgeTool, searchOpportunitiesTool } from "./search-tools";
 
-export const TOOL_REGISTRY: Record<string, AgentTool> = {
+/** Every tool the Career Agent can call, by the name Gemini sees. */
+export const TOOL_REGISTRY = {
   getProfile: getProfileTool,
   updateProfile: updateProfileTool,
   addActivity: addActivityTool,
@@ -17,4 +18,4 @@ export const TOOL_REGISTRY: Record<string, AgentTool> = {
   updateMilestone: updateMilestoneTool,
   searchKnowledge: searchKnowledgeTool,
   searchOpportunities: searchOpportunitiesTool,
-};
+} satisfies Record<string, AgentTool>;

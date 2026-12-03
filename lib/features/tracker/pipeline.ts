@@ -1,9 +1,9 @@
+import { ISO_DATE, daysUntil } from "@/lib/dates";
 import type { Opportunity } from "@/lib/types";
 import { isSafeHttpsUrl } from "@/lib/url";
 import type { Application, ApplicationStatus } from "./records";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+export { daysUntil } from "@/lib/dates";
 
 /** Order of the pipeline, used to sort the board: active stages first, closed ones last. */
 const STAGE_ORDER: Record<ApplicationStatus, number> = {
@@ -16,12 +16,6 @@ const STAGE_ORDER: Record<ApplicationStatus, number> = {
 
 /** Statuses where a deadline no longer matters. */
 const CLOSED: ReadonlySet<ApplicationStatus> = new Set(["offer", "rejected"]);
-
-/** Whole days from `today` to `deadline` (both YYYY-MM-DD); null when there is no deadline. */
-export function daysUntil(deadline: string, today: string): number | null {
-  if (!ISO_DATE.test(deadline) || !ISO_DATE.test(today)) return null;
-  return Math.round((Date.parse(deadline) - Date.parse(today)) / DAY_MS);
-}
 
 /** Human countdown for a deadline, e.g. "Due today", "3 days left", "Closed 2 days ago". */
 export function deadlineLabel(days: number | null): string {

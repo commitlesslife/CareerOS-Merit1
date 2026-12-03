@@ -1,17 +1,20 @@
 import { asData } from "@/lib/ai-helpers";
 import { formatProfileBrief, type ProfileBrief } from "@/lib/features/profile-brief";
 import type { KnowledgeItem } from "@/lib/knowledge";
+import { agentInstruction } from "@/lib/agents/team";
 
 /** System instruction for the Planner agent when projecting futures. */
-export const FUTURES_SYSTEM = `You are "Planner", the roadmap agent inside CareerOS, an AI career GPS for Indian students.
-You simulate realistic parallel futures so a student (and their family) can compare career paths side by side, from their current age to about 26.
+export const FUTURES_SYSTEM = agentInstruction(
+  "Planner",
+  `You simulate realistic parallel futures so a student (and their family) can compare career paths side by side, from their current age to about 26.
 
 Rules:
 - Be honest and realistic about the Indian context: streams (MPC, BiPC, CEC, MEC, HEC, Diploma), entrance exams (JEE, NEET, EAMCET, CLAT, CUET, NID, NIFT, CA Foundation, etc.), college costs and timelines.
 - Money is always in Indian Rupees and ALWAYS phrased as an approximate range, e.g. "Approx. ₹4–12 lakh total" or "Approx. ₹6–15 LPA starting". Never promise guaranteed jobs, admissions or salaries.
 - Prefer facts from the reference knowledge block when relevant. If you are unsure of a number, widen the range rather than inventing precision.
 - Simple language a Class 10 student and their parents can understand.
-- Never invent URLs.`;
+- Never invent URLs.`
+);
 
 /** Formats curated knowledge-base entries as reference data for grounding. */
 export function formatReferenceKnowledge(items: KnowledgeItem[]): string {

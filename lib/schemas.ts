@@ -7,6 +7,9 @@ const NameString = z.string().max(80);
 const ShortString = z.string().max(500);
 const LongString = z.string().max(4000);
 
+/** Most recent activity-feed events kept on a profile. */
+export const MAX_ACTIVITY_LOG = 200;
+
 export const EducationLevelSchema = z.enum(["class10", "intermediate", "undergrad", "graduate"]);
 export const LanguageSchema = z.enum(["en", "hi", "te"]);
 export const MilestoneStatusSchema = z.enum(["todo", "done", "missed"]);
@@ -201,7 +204,7 @@ export const StudentProfileSchema = z.object({
   weeklyPlans: z.array(WeeklyPlanSchema).max(50),
   opportunities: z.array(OpportunitySchema).max(50),
   pendingApprovals: z.array(PendingApprovalSchema).max(50),
-  activityLog: z.array(AgentEventSchema).max(200),
+  activityLog: z.array(AgentEventSchema).max(MAX_ACTIVITY_LOG),
   // Added after launch: defaults keep profiles saved by earlier versions valid.
   identityKit: IdentityKitSchema.optional(),
   interviewSessions: z.array(InterviewSessionSchema).max(20).default([]),

@@ -1,11 +1,10 @@
 import type { KnowledgeItem } from "@/lib/knowledge";
+import { daysUntil } from "@/lib/dates";
 import { OpportunityTypeSchema } from "@/lib/schemas";
 import type { EducationLevel, Opportunity, OpportunityType, StudentProfile } from "@/lib/types";
 
 /** A catalog item's type is the first of its tags that names one. */
 const OPPORTUNITY_TYPES: readonly OpportunityType[] = OpportunityTypeSchema.options;
-
-const DAY_MS = 86_400_000;
 
 /** Stage tags that make a student eligible; college students also see "graduate" entries. */
 export const STAGE_TAGS: Record<EducationLevel, string[]> = {
@@ -25,13 +24,6 @@ export interface OpportunityMatch {
 function tokens(values: string[]): Set<string> {
   return new Set(
     values.flatMap((v) => v.toLowerCase().split(/[^a-z0-9+.#]+/)).filter((t) => t.length >= 2)
-  );
-}
-
-function daysUntil(deadline: string, today: string): number | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline)) return null;
-  return Math.round(
-    (Date.parse(`${deadline}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / DAY_MS
   );
 }
 

@@ -3,11 +3,10 @@
 import React, { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import { DEMO_PERSONAS, EMPTY_PROFILE } from "./demo";
 import { stashOwnProfile, takeOwnProfile } from "./demo-session";
-import { StudentProfileSchema } from "./schemas";
+import { MAX_ACTIVITY_LOG, StudentProfileSchema } from "./schemas";
 import type { AgentEvent, DemoPersonaId, StudentProfile } from "./types";
 
 export const STORAGE_KEY = "careeros_merit_profile_v1";
-export const MAX_ACTIVITY_LOG = 200;
 
 /**
  * A change to the profile: the fields to set, or a function of the profile as it is when the
@@ -32,7 +31,7 @@ interface ProfileContextValue {
 const ProfileContext = createContext<ProfileContextValue | null>(null);
 
 function cloneProfile(p: StudentProfile): StudentProfile {
-  return JSON.parse(JSON.stringify(p)) as StudentProfile;
+  return structuredClone(p);
 }
 
 function resolveChange(change: ProfileChange, current: StudentProfile): Partial<StudentProfile> {

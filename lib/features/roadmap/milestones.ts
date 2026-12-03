@@ -1,16 +1,15 @@
+import { addDays } from "@/lib/dates";
 import type { Milestone } from "@/lib/types";
 
-const DAY_MS = 86_400_000;
+export { addDays, todayIso } from "@/lib/dates";
 
-/** Today's date as YYYY-MM-DD (UTC) for the given clock. */
-export function todayIso(now: Date = new Date()): string {
-  return now.toISOString().slice(0, 10);
-}
-
-/** Adds whole days to a YYYY-MM-DD date. */
-export function addDays(isoDate: string, days: number): string {
-  const base = Date.parse(`${isoDate.slice(0, 10)}T00:00:00Z`);
-  return new Date(base + days * DAY_MS).toISOString().slice(0, 10);
+/** Upcoming (not done) milestones as prompt lines, e.g. "- [todo] due 2026-12-12: Ship API". */
+export function formatUpcomingMilestones(milestones: readonly Milestone[], limit: number): string {
+  return milestones
+    .filter((m) => m.status !== "done")
+    .slice(0, limit)
+    .map((m) => `- [${m.status}] due ${m.dueDate}: ${m.title}`)
+    .join("\n");
 }
 
 /** Milestones that are not done and whose due date has passed (or already marked missed). */

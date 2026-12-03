@@ -1,27 +1,33 @@
 import "server-only";
 import { runFunctionCallingLoop } from "@/lib/gemini";
-import type { AgentEvent, AgentName, StudentProfile } from "@/lib/types";
+import { MAX_ACTIVITY_LOG } from "@/lib/schemas";
+import type { AgentEvent, StudentProfile } from "@/lib/types";
+import { agentInstruction } from "./team";
 import { TOOL_REGISTRY } from "./tools";
-import type { Agent, AgentToolContext, OrchestratorResult } from "./types";
+import type { AgentToolContext, OrchestratorResult } from "./types";
 
 const MAX_EVENTS_PER_RUN = 20;
+/** Replies for the rare run that ends without text, e.g. when it used every tool step. */
+const ACTED_REPLY = "Done. Your activity feed shows what changed.";
+const RETRY_REPLY = "I could not finish that one. Please ask again, a little more simply.";
 
-const DEFAULT_SYSTEM_INSTRUCTION = `You are the CareerOS Career Agent — a warm, honest personal career companion for Indian students, coordinating specialist agents (Explorer, Planner, Scout, Advocate, Verifier).
-- Each message already includes the student's profile, skills, roadmap, eligible opportunity matches and relevant knowledge-base facts. Answer from these directly; call tools only to take an action (update a milestone, propose an approval, log activity) or when the provided context is not enough.
+export const CAREER_AGENT_SYSTEM = agentInstruction(
+  "Orchestrator",
+  `- Each message already includes the student's profile, skills, roadmap, eligible opportunity matches and relevant knowledge-base facts. Answer from these directly; call tools only to take an action (update a milestone, propose an approval, log activity) or when the provided context is not enough.
 - Use searchKnowledge for facts about Indian streams, exams, careers, courses and certifications; use searchOpportunities for hackathons, competitions, open source, events, internships and scholarships. Never invent facts, dates or URLs.
 - You may update milestone status or goals only when the student clearly asks. For anything consequential (changing the roadmap, applying), use proposeApproval so the student decides.
 - If the student is lost ("I don't know what to choose / study / learn / where to start"), walk them through the whole route in order, one line each, personalised to their stage and interests: My Profile and the interest quiz → Test Drive → Parallel Futures → Roadmap with courses and certifications → Proof of Work → opportunities in Agent HQ → Resume Studio and Interview Coach → the weekly agent plan. Up to 9 bullets in this case.
-- Otherwise reply in 2–6 short sentences or bullets, in simple English (or the student's language if they write in Hindi/Telugu). End with one concrete next step.`;
+- Otherwise reply in 2–6 short sentences or bullets, in simple English (or the student's language if they write in Hindi/Telugu). End with one concrete next step.
+- Earlier turns of the conversation, if any, are given as data; use them to understand follow-up questions.`
+);
 
 export async function runOrchestrator(params: {
   prompt: string;
   profile: StudentProfile;
-  agent?: Agent;
   maxSteps?: number;
 }): Promise<OrchestratorResult> {
-  let workingProfile: StudentProfile = JSON.parse(JSON.stringify(params.profile)) as StudentProfile;
+  let workingProfile = structuredClone(params.profile);
   const newEvents: AgentEvent[] = [];
-  const defaultAgent: AgentName = params.agent?.name ?? "Orchestrator";
 
   const ctx: AgentToolContext = {
     getProfile: () => workingProfile,
@@ -40,32 +46,28 @@ export async function runOrchestrator(params: {
         newEvents.push(fullEvent);
         workingProfile = {
           ...workingProfile,
-          activityLog: [fullEvent, ...workingProfile.activityLog].slice(0, 200),
+          activityLog: [fullEvent, ...workingProfile.activityLog].slice(0, MAX_ACTIVITY_LOG),
         };
       }
       return fullEvent;
     },
-    defaultAgent,
+    defaultAgent: "Orchestrator",
   };
 
-  const allowedToolNames = params.agent?.tools ?? Object.keys(TOOL_REGISTRY);
-  const tools = allowedToolNames
-    .map((name) => TOOL_REGISTRY[name])
-    .filter(Boolean)
-    .map((tool) => ({
-      declaration: tool.declaration,
-      execute: (args: Record<string, unknown>) => tool.execute(args, ctx),
-    }));
+  const tools = Object.values(TOOL_REGISTRY).map((tool) => ({
+    declaration: tool.declaration,
+    execute: (args: Record<string, unknown>) => tool.execute(args, ctx),
+  }));
 
   const { text } = await runFunctionCallingLoop({
     prompt: params.prompt,
-    systemInstruction: params.agent?.systemInstruction ?? DEFAULT_SYSTEM_INSTRUCTION,
+    systemInstruction: CAREER_AGENT_SYSTEM,
     tools,
     maxSteps: params.maxSteps ?? 5,
   });
 
   return {
-    result: text,
+    result: text || (newEvents.length > 0 ? ACTED_REPLY : RETRY_REPLY),
     profile: workingProfile,
     events: newEvents,
   };
