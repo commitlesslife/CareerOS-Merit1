@@ -16,7 +16,7 @@ while the student approves every decision.
 Built for **PromptWars × InTheLoop** with **Google Gemini**, **Google Antigravity**, **Google Cloud
 Run** and **Firebase**.
 
-- **Live app (Cloud Run):** https://careeros.cloud.run/
+- **Live app (Cloud Run):** https://careeros-merit-314990470691.asia-southeast1.run.app/
 - **Mirror (Vercel):** https://careeros-merit.vercel.app
 - **Demo students:** _Priya_ (just finished Class 10, Hyderabad, Telugu-speaking family) and
   _Arjun_ (3rd-year B.Tech CSE, Tier-3 college), one click from the landing page or the top bar.
