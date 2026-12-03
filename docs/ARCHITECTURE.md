@@ -89,7 +89,8 @@ misspelt tool name fails to compile. The chat prompt carries pre-fetched context
 few messages. Tool calls that would change something important create a pending approval
 instead of acting.
 
-The weekly cycle (`lib/features/agent/cycle.ts`, prompts in `prompts.ts`) runs Planner →
+The weekly cycle (`lib/features/agent/cycle.ts`; each step in `cycle-steps.ts`, prompts in
+`prompts.ts`) runs Planner →
 Scout → Planner → Advocate. Steps that do not depend on each other run in parallel; each keeps
 its own event list, so the activity feed still reads in step order.
 
