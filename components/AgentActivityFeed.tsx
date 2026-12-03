@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { AgentEvent, AgentName } from "@/lib/types";
 import { Badge } from "./ui/Badge";
+import { LocalTime } from "./ui/LocalTime";
 
 const AGENT_ICONS: Record<AgentName, LucideIcon> = {
   Explorer: Compass,
@@ -22,13 +23,8 @@ const AGENT_ICONS: Record<AgentName, LucideIcon> = {
   Orchestrator: Cpu,
 };
 
-function formatTime(iso: string): string {
-  try {
-    return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    return iso;
-  }
-}
+const formatTime = (date: Date) =>
+  date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
 export function AgentActivityFeed({ events }: { events: AgentEvent[] }) {
   return (
@@ -54,7 +50,7 @@ export function AgentActivityFeed({ events }: { events: AgentEvent[] }) {
                   <Badge variant="teal">{evt.agent}</Badge>
                   <span className="text-sm font-medium text-ink-100">{evt.action}</span>
                   <span className="ml-auto text-xs font-mono text-ink-400">
-                    {formatTime(evt.timestamp)}
+                    <LocalTime iso={evt.timestamp} format={formatTime} />
                   </span>
                 </div>
                 <p className="mt-1 text-xs sm:text-sm text-ink-300 leading-relaxed">{evt.detail}</p>

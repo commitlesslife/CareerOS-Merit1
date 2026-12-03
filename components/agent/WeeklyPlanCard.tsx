@@ -1,3 +1,4 @@
+import { LocalTime } from "@/components/ui";
 import type { WeeklyPlan } from "@/lib/types";
 
 export interface WeeklyPlanCardProps {
@@ -18,7 +19,7 @@ export function WeeklyPlanCard({ plan, onToggle }: WeeklyPlanCardProps) {
       </p>
       <p className="text-xs text-ink-400">
         {done} of {plan.tasks.length} done · week of{" "}
-        {new Date(plan.weekOf).toLocaleDateString("en-IN")}
+        <LocalTime iso={plan.weekOf} format={(d) => d.toLocaleDateString("en-IN")} />
       </p>
       <ul className="space-y-1">
         {plan.tasks.map((t) => (
