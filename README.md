@@ -102,7 +102,7 @@ Gemini writes the words around them and its output is validated before anything 
 | **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call                                                                                                                                         | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
 | **Testing**                     | 543 Vitest tests in 81 files (unit, route-handler, contract, component, axe-core and colour-contrast) plus 34 Playwright browser tests with axe on desktop and a phone; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 91%)                                                                                                      | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
 | **Accessibility**               | WCAG 2.1 AA target, checked with axe in jsdom and in a real browser on desktop and a phone, colour contrast included (not an independent audit): skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `tests/e2e/accessibility.spec.ts`, `tests/a11y.test.tsx`, `tests/contrast.test.ts`                                      |
-| **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                                                                                                                                                  | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
+| **Problem statement alignment** | All eight areas covered (coverage table below, every bullet in docs/PROBLEM-STATEMENT.md); every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                                                                                                      | `lib/career-areas.ts`, `lib/journey.ts`, [coverage table](#problem-statement-coverage)                                  |
 
 **Code quality, measured** (run `npm run check` to reproduce):
 
@@ -188,95 +188,22 @@ The app is told as **nine chapters of one story**, each answering one question t
 | **Safe demos**                     | Demo students never overwrite a real profile: the student's own answers are set aside first, a banner marks the sample, and **Back to my profile** restores them exactly.                                                                                                                                                                                                                                                                       | Judges and families can explore freely without losing work.                                  |
 | **Account + public portfolio**     | Optional Google sign-in syncs the journey across devices (the student chooses whether to restore or keep), and a one-click **public portfolio** link shows verified skills and projects to recruiters.                                                                                                                                                                                                                                          | Local-first by default; cloud only when the student wants it.                                |
 
-## Problem statement, point by point
+## Problem statement coverage
 
-Every bullet of the problem statement, and where CareerOS covers it. In the app, each chapter
-names its area, and Base Camp and the landing page show all eight areas with links.
+All eight areas of the brief are covered. Each chapter names the area it serves, and Base Camp and
+the landing page show all eight with links. Every bullet of the brief, with live links, API routes
+and tests, is in [docs/PROBLEM-STATEMENT.md](docs/PROBLEM-STATEMENT.md).
 
-**1. Discover your career: where should I start?**
-
-| Asked for                                          | In CareerOS                                                                                                |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Career guidance after Class 10 and Intermediate    | Stage-aware onboarding (board, stream, year), Test Drive routes (stream → exam → degree), Parallel Futures |
-| Explore streams, courses, degrees and career paths | Curated knowledge base (streams, exams, careers) used by Futures and the agents; Parallel Futures          |
-| AI-powered interest and aptitude assessments       | 1-minute RIASEC interest quiz; Career Test Drive scores five aptitudes from how the student acts           |
-| Discover emerging careers                          | **Emerging** badge on cybersecurity, climate and data-science test drives; emerging tags in the catalog    |
-| Personalised recommendations based on goals        | Interest-based role recommender with reasons; Futures built from the student's own goals                   |
-
-**2. Build your career roadmap: what's next?**
-
-| Asked for                                             | In CareerOS                                                                                    |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Step-by-step roadmaps                                 | Career GPS Roadmap with dated milestones for the chosen path                                   |
-| Recommended qualifications, certifications and skills | Roadmap milestones, plus the Courses & certifications card on the Roadmap page                 |
-| Milestone tracking, short- and long-term goals        | Milestone status (done / missed), overdue detection, route summary, Base Camp's next milestone |
-| Guidance based on current education and experience    | Every prompt receives a compact profile brief: stage, board or branch, year, skills, goals     |
-| Alternative pathways and progression                  | Parallel Futures (2–3 paths, a merge plan) and Planner reroutes the student approves           |
-
-**3. Learn & upskill: what should I learn?**
-
-| Asked for                                             | In CareerOS                                                                                             |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Personalised learning recommendations                 | Courses & certifications ranked by stage, skill gaps and interests, each with its reason                |
-| Curated courses, certifications and resources         | 14 curated entries with official links (NPTEL, SWAYAM, DIKSHA, CS50, freeCodeCamp, Google, AWS…)        |
-| Skill-gap identification and tracking                 | Gap Compiler (missing skills per job), skill graph with verified vs self-reported skills                |
-| Daily learning plans and progress monitoring          | **Plan my day** on Base Camp, weekly plans in Agent HQ, journey and readiness scores                    |
-| Practical assignments, coding challenges, assessments | Gap sprint deliverables, a code viva in Proof of Work, coding practice (LeetCode, HackerRank, CodeChef) |
-
-**4. Build & showcase: what can I create?**
-
-| Asked for                                      | In CareerOS                                                                              |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Project ideas based on skills and interests    | A portfolio project for each target role, from the Gap Compiler                          |
-| AI-assisted project planning and guidance      | 4-week sprint with weekly deliverables, pushed into the roadmap in one click             |
-| GitHub portfolio and professional profile      | GitHub audit with improvement suggestions; a public portfolio link with verified skills  |
-| Open-source contribution opportunities         | Hacktoberfest, GSSoC, Outreachy, LFX Mentorship and Google Summer of Code in the matcher |
-| Project documentation and portfolio showcasing | Repository audit with up to three concrete improvements; public portfolio page           |
-
-**5. Discover opportunities: where can I participate?**
-
-| Asked for                                              | In CareerOS                                                                                             |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Hackathons and buildathons                             | Smart India Hackathon, MLH, ATL Marathon, Kaggle, Unstop, plus live Google Search when enabled          |
-| Ideathons, coding competitions, innovation challenges  | CodeChef Starters, ICPC, the Indian Computing Olympiad, science olympiads, Unstop                       |
-| Internships, apprenticeships and live projects         | Google, AICTE, Internshala, startup tracks, Apprenticeship India, Outreachy and LFX projects            |
-| Scholarships, fellowships and industry programmes      | NSP, Telangana ePASS, INSPIRE-SHE, Reliance, IAS summer fellowship, Microsoft Learn Student Ambassadors |
-| Workshops, bootcamps, conferences, developer events    | GDG DevFest, PyCon India, Techfest IIT Bombay, ISRO YUVIKA                                              |
-| Deadlines, eligibility criteria, application reminders | Stage eligibility filter with reasons, deadline urgency, Google Calendar and `.ics`, Telegram reminders |
-
-**6. Build your professional identity: how do I present myself?**
-
-| Asked for                                      | In CareerOS                                                                         |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| AI-powered resume and CV builder               | Resume Studio: a print-ready resume built from the student's records                |
-| Resume optimisation for specific opportunities | Resume Studio per target role; truthful resume bullets per job in the Gap Compiler  |
-| LinkedIn profile enhancement                   | LinkedIn headline and About section in Resume Studio                                |
-| Portfolio and personal website generation      | One-click public portfolio page                                                     |
-| Interview preparation and mock interviews      | Interview Coach: five questions at the student's level, scored, with a model answer |
-| Feedback on professional readiness             | Career-readiness score with six explained parts; Hireability score per job          |
-
-**7. Get internships & jobs: how do I get selected?**
-
-| Asked for                                    | In CareerOS                                                                                                       |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| AI-powered internship and job matching       | Explainable matcher (stage, interests, verified skills, urgency); Hireability score per real job                  |
-| Role-based skill and eligibility analysis    | Gap Compiler: matched and missing skills per role, verified skills weighted fully                                 |
-| Application tracking and deadline reminders  | Application Tracker (saved → applied → interview → offer) with countdowns and Telegram reminders                  |
-| Company and industry insights                | Partial: salary ranges, risk and "a day at 25" per path, and the job's own requirements; no live company database |
-| Interview preparation and assessment support | Interview Coach and the Proof of Work viva                                                                        |
-| Career readiness and placement tracking      | Career-readiness score, tracker pipeline, journey progress                                                        |
-
-**8. Your personal AI career agent: make everything connected**
-
-| Asked for                                                            | In CareerOS                                                                                                            |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Understand evolving goals                                            | One living profile that every agent reads and updates; the agent can update goals on request                           |
-| Proactively recommend learning and opportunities                     | Weekly cycle: Scout matches, Planner writes the week; courses picked from skill gaps                                   |
-| Automate discovery and notifications                                 | Agent cycle and Telegram digests and reminders. The cycle runs when the student starts it; a scheduler is future scope |
-| Weekly career action plans                                           | Planner's weekly plan with tasks the student ticks off                                                                 |
-| Track progress across learning, projects, competitions, applications | Base Camp, readiness score, activity feed across every chapter, tracker                                                |
-| AI agents and automation connecting the journey                      | Explorer, Planner, Scout, Advocate and Verifier, coordinated with Gemini function calling                              |
-| Keep users in control of decisions and applications                  | Every consequential action is a pending approval; demos never overwrite the student's work                             |
+| Area of the brief                   | Where it lives in CareerOS                                                              |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| 1. Discover your career             | Interest quiz, Career Test Drives (with emerging careers), Parallel Futures             |
+| 2. Build your career roadmap        | Dated roadmap that reroutes with approval; alternative paths in Parallel Futures        |
+| 3. Learn & upskill                  | Courses and certifications by stage and skill gap; skill graph; Plan my day             |
+| 4. Build & showcase                 | Project ideas per role; GitHub audit and viva; public portfolio; open-source programmes |
+| 5. Discover opportunities           | Explainable matching over hackathons, competitions, open source, events, scholarships   |
+| 6. Build your professional identity | Resume Studio, LinkedIn copy, elevator pitch, Interview Coach                           |
+| 7. Get internships & jobs           | Hireability score per job, four-week sprint, application tracker, readiness score       |
+| 8. Your personal AI career agent    | Weekly multi-agent cycle with approvals, Telegram digests, Ask CareerOS on every page   |
 
 ### The ultimate challenge, answered
 
@@ -385,150 +312,26 @@ flowchart LR
   otherwise (typical for Telugu and Hindi on desktop) it streams **Gemini text-to-speech**
   sentence by sentence, prefetching the next chunk while the current one plays.
 
-## How CareerOS meets the judging criteria
-
-Each criterion with the evidence for it, so it can be checked against the code. How the code is
-organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-
-**Code quality**
-
-- TypeScript strict, zod as the single source of truth for every API body, AI output and stored
-  record. No `@ts-ignore`, no `eslint-disable`.
-- Each feature follows the same shape: `schemas.ts` (zod) → `prompts.ts` (pure) → `service.ts`
-  (server-only) → a thin `app/api/*/route.ts`, with a `use…` hook and small components on the client.
-- ESLint enforces maintainability limits **as errors** in `app/`, `components/` and `lib/`:
-  cyclomatic complexity ≤ 10, nesting depth ≤ 3, ≤ 4 parameters, functions ≤ 80 lines, files ≤ 250
-  lines and no nested ternaries. `npm run lint` fails on any warning, and Prettier keeps formatting
-  consistent.
-- Deterministic logic (matching, readiness, course picks, the interest quiz, plan trimming) is kept
-  in pure functions with the reasons attached, separate from the UI and from the model.
-
-**Security**
-
-- The Gemini, GitHub and Telegram secrets live only in server env vars (Secret Manager in
-  production). They are never sent to the client, and they are redacted from logs (`lib/log.ts`).
-- Every POST route goes through `withApi` (`lib/api.ts`): per-IP rate limiting, a body cap (256 KB
-  by default, 3 MB for resume import; header and actual size), safe JSON parsing, zod validation
-  with bounded strings and arrays, and generic error responses. Stack traces and internal messages
-  never leak; only explicit `UserFacingError`s are shown.
-- **Prompt-injection hygiene:** all user-supplied text (answers, job descriptions, resumes,
-  repository code) is wrapped in `<<<label>>>` data blocks, and every system instruction tells the
-  model to treat them as untrusted data.
-- **Resume import** accepts only real PDFs (checked by file signature) up to 2 MB or plain text.
-  Phone numbers and emails are not part of the extraction schema, so they can never be copied.
-- Outbound calls are allow-listed (`api.github.com`, `api.telegram.org`, Firebase endpoints in the
-  CSP) and use strict username, repo and chat validation, timeouts and byte caps. Rendered links
-  must pass `isSafeHttpsUrl` (https only, no credentials, no private hosts).
-- **Telegram can only reach linked chats.** Linking returns a chat handle signed with an HMAC of
-  the chat id; reminders, test alerts and digests check the signature, so a request cannot make the
-  bot message someone else.
-- Security headers on every route: CSP, `X-Frame-Options: DENY`, `nosniff`, a strict referrer
-  policy, a Permissions-Policy that allows the microphone on our own origin only, and no
-  `X-Powered-By`.
-- **Local-first data.** Without sign-in the profile never leaves the browser. With sign-in,
-  [`firestore.rules`](firestore.rules) deny everything by default: a saved journey is readable and
-  writable only by its owner, and a public portfolio is readable by anyone but writable only by its
-  owner, with an allow-listed field set and size limits.
-- `npm audit` reports 0 vulnerabilities.
-
-**Efficiency and reliability**
-
-- A Gemini **model fallback chain** with a shared **circuit breaker** (`ModelHealth`). An
-  overloaded model (429/503) or a missing one (404) is skipped for 60 s across requests, and
-  failover is immediate while other models remain. Search grounding has its own breaker because
-  it has its own quota.
-- 30 s per-call timeouts. Low "thinking" for the multi-step tool loop. Chat context is
-  pre-fetched so most answers take a single model call.
-- Feature routes receive a **compact profile brief**, not the whole profile; only the agent chat
-  and weekly cycle take the full profile, because their tools change it. In-flight guards stop
-  duplicate submits, and requests abort on unmount. One Gemini client is reused per key.
-- The Firebase SDK is loaded lazily, only for students who sign in, so it costs nothing for
-  everyone else. Base Camp's summary is computed locally from the profile with no network call.
-
-**Problem statement alignment**
-
-- All eight areas are covered point by point (see [the table above](#problem-statement-point-by-point)),
-  and each chapter names the area it serves.
-- The ultimate challenge, a lost Class 10 student, is the landing page's story, a demo persona
-  (Priya) and a one-tap question in the agent chat.
-- Built for Indian students: boards and streams, Indian exams and schemes, ₹ costs, and parent
-  briefs in English, Hindi and Telugu.
-
-**Accessibility (WCAG 2.1 AA)**
-
-- Skip link, landmarks, one `h1` per page, and labelled inputs and pick-lists throughout. Icon-only
-  buttons have `aria-label`s.
-- `aria-live` regions for AI results, onboarding step changes, the agent feed and the chat log.
-  `role="alert"` for errors, and an error summary before a blocked onboarding step.
-- Full keyboard support with native buttons and links, `aria-pressed` toggles, `aria-current` on
-  the route and step progress, and visible focus rings. The Ask CareerOS panel moves focus into the
-  chat when it opens and back to its button on Escape, and each onboarding step moves focus to its
-  heading.
-- Every progress bar is a labelled `progressbar`; times and dates render in the reader's own locale.
-- Colour tokens are chosen for ≥ 4.5:1 text contrast. Motion uses a small set of named easings and
-  durations, and `prefers-reduced-motion` turns it all off.
-- `<html lang>` follows the student's language, and print styles are provided for the parent brief
-  and the resume.
-
 ## Testing
 
 ```bash
 npm test                # Vitest: 543 tests across 81 files
-npm run test:e2e        # Playwright: 34 browser tests, axe included (after npm run build)
 npm run test:coverage   # the same, failing if lib/ drops below 90% coverage (80% branches)
+npm run test:e2e        # Playwright: 34 browser tests with axe, desktop and phone (after npm run build)
 npm run check           # lint + format check + typecheck + tests with coverage + build
 ```
 
-Coverage includes:
+Unit, service, route-handler, contract, component, accessibility and browser tests, with Gemini,
+GitHub, Telegram and Firebase mocked so CI needs no keys. CI runs everything on every push. What
+each kind of test covers, and what is not covered, is in
+[docs/testing/README.md](docs/testing/README.md).
 
-- request validation for every route
-- the rate limiter, the API wrapper and error mapping
-- the AI fallback chain and circuit breaker
-- every prompt builder, including injection-delimiter neutralisation
-- AI services with Gemini mocked, and GitHub file selection and snippet grounding
-- the deterministic post-processing of AI output: resume-import mapping, plan budget trimming,
-  records-over-model rules in Resume Studio
-- skill merging, roadmap maths, reroute and approval resolution
-- the opportunity matcher, the application pipeline and deadlines, the full agent cycle, Telegram
-  flows and the knowledge-catalog integrity
-- onboarding steps, stage pick-lists and branch composition, step focus, the interest quiz
-- Base Camp's summary and readiness score, course recommendations, the eight-area map
-- demo safety: a demo never overwrites the student's profile, and exit restores it exactly
-- hydration safety for locale-dependent times
-- Firebase config, portfolio mapping and the account panel, with Firebase mocked
-- store persistence and corruption recovery
-- component tests for key interactive UI (onboarding, resume import, Base Camp, Ask CareerOS,
-  interview, resume, tracker, approvals and more)
-- **Playwright browser tests** (`tests/e2e`): a new student through every onboarding step, demo
-  safety, Ask CareerOS and axe with colour contrast on twelve pages, on desktop and a phone
-- the OpenAPI contract, which fails if a route or schema changes without the document
-- **automated accessibility checks with axe-core** on the app shell, Base Camp, the onboarding
-  flow, the interest quiz, the Ask CareerOS panel and all eight chapter pages
-- the Career Agent orchestrator and the `/api/agent` handler, generateJSON's repair path, signed
-  Telegram chat handles, and back-to-back profile saves that must not overwrite each other
+## API
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests with the coverage gate and a production
-build on every push and pull request.
-
-## API routes
-
-| Method & route             | Purpose                                                                    |
-| -------------------------- | -------------------------------------------------------------------------- |
-| `POST /api/test-drive`     | Start, continue or evaluate a Career Test Drive                            |
-| `POST /api/futures`        | Compare 2–3 paths as parallel futures (knowledge-grounded)                 |
-| `POST /api/parent-brief`   | Parent brief in en / hi / te                                               |
-| `POST /api/proof`          | List repos, audit a repo, grade a viva answer                              |
-| `POST /api/gap`            | Hireability gap report and 4-week sprint                                   |
-| `POST /api/roadmap`        | Generate a roadmap or propose a reroute                                    |
-| `POST /api/identity`       | Resume Studio: resume, LinkedIn copy and pitch for a target role           |
-| `POST /api/interview`      | Interview Coach: write the question set, or evaluate one answer            |
-| `POST /api/resume-import`  | Read a pasted or uploaded (PDF) resume into onboarding answers             |
-| `POST /api/today-plan`     | Base Camp: turn the time available today into a short plan                 |
-| `POST /api/agent/cycle`    | Run the weekly multi-agent cycle (returns proposals only)                  |
-| `POST /api/agent`          | Tool-using chat with the Career Agent (Agent HQ and Ask CareerOS)          |
-| `POST /api/telegram`       | Telegram config, link via `/start` code, test alert, deadline reminder     |
-| `POST /api/tts`            | Gemini text-to-speech for one sentence chunk (returns `audio/wav`)         |
-| `GET /api/firebase-config` | Public Firebase web config from server env, or `enabled: false` when unset |
+Sixteen JSON routes under `/api`, all stateless. Every POST route goes through `withApi` (rate
+limit, body cap, zod validation, one error shape). The route table and conventions are in
+[docs/api/README.md](docs/api/README.md), and [docs/api/openapi.json](docs/api/openapi.json) is the
+OpenAPI 3.1 contract, generated from the same schemas the routes validate with.
 
 ## Run locally
 

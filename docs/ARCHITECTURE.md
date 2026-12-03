@@ -104,6 +104,38 @@ instead of crashing. Demo students share the same slot, so opening a demo first 
 student's own profile aside (`lib/demo-session.ts`) and "Back to my profile" restores it
 exactly.
 
+## Efficiency and accessibility in practice
+
+**Efficiency and reliability**
+
+- A Gemini **model fallback chain** with a shared **circuit breaker** (`ModelHealth`). An
+  overloaded model (429/503) or a missing one (404) is skipped for 60 s across requests, and
+  failover is immediate while other models remain. Search grounding has its own breaker because
+  it has its own quota.
+- 30 s per-call timeouts. Low "thinking" for the multi-step tool loop. Chat context is
+  pre-fetched so most answers take a single model call.
+- Feature routes receive a **compact profile brief**, not the whole profile; only the agent chat
+  and weekly cycle take the full profile, because their tools change it. In-flight guards stop
+  duplicate submits, and requests abort on unmount. One Gemini client is reused per key.
+- The Firebase SDK is loaded lazily, only for students who sign in, so it costs nothing for
+  everyone else. Base Camp's summary is computed locally from the profile with no network call.
+
+**Accessibility (WCAG 2.1 AA)**
+
+- Skip link, landmarks, one `h1` per page, and labelled inputs and pick-lists throughout. Icon-only
+  buttons have `aria-label`s.
+- `aria-live` regions for AI results, onboarding step changes, the agent feed and the chat log.
+  `role="alert"` for errors, and an error summary before a blocked onboarding step.
+- Full keyboard support with native buttons and links, `aria-pressed` toggles, `aria-current` on
+  the route and step progress, and visible focus rings. The Ask CareerOS panel moves focus into the
+  chat when it opens and back to its button on Escape, and each onboarding step moves focus to its
+  heading.
+- Every progress bar is a labelled `progressbar`; times and dates render in the reader's own locale.
+- Colour tokens are chosen for ≥ 4.5:1 text contrast. Motion uses a small set of named easings and
+  durations, and `prefers-reduced-motion` turns it all off.
+- `<html lang>` follows the student's language, and print styles are provided for the parent brief
+  and the resume.
+
 ## Adding a feature
 
 1. Write the schemas, then a test for the logic you can test without the model.

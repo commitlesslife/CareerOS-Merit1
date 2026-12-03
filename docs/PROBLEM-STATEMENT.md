@@ -24,8 +24,95 @@ Mirror: https://careeros-merit.vercel.app
 | **7. Get Internships & Jobs – How Do I Get Selected?** _"Bridge the gap between learning and employment."_                                                      | [Gap Compiler](https://careeros-merit-314990470691.asia-southeast1.run.app/gap?demo=arjun) · [Application tracker](https://careeros-merit-314990470691.asia-southeast1.run.app/agent?demo=arjun) · [Career readiness](https://careeros-merit-314990470691.asia-southeast1.run.app/base-camp?demo=arjun)   | `/api/gap`, `/api/telegram`                             | `gapPage.test.tsx`, `tracker.test.ts`, `readiness.test.ts`, `telegramSigning.test.ts`                                  |
 | **8. Your Personal AI Career Agent – Make Everything Connected** _"Go beyond individual tools and build an intelligent career ecosystem."_                      | [Agent HQ](https://careeros-merit-314990470691.asia-southeast1.run.app/agent?demo=arjun) · Ask CareerOS on every page                                                                                                                                                                                     | `/api/agent`, `/api/agent/cycle`                        | `agentCycle.test.ts`, `agentRoute.test.ts`, `agentContext.test.ts`, `tools.test.ts`                                    |
 
-Each bullet under these areas is mapped one by one in the README's
-[problem statement, point by point](../README.md#problem-statement-point-by-point) section.
+Each bullet under these areas is mapped one by one in
+[every bullet, point by point](#every-bullet-point-by-point) below.
+
+## Every bullet, point by point
+
+**1. Discover your career: where should I start?**
+
+| Asked for                                          | In CareerOS                                                                                                |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Career guidance after Class 10 and Intermediate    | Stage-aware onboarding (board, stream, year), Test Drive routes (stream → exam → degree), Parallel Futures |
+| Explore streams, courses, degrees and career paths | Curated knowledge base (streams, exams, careers) used by Futures and the agents; Parallel Futures          |
+| AI-powered interest and aptitude assessments       | 1-minute RIASEC interest quiz; Career Test Drive scores five aptitudes from how the student acts           |
+| Discover emerging careers                          | **Emerging** badge on cybersecurity, climate and data-science test drives; emerging tags in the catalog    |
+| Personalised recommendations based on goals        | Interest-based role recommender with reasons; Futures built from the student's own goals                   |
+
+**2. Build your career roadmap: what's next?**
+
+| Asked for                                             | In CareerOS                                                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Step-by-step roadmaps                                 | Career GPS Roadmap with dated milestones for the chosen path                                   |
+| Recommended qualifications, certifications and skills | Roadmap milestones, plus the Courses & certifications card on the Roadmap page                 |
+| Milestone tracking, short- and long-term goals        | Milestone status (done / missed), overdue detection, route summary, Base Camp's next milestone |
+| Guidance based on current education and experience    | Every prompt receives a compact profile brief: stage, board or branch, year, skills, goals     |
+| Alternative pathways and progression                  | Parallel Futures (2–3 paths, a merge plan) and Planner reroutes the student approves           |
+
+**3. Learn & upskill: what should I learn?**
+
+| Asked for                                             | In CareerOS                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Personalised learning recommendations                 | Courses & certifications ranked by stage, skill gaps and interests, each with its reason                |
+| Curated courses, certifications and resources         | 14 curated entries with official links (NPTEL, SWAYAM, DIKSHA, CS50, freeCodeCamp, Google, AWS…)        |
+| Skill-gap identification and tracking                 | Gap Compiler (missing skills per job), skill graph with verified vs self-reported skills                |
+| Daily learning plans and progress monitoring          | **Plan my day** on Base Camp, weekly plans in Agent HQ, journey and readiness scores                    |
+| Practical assignments, coding challenges, assessments | Gap sprint deliverables, a code viva in Proof of Work, coding practice (LeetCode, HackerRank, CodeChef) |
+
+**4. Build & showcase: what can I create?**
+
+| Asked for                                      | In CareerOS                                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Project ideas based on skills and interests    | A portfolio project for each target role, from the Gap Compiler                          |
+| AI-assisted project planning and guidance      | 4-week sprint with weekly deliverables, pushed into the roadmap in one click             |
+| GitHub portfolio and professional profile      | GitHub audit with improvement suggestions; a public portfolio link with verified skills  |
+| Open-source contribution opportunities         | Hacktoberfest, GSSoC, Outreachy, LFX Mentorship and Google Summer of Code in the matcher |
+| Project documentation and portfolio showcasing | Repository audit with up to three concrete improvements; public portfolio page           |
+
+**5. Discover opportunities: where can I participate?**
+
+| Asked for                                              | In CareerOS                                                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Hackathons and buildathons                             | Smart India Hackathon, MLH, ATL Marathon, Kaggle, Unstop, plus live Google Search when enabled          |
+| Ideathons, coding competitions, innovation challenges  | CodeChef Starters, ICPC, the Indian Computing Olympiad, science olympiads, Unstop                       |
+| Internships, apprenticeships and live projects         | Google, AICTE, Internshala, startup tracks, Apprenticeship India, Outreachy and LFX projects            |
+| Scholarships, fellowships and industry programmes      | NSP, Telangana ePASS, INSPIRE-SHE, Reliance, IAS summer fellowship, Microsoft Learn Student Ambassadors |
+| Workshops, bootcamps, conferences, developer events    | GDG DevFest, PyCon India, Techfest IIT Bombay, ISRO YUVIKA                                              |
+| Deadlines, eligibility criteria, application reminders | Stage eligibility filter with reasons, deadline urgency, Google Calendar and `.ics`, Telegram reminders |
+
+**6. Build your professional identity: how do I present myself?**
+
+| Asked for                                      | In CareerOS                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| AI-powered resume and CV builder               | Resume Studio: a print-ready resume built from the student's records                |
+| Resume optimisation for specific opportunities | Resume Studio per target role; truthful resume bullets per job in the Gap Compiler  |
+| LinkedIn profile enhancement                   | LinkedIn headline and About section in Resume Studio                                |
+| Portfolio and personal website generation      | One-click public portfolio page                                                     |
+| Interview preparation and mock interviews      | Interview Coach: five questions at the student's level, scored, with a model answer |
+| Feedback on professional readiness             | Career-readiness score with six explained parts; Hireability score per job          |
+
+**7. Get internships & jobs: how do I get selected?**
+
+| Asked for                                    | In CareerOS                                                                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| AI-powered internship and job matching       | Explainable matcher (stage, interests, verified skills, urgency); Hireability score per real job                  |
+| Role-based skill and eligibility analysis    | Gap Compiler: matched and missing skills per role, verified skills weighted fully                                 |
+| Application tracking and deadline reminders  | Application Tracker (saved → applied → interview → offer) with countdowns and Telegram reminders                  |
+| Company and industry insights                | Partial: salary ranges, risk and "a day at 25" per path, and the job's own requirements; no live company database |
+| Interview preparation and assessment support | Interview Coach and the Proof of Work viva                                                                        |
+| Career readiness and placement tracking      | Career-readiness score, tracker pipeline, journey progress                                                        |
+
+**8. Your personal AI career agent: make everything connected**
+
+| Asked for                                                            | In CareerOS                                                                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Understand evolving goals                                            | One living profile that every agent reads and updates; the agent can update goals on request                           |
+| Proactively recommend learning and opportunities                     | Weekly cycle: Scout matches, Planner writes the week; courses picked from skill gaps                                   |
+| Automate discovery and notifications                                 | Agent cycle and Telegram digests and reminders. The cycle runs when the student starts it; a scheduler is future scope |
+| Weekly career action plans                                           | Planner's weekly plan with tasks the student ticks off                                                                 |
+| Track progress across learning, projects, competitions, applications | Base Camp, readiness score, activity feed across every chapter, tracker                                                |
+| AI agents and automation connecting the journey                      | Explorer, Planner, Scout, Advocate and Verifier, coordinated with Gemini function calling                              |
+| Keep users in control of decisions and applications                  | Every consequential action is a pending approval; demos never overwrite the student's work                             |
 
 ## The expected deliverables
 
