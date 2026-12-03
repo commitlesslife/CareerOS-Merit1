@@ -20,7 +20,10 @@ Run** and **Firebase**.
 - **Mirror (Vercel):** https://careeros-merit.vercel.app
 - **Demo students:** _Priya_ (just finished Class 10, Hyderabad, Telugu-speaking family) and
   _Arjun_ (3rd-year B.Tech CSE, Tier-3 college), one click from the landing page or the top bar.
+  Opening a demo never overwrites your own profile.
 - **No login needed.** Everything works in the browser; Google sign-in is optional.
+
+![Base Camp: next step, plan my day, career readiness and the eight Career OS areas](docs/screenshots/base-camp.png)
 
 | Career Test Drive (Priya, Class 10)                   | Agent HQ (Arjun, B.Tech)                     |
 | ----------------------------------------------------- | -------------------------------------------- |
@@ -34,21 +37,23 @@ Shareable demo links: append `?demo=priya` or `?demo=arjun` to any page, e.g. `/
 
 ## For judges: a 3-minute tour
 
-1. **Open `/base-camp?demo=arjun`.** Base Camp shows Arjun's journey progress, his next chapter
-   and milestone, applications due soon and his last mock-interview score. Pick **1 hr** and press
-   **Plan my 1 hr**: the Planner turns the time he has into 1–4 concrete tasks, each linked to the
-   chapter where it is done.
-2. **Press _Ask CareerOS_** (bottom right, on any workspace page) and ask _"What should I focus on
-   this week?"_. The same tool-using Career Agent as Agent HQ answers from his real profile.
-3. **Open `/interview`** and start a mock interview for _SDE Intern_: five questions pitched at his
-   level, each answer scored out of 10 with strengths, improvements and a model answer.
-4. **Open `/resume`** and draft his resume and LinkedIn copy. Skills marked _verified_ come only
-   from Proof of Work, never from the model.
-5. **Open `/agent`**: run the weekly agent cycle, approve or reject proposals, and press **Track application**
-   on a match to add it to the Application Tracker.
-6. **Switch to Priya** (top bar) and open `/onboard` → **Start fresh**. Onboarding is four short
-   steps with pick-lists (state, stage, board/stream/degree, branch, year, goals). Or open _Have a
-   resume?_ and paste one to pre-fill every step.
+1. **Open `/base-camp?demo=arjun`.** A banner marks Arjun as a sample student. Base Camp shows his
+   journey, next chapter and milestone, deadlines, a **career-readiness score** broken into six
+   weighted parts, and the **eight Career OS areas** from the problem statement, each linked to the
+   screens that cover it. Pick **1 hr** and press **Plan my 1 hr**: the Planner turns the time he
+   has into 1–4 tasks, each linked to the chapter where it is done.
+2. **Press _Ask CareerOS_** (bottom right on any workspace page) and tap _"I don't know what career
+   to choose. Guide me step by step."_ The tool-using Career Agent walks him through the whole route
+   from his real profile.
+3. **Open `/roadmap`**: the dated route, plus **courses and certifications** picked for his stage
+   and skill gaps (NPTEL, freeCodeCamp, AWS, LeetCode…), each with the reason it was chosen.
+4. **Open `/agent`**: run the weekly agent cycle, approve or reject proposals, and press **Track
+   application** on a hackathon, competition, open-source programme or event.
+5. **Open `/interview`** for a five-question mock interview, and `/resume` for his resume and
+   LinkedIn copy. Skills marked _verified_ come only from Proof of Work, never from the model.
+6. **Press _Start my own_** in the banner. Onboarding opens as a focused four-step flow that starts
+   blank. On step 3, try the **1-minute interest quiz**; on step 1, _Have a resume?_ pre-fills
+   every step. Press **Back to my profile** in a later demo and the student's own answers return.
 
 ## The problem
 
@@ -63,33 +68,131 @@ student over time**, involve the **parents who actually decide**, or **verify** 
 The app is told as **nine chapters of one story**, each answering one question the student has.
 **Base Camp** is home, and **Ask CareerOS** is one click away on every workspace page.
 
-| Chapter / feature                  | What it does                                                                                                                                                                                                                                                                                                                                                 | Why it matters                                                                               |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| **Guided onboarding**              | Four short steps (about you, where you are, what you enjoy, your goal) with pick-lists instead of typing: state and city, stage cards, then only the board, stream, degree, branch and year that fit. Optional **resume import** (PDF or text) pre-fills every step.                                                                                         | Two minutes, no blank forms. Works for a Class 10 student and a final-year engineer alike.   |
-| **Career Test Drive**              | A 3-round AI roleplay of a real Indian job (ER night shift, product crisis, audit…). The Explorer agent scores _how_ the student thinks: curiosity, reasoning, empathy, composure and creativity.                                                                                                                                                            | Aptitude by **doing**, not self-reported quizzes. It works for a 15-year-old with no resume. |
-| **Parallel Futures + Parent Mode** | 2–3 paths compared side by side from today to age 26: exams, ₹ cost, years to first salary, risk, "a day at 25", plus a merge plan of skills useful in every path. Then a **parent brief in English, Hindi or Telugu**, with read-aloud and print, that answers the family's stated worry first.                                                             | In India, parents decide. We bring them into the decision.                                   |
-| **Career GPS Roadmap**             | Dated milestones for the chosen path. Overdue milestones are flagged and the Planner proposes a **reroute** (before/after diff) that the student approves or rejects.                                                                                                                                                                                        | Plans fail. Ours recover instead of guilt-tripping.                                          |
-| **Proof of Work**                  | Reads the student's real public GitHub repo, audits it, then runs a **3-question voice viva on their own code**. Skills become **Verified** only if they pass. Snippets are cross-checked against the source so the AI can't quote code that isn't there.                                                                                                    | Self-reported skills and AI-generated portfolios are worthless. Verified skills aren't.      |
-| **Dream Job Gap Compiler**         | Paste any job description and get a Hireability score, matched and missing skills (verified skills weighted fully), a **4-week sprint**, truthful resume bullets and a portfolio project. One click pushes the sprint into the roadmap.                                                                                                                      | Turns "I want that internship" into this week's tasks.                                       |
-| **Resume Studio**                  | A print-ready resume, LinkedIn headline and About section, and a 30-second pitch for a target role. The model writes the prose; verified skills and education always come from the student's records.                                                                                                                                                        | Honest self-presentation, built from proven work rather than invented claims.                |
-| **Interview Coach**                | A five-question mock interview (technical, behavioural with STAR, situational) pitched at the student's real level. Each answer gets a score out of 10, what was good, what to change and a model answer. Past sessions are kept.                                                                                                                            | Practice with feedback that is specific and kind, before the real thing.                     |
-| **Agent HQ + Application Tracker** | A weekly cycle: Planner (reroute) → Scout (explainable opportunity matching plus optional live Google Search) → Planner (weekly plan) → Advocate (Telegram digest). Every consequential action is a **proposal awaiting approval**. Matches can be **tracked** through saved → applied → interview → offer, with deadline countdowns and Telegram reminders. | Proactive, connected, and the student stays in control.                                      |
-| **Base Camp**                      | Home dashboard: journey progress, next chapter and milestone, deadlines in the next two weeks, latest interview score, approvals waiting, verified skills. **Plan my day** turns 15 min – 2 hr into a short plan; the server trims it so it never exceeds the time chosen.                                                                                   | Answers "what do I do today?" in one screen.                                                 |
-| **Ask CareerOS**                   | A floating button on every workspace page that opens the tool-using Career Agent chat. The conversation carries across pages. Hidden on the landing page, public portfolios and onboarding.                                                                                                                                                                  | Help exactly where the student is stuck.                                                     |
-| **Account + public portfolio**     | Optional Google sign-in syncs the journey across devices (the student chooses whether to restore or keep), and a one-click **public portfolio** link shows verified skills and projects to recruiters.                                                                                                                                                       | Local-first by default; cloud only when the student wants it.                                |
+| Chapter / feature                  | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                    | Why it matters                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **Guided onboarding**              | A focused four-step flow (about you, where you are, what you enjoy, your goal) with pick-lists instead of typing: state and city, stage cards, then only the board, stream, degree, branch and year that fit. A **1-minute RIASEC interest quiz** suggests interests, strengths and subjects. Optional **resume import** (PDF or text) pre-fills every step.                                                                                    | Two minutes, no blank forms. Works for a Class 10 student and a final-year engineer alike.   |
+| **Career Test Drive**              | A 3-round AI roleplay of a real Indian job (ER night shift, product crisis, audit…), across 12 careers including **emerging** ones such as cybersecurity and climate analysis. The Explorer agent scores _how_ the student thinks: curiosity, reasoning, empathy, composure and creativity.                                                                                                                                                     | Aptitude by **doing**, not self-reported quizzes. It works for a 15-year-old with no resume. |
+| **Parallel Futures + Parent Mode** | 2–3 paths compared side by side from today to age 26: exams, ₹ cost, years to first salary, risk, "a day at 25", plus a merge plan of skills useful in every path. Then a **parent brief in English, Hindi or Telugu**, with read-aloud and print, that answers the family's stated worry first.                                                                                                                                                | In India, parents decide. We bring them into the decision.                                   |
+| **Career GPS Roadmap**             | Dated milestones for the chosen path. Overdue milestones are flagged and the Planner proposes a **reroute** (before/after diff) that the student approves or rejects.                                                                                                                                                                                                                                                                           | Plans fail. Ours recover instead of guilt-tripping.                                          |
+| **Proof of Work**                  | Reads the student's real public GitHub repo, audits it, then runs a **3-question voice viva on their own code**. Skills become **Verified** only if they pass. Snippets are cross-checked against the source so the AI can't quote code that isn't there.                                                                                                                                                                                       | Self-reported skills and AI-generated portfolios are worthless. Verified skills aren't.      |
+| **Dream Job Gap Compiler**         | Paste any job description and get a Hireability score, matched and missing skills (verified skills weighted fully), a **4-week sprint**, truthful resume bullets and a portfolio project. One click pushes the sprint into the roadmap.                                                                                                                                                                                                         | Turns "I want that internship" into this week's tasks.                                       |
+| **Resume Studio**                  | A print-ready resume, LinkedIn headline and About section, and a 30-second pitch for a target role. The model writes the prose; verified skills and education always come from the student's records.                                                                                                                                                                                                                                           | Honest self-presentation, built from proven work rather than invented claims.                |
+| **Interview Coach**                | A five-question mock interview (technical, behavioural with STAR, situational) pitched at the student's real level. Each answer gets a score out of 10, what was good, what to change and a model answer. Past sessions are kept.                                                                                                                                                                                                               | Practice with feedback that is specific and kind, before the real thing.                     |
+| **Agent HQ + Application Tracker** | A weekly cycle: Planner (reroute) → Scout (explainable matching over hackathons, competitions, open source, events, scholarships, fellowships and internships, plus optional live Google Search) → Planner (weekly plan) → Advocate (Telegram digest). Every consequential action is a **proposal awaiting approval**. Matches can be **tracked** through saved → applied → interview → offer, with deadline countdowns and Telegram reminders. | Proactive, connected, and the student stays in control.                                      |
+| **Base Camp**                      | Home dashboard: journey progress, next chapter and milestone, deadlines, latest interview score, approvals, verified skills, and the eight Career OS areas. **Plan my day** turns 15 min – 2 hr into a short plan the server trims to the time chosen. A **career-readiness score** adds six weighted, explained parts (direction, proven skills, roadmap, applications, interview, resume).                                                    | Answers "what do I do today?" and "how ready am I?" in one screen, honestly.                 |
+| **Courses & certifications**       | A curated catalog of courses, certifications and coding-practice sites (NPTEL, SWAYAM, DIKSHA, CS50, freeCodeCamp, Google, AWS, Azure, Kaggle, LeetCode, HackerRank, NISM). A deterministic recommender picks by stage, then by the skill gaps from the last job check, then by interests, and says why.                                                                                                                                        | Learning that fits the student, free first, with no invented links.                          |
+| **Ask CareerOS**                   | A floating button on every workspace page that opens the tool-using Career Agent chat. The conversation carries across pages. Hidden on the landing page, public portfolios and onboarding.                                                                                                                                                                                                                                                     | Help exactly where the student is stuck.                                                     |
+| **Safe demos**                     | Demo students never overwrite a real profile: the student's own answers are set aside first, a banner marks the sample, and **Back to my profile** restores them exactly.                                                                                                                                                                                                                                                                       | Judges and families can explore freely without losing work.                                  |
+| **Account + public portfolio**     | Optional Google sign-in syncs the journey across devices (the student chooses whether to restore or keep), and a one-click **public portfolio** link shows verified skills and projects to recruiters.                                                                                                                                                                                                                                          | Local-first by default; cloud only when the student wants it.                                |
 
-## Coverage of the 8 problem-statement blocks
+## Problem statement, point by point
 
-| PS block                    | Where it lives in CareerOS                                                                                                                                                                               |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Discover your career     | Guided onboarding, resume import, Career Test Drive, interest-based role recommender, Parallel Futures                                                                                                   |
-| 2. Build your roadmap       | Parallel Futures timelines, Career GPS Roadmap (generate + reroute), alternative paths and merge plan, Base Camp's next milestone                                                                        |
-| 3. Learn & upskill          | Skill graph, gap analysis, 4-week sprint, weekly plan tasks, **Plan my day**                                                                                                                             |
-| 4. Build & showcase         | Portfolio project per target role, GitHub audit with improvement suggestions, public portfolio page                                                                                                      |
-| 5. Discover opportunities   | Scout's explainable matcher over a curated catalog (hackathons, scholarships, internships, fellowships) + live Google Search grounding, Google Calendar and `.ics` reminders, Application Tracker        |
-| 6. Professional identity    | Verified skills, Resume Studio (resume, LinkedIn headline and About, elevator pitch), public portfolio, parent brief                                                                                     |
-| 7. Internships & jobs       | Hireability score per real job description, sprint to close the gap, Interview Coach, Application Tracker pipeline with Telegram deadline reminders                                                      |
-| 8. Personal AI career agent | Multi-agent weekly cycle, human-in-the-loop approvals, Telegram notifications, tool-using chat available on every page as **Ask CareerOS**, Base Camp daily planning, activity feed across every chapter |
+Every bullet of the problem statement, and where CareerOS covers it. In the app, each chapter
+names its area, and Base Camp and the landing page show all eight areas with links.
+
+**1. Discover your career: where should I start?**
+
+| Asked for                                          | In CareerOS                                                                                                |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Career guidance after Class 10 and Intermediate    | Stage-aware onboarding (board, stream, year), Test Drive routes (stream → exam → degree), Parallel Futures |
+| Explore streams, courses, degrees and career paths | Curated knowledge base (streams, exams, careers) used by Futures and the agents; Parallel Futures          |
+| AI-powered interest and aptitude assessments       | 1-minute RIASEC interest quiz; Career Test Drive scores five aptitudes from how the student acts           |
+| Discover emerging careers                          | **Emerging** badge on cybersecurity, climate and data-science test drives; emerging tags in the catalog    |
+| Personalised recommendations based on goals        | Interest-based role recommender with reasons; Futures built from the student's own goals                   |
+
+**2. Build your career roadmap: what's next?**
+
+| Asked for                                             | In CareerOS                                                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Step-by-step roadmaps                                 | Career GPS Roadmap with dated milestones for the chosen path                                   |
+| Recommended qualifications, certifications and skills | Roadmap milestones, plus the Courses & certifications card on the Roadmap page                 |
+| Milestone tracking, short- and long-term goals        | Milestone status (done / missed), overdue detection, route summary, Base Camp's next milestone |
+| Guidance based on current education and experience    | Every prompt receives a compact profile brief: stage, board or branch, year, skills, goals     |
+| Alternative pathways and progression                  | Parallel Futures (2–3 paths, a merge plan) and Planner reroutes the student approves           |
+
+**3. Learn & upskill: what should I learn?**
+
+| Asked for                                             | In CareerOS                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Personalised learning recommendations                 | Courses & certifications ranked by stage, skill gaps and interests, each with its reason                |
+| Curated courses, certifications and resources         | 14 curated entries with official links (NPTEL, SWAYAM, DIKSHA, CS50, freeCodeCamp, Google, AWS…)        |
+| Skill-gap identification and tracking                 | Gap Compiler (missing skills per job), skill graph with verified vs self-reported skills                |
+| Daily learning plans and progress monitoring          | **Plan my day** on Base Camp, weekly plans in Agent HQ, journey and readiness scores                    |
+| Practical assignments, coding challenges, assessments | Gap sprint deliverables, a code viva in Proof of Work, coding practice (LeetCode, HackerRank, CodeChef) |
+
+**4. Build & showcase: what can I create?**
+
+| Asked for                                      | In CareerOS                                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Project ideas based on skills and interests    | A portfolio project for each target role, from the Gap Compiler                          |
+| AI-assisted project planning and guidance      | 4-week sprint with weekly deliverables, pushed into the roadmap in one click             |
+| GitHub portfolio and professional profile      | GitHub audit with improvement suggestions; a public portfolio link with verified skills  |
+| Open-source contribution opportunities         | Hacktoberfest, GSSoC, Outreachy, LFX Mentorship and Google Summer of Code in the matcher |
+| Project documentation and portfolio showcasing | Repository audit with up to three concrete improvements; public portfolio page           |
+
+**5. Discover opportunities: where can I participate?**
+
+| Asked for                                              | In CareerOS                                                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Hackathons and buildathons                             | Smart India Hackathon, MLH, ATL Marathon, Kaggle, Unstop, plus live Google Search when enabled          |
+| Ideathons, coding competitions, innovation challenges  | CodeChef Starters, ICPC, the Indian Computing Olympiad, science olympiads, Unstop                       |
+| Internships, apprenticeships and live projects         | Google, AICTE, Internshala, startup tracks, Apprenticeship India, Outreachy and LFX projects            |
+| Scholarships, fellowships and industry programmes      | NSP, Telangana ePASS, INSPIRE-SHE, Reliance, IAS summer fellowship, Microsoft Learn Student Ambassadors |
+| Workshops, bootcamps, conferences, developer events    | GDG DevFest, PyCon India, Techfest IIT Bombay, ISRO YUVIKA                                              |
+| Deadlines, eligibility criteria, application reminders | Stage eligibility filter with reasons, deadline urgency, Google Calendar and `.ics`, Telegram reminders |
+
+**6. Build your professional identity: how do I present myself?**
+
+| Asked for                                      | In CareerOS                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| AI-powered resume and CV builder               | Resume Studio: a print-ready resume built from the student's records                |
+| Resume optimisation for specific opportunities | Resume Studio per target role; truthful resume bullets per job in the Gap Compiler  |
+| LinkedIn profile enhancement                   | LinkedIn headline and About section in Resume Studio                                |
+| Portfolio and personal website generation      | One-click public portfolio page                                                     |
+| Interview preparation and mock interviews      | Interview Coach: five questions at the student's level, scored, with a model answer |
+| Feedback on professional readiness             | Career-readiness score with six explained parts; Hireability score per job          |
+
+**7. Get internships & jobs: how do I get selected?**
+
+| Asked for                                    | In CareerOS                                                                                                       |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| AI-powered internship and job matching       | Explainable matcher (stage, interests, verified skills, urgency); Hireability score per real job                  |
+| Role-based skill and eligibility analysis    | Gap Compiler: matched and missing skills per role, verified skills weighted fully                                 |
+| Application tracking and deadline reminders  | Application Tracker (saved → applied → interview → offer) with countdowns and Telegram reminders                  |
+| Company and industry insights                | Partial: salary ranges, risk and "a day at 25" per path, and the job's own requirements; no live company database |
+| Interview preparation and assessment support | Interview Coach and the Proof of Work viva                                                                        |
+| Career readiness and placement tracking      | Career-readiness score, tracker pipeline, journey progress                                                        |
+
+**8. Your personal AI career agent: make everything connected**
+
+| Asked for                                                            | In CareerOS                                                                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Understand evolving goals                                            | One living profile that every agent reads and updates; the agent can update goals on request                           |
+| Proactively recommend learning and opportunities                     | Weekly cycle: Scout matches, Planner writes the week; courses picked from skill gaps                                   |
+| Automate discovery and notifications                                 | Agent cycle and Telegram digests and reminders. The cycle runs when the student starts it; a scheduler is future scope |
+| Weekly career action plans                                           | Planner's weekly plan with tasks the student ticks off                                                                 |
+| Track progress across learning, projects, competitions, applications | Base Camp, readiness score, activity feed across every chapter, tracker                                                |
+| AI agents and automation connecting the journey                      | Explorer, Planner, Scout, Advocate and Verifier, coordinated with Gemini function calling                              |
+| Keep users in control of decisions and applications                  | Every consequential action is a pending approval; demos never overwrite the student's work                             |
+
+### The ultimate challenge, answered
+
+A student who has just finished Class 10 says: _"I don't know what career to choose, what to
+study, which skills to learn, which projects to build, which hackathons to join, where to find
+internships or how to get my first job."_ This is Priya's route in CareerOS:
+
+1. **Who am I?** Four short onboarding steps, with the interest quiz if she is unsure.
+2. **What fits me?** She test-drives being an ER doctor and a medical illustrator for three minutes each.
+3. **Which future?** Both paths side by side to age 26, and a brief for her parents in Telugu.
+4. **How do I get there?** A dated roadmap that reroutes when she slips, with courses for her stage.
+5. **Which skills and projects?** Courses for her stage now, and a portfolio project for her target role later.
+6. **Which hackathons?** Olympiads, ATL Marathon and YUVIKA now; Smart India Hackathon and open source later.
+7. **Can I prove it?** Her GitHub code is audited and defended in a viva before a skill counts.
+8. **How do I get selected?** A Hireability score per job, a resume and LinkedIn copy, mock interviews.
+9. **Who keeps me on track?** An agent team that plans each week and asks before acting.
+
+The same question is a one-tap starter in **Ask CareerOS**, which answers with this route for
+the student's own stage and interests.
 
 ## Architecture
 
@@ -134,7 +237,8 @@ flowchart LR
   answers are snapped to the form's own option lists, today's plan is trimmed to the time chosen
   and may only link to real chapters.
 - **Grounding over guessing (light RAG).** Futures, roadmap and chat prompts include relevant
-  entries from a curated knowledge base of Indian streams, exams, careers and opportunities.
+  entries from a curated knowledge base of Indian streams, exams, careers, opportunities, courses
+  and certifications.
   Opportunity links and deadlines come **only** from the catalog or Google Search grounding
   metadata, never from model text.
 - **Multimodal input.** An uploaded resume PDF is sent to Gemini as an inline file part next to
@@ -153,18 +257,23 @@ flowchart LR
   otherwise (typical for Telugu and Hindi on desktop) it streams **Gemini text-to-speech**
   sentence by sentence, prefetching the next chunk while the current one plays.
 
-## Quality, security and accessibility
+## How CareerOS meets the judging criteria
+
+Each criterion with the evidence for it, so it can be checked against the code. How the code is
+organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 **Code quality**
 
 - TypeScript strict, zod as the single source of truth for every API body, AI output and stored
-  record.
+  record. No `@ts-ignore`, no `eslint-disable`.
 - Each feature follows the same shape: `schemas.ts` (zod) → `prompts.ts` (pure) → `service.ts`
   (server-only) → a thin `app/api/*/route.ts`, with a `use…` hook and small components on the client.
 - ESLint enforces maintainability limits **as errors** in `app/`, `components/` and `lib/`:
   cyclomatic complexity ≤ 10, nesting depth ≤ 3, ≤ 4 parameters, functions ≤ 80 lines, files ≤ 250
   lines and no nested ternaries. `npm run lint` fails on any warning, and Prettier keeps formatting
   consistent.
+- Deterministic logic (matching, readiness, course picks, the interest quiz, plan trimming) is kept
+  in pure functions with the reasons attached, separate from the UI and from the model.
 
 **Security**
 
@@ -204,6 +313,15 @@ flowchart LR
 - The Firebase SDK is loaded lazily, only for students who sign in, so it costs nothing for
   everyone else. Base Camp's summary is computed locally from the profile with no network call.
 
+**Problem statement alignment**
+
+- All eight areas are covered point by point (see [the table above](#problem-statement-point-by-point)),
+  and each chapter names the area it serves.
+- The ultimate challenge, a lost Class 10 student, is the landing page's story, a demo persona
+  (Priya) and a one-tap question in the agent chat.
+- Built for Indian students: boards and streams, Indian exams and schemes, ₹ costs, and parent
+  briefs in English, Hindi and Telugu.
+
 **Accessibility (WCAG 2.1 AA)**
 
 - Skip link, landmarks, one `h1` per page, and labelled inputs and pick-lists throughout. Icon-only
@@ -212,16 +330,20 @@ flowchart LR
   `role="alert"` for errors, and an error summary before a blocked onboarding step.
 - Full keyboard support with native buttons and links, `aria-pressed` toggles, `aria-current` on
   the route and step progress, and visible focus rings. The Ask CareerOS panel moves focus into the
-  chat when it opens and back to its button on Escape.
-- Colour tokens are chosen for ≥ 4.5:1 text contrast. `prefers-reduced-motion` is respected,
-  `<html lang>` follows the student's language, and print styles are provided for the parent brief
+  chat when it opens and back to its button on Escape, and each onboarding step moves focus to its
+  heading.
+- Every progress bar is a labelled `progressbar`; times and dates render in the reader's own locale.
+- Colour tokens are chosen for ≥ 4.5:1 text contrast. Motion uses a small set of named easings and
+  durations, and `prefers-reduced-motion` turns it all off.
+- `<html lang>` follows the student's language, and print styles are provided for the parent brief
   and the resume.
 
 ## Testing
 
 ```bash
-npm test          # Vitest: 431 tests across 64 files
-npm run check     # lint + typecheck + tests + production build
+npm test                # Vitest: 462 tests across 71 files
+npm run test:coverage   # the same, failing if lib/ drops below 80% coverage (70% branches)
+npm run check           # lint + typecheck + tests with coverage + production build
 ```
 
 Coverage includes:
@@ -236,13 +358,17 @@ Coverage includes:
 - skill merging, roadmap maths, reroute and approval resolution
 - the opportunity matcher, the application pipeline and deadlines, the full agent cycle, Telegram
   flows and the knowledge-catalog integrity
-- onboarding steps, stage pick-lists and branch composition, Base Camp's summary
+- onboarding steps, stage pick-lists and branch composition, step focus, the interest quiz
+- Base Camp's summary and readiness score, course recommendations, the eight-area map
+- demo safety: a demo never overwrites the student's profile, and exit restores it exactly
+- hydration safety for locale-dependent times
 - Firebase config, portfolio mapping and the account panel, with Firebase mocked
 - store persistence and corruption recovery
 - component tests for key interactive UI (onboarding, resume import, Base Camp, Ask CareerOS,
   interview, resume, tracker, approvals and more)
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every push.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests with the coverage gate and a production
+build on every push and pull request.
 
 ## API routes
 
@@ -328,7 +454,10 @@ lib/firebase/        lazy Firebase loading, auth, sync and portfolio publishing
 lib/gemini.ts        resilient Gemini client (structured output, file input, grounding, function calling)
 lib/api.ts           secure route wrapper · lib/rateLimit.ts · lib/log.ts · lib/url.ts
 lib/journey.ts       the chapter-by-chapter story model
-data/knowledge/      curated Indian streams, exams, careers and opportunities
+lib/career-areas.ts  the problem statement's eight areas, mapped to chapters
+lib/demo-session.ts  keeps the student's own profile safe while a demo is open
+data/knowledge/      curated streams, exams, careers, opportunities, courses and certifications
+docs/ARCHITECTURE.md how the code is organised and how to add a feature
 firestore.rules      Firestore security rules for synced journeys and public portfolios
 tests/               Vitest unit and component tests
 ```
