@@ -6,40 +6,9 @@ import { GapJobDescriptionCard } from "@/components/gap/GapJobDescriptionCard";
 import { GapReportView } from "@/components/gap/GapReportView";
 import { PreviousGapReports } from "@/components/gap/PreviousGapReports";
 import { useGapCompiler } from "@/components/gap/useGapCompiler";
-import { makeEvent } from "@/lib/client/activity";
-import { newId } from "@/lib/client/http";
-import { applyReroute, sprintToMilestones, todayIso } from "@/lib/features/roadmap/milestones";
-import { useProfile } from "@/lib/store";
 
 export default function GapPage() {
-  const { profile, recordActivity } = useProfile();
   const gap = useGapCompiler();
-  const { analysis, reportId, setAddedReportId } = gap;
-
-  const addToRoadmap = () => {
-    if (!analysis || !reportId) return;
-    const sprint = sprintToMilestones({
-      sprint: analysis.sprintWeeks,
-      role: analysis.targetRole,
-      skills: analysis.missingSkills.map((m) => m.skill),
-      startDate: todayIso(),
-      makeId: (week) => newId(`m-sprint-w${week}`),
-    });
-    recordActivity(
-      makeEvent(
-        "Planner",
-        "Sprint added to roadmap",
-        `${sprint.length} weekly milestones for ${analysis.targetRole} added to the roadmap.`
-      ),
-      (p) => {
-        const pending = p.roadmap.milestones.filter((m) => m.status !== "done");
-        return {
-          roadmap: { milestones: applyReroute(p.roadmap.milestones, [...pending, ...sprint]) },
-        };
-      }
-    );
-    setAddedReportId(reportId);
-  };
 
   return (
     <AppShell
@@ -55,14 +24,14 @@ export default function GapPage() {
             onJdChange={gap.setJd}
             onCompile={() => void gap.compile()}
           />
-          {analysis ? (
+          {gap.analysis ? (
             <GapReportView
-              analysis={analysis}
-              addedToRoadmap={gap.addedReportId === reportId}
-              onAddToRoadmap={addToRoadmap}
+              analysis={gap.analysis}
+              addedToRoadmap={gap.addedToRoadmap}
+              onAddToRoadmap={gap.addToRoadmap}
             />
           ) : (
-            <PreviousGapReports reports={profile.gapReports} />
+            <PreviousGapReports reports={gap.previousReports} />
           )}
         </div>
       </ErrorBoundary>

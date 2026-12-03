@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { Button } from "@/components/ui";
+import { Button, useCopyToClipboard } from "@/components/ui";
 
 export interface CopyFieldProps {
   label: string;
@@ -11,22 +10,13 @@ export interface CopyFieldProps {
 
 /** A labelled block of generated copy with a one-click copy button. */
 export function CopyField({ label, text }: CopyFieldProps) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const { copied, copy } = useCopyToClipboard();
 
   return (
     <div className="space-y-2 rounded-xl border border-ink-800 p-4">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-ink-100">{label}</h3>
-        <Button variant="ghost" size="sm" onClick={copy} aria-label={`Copy ${label}`}>
+        <Button variant="ghost" size="sm" onClick={() => copy(text)} aria-label={`Copy ${label}`}>
           {copied ? (
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
           ) : (

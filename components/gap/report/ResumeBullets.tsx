@@ -1,27 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  useCopyToClipboard,
+} from "@/components/ui";
 
 /** Bullets as plain text, one "• " line each, ready to paste into a resume. */
 export function bulletsToText(bullets: string[]): string {
   return bullets.map((b) => `• ${b}`).join("\n");
-}
-
-/** Copies text to the clipboard and reports `copied` for two seconds. */
-export function useCopyToClipboard() {
-  const [copied, setCopied] = useState(false);
-  const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
-  return { copied, copy };
 }
 
 /** Resume bullets with a copy-all button. */
@@ -48,6 +39,9 @@ export function ResumeBullets({ bullets }: { bullets: string[] }) {
             <li key={b}>{b}</li>
           ))}
         </ul>
+        <span role="status" className="sr-only">
+          {copied ? "Resume bullets copied to clipboard" : ""}
+        </span>
       </CardContent>
     </Card>
   );
