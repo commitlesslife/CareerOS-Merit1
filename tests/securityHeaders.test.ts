@@ -22,6 +22,7 @@ describe("security headers", () => {
     expect(headers.get("X-Frame-Options")).toBe("DENY");
     expect(headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(headers.get("Permissions-Policy")).toContain("microphone=(self)");
+    expect(headers.get("Strict-Transport-Security")).toMatch(/^max-age=\d{8}/);
     expect(nextConfig.poweredByHeader).toBe(false);
   });
 
