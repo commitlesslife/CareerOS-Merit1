@@ -1,8 +1,30 @@
 <p align="center"><img src="public/brand/careeros-mark.svg" alt="CareerOS logo: a path leading to a marigold North Star" width="96" /></p>
 
-# CareerOS — a career GPS for Indian students
+<h1 align="center">CareerOS</h1>
 
-**From confusion to clarity, one chapter at a time.**
+<p align="center"><strong>A career GPS for Indian students: from confusion to clarity, one chapter at a time.</strong></p>
+
+<p align="center">Try careers before choosing them · Prove skills with real code · Let AI agents plan the week, while you make every decision</p>
+
+<p align="center">
+  <a href="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/e2e.yml"><img alt="Browser tests" src="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/e2e.yml/badge.svg" /></a>
+  <img alt="Tests: 543 unit and component, 34 browser" src="https://img.shields.io/badge/tests-543%20%2B%2034%20browser-2f6f5e" />
+  <img alt="Coverage of lib: 91%" src="https://img.shields.io/badge/coverage%20(lib)-91%25-2f6f5e" />
+  <img alt="Accessibility: WCAG 2.1 AA checked with axe" src="https://img.shields.io/badge/a11y-WCAG%202.1%20AA%20(axe)-2f6f5e" />
+  <img alt="npm audit: 0 vulnerabilities" src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-2f6f5e" />
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6f5e" /></a>
+</p>
+
+<p align="center">
+  <a href="https://careeros-merit-314990470691.asia-southeast1.run.app/"><strong>Live app</strong></a> ·
+  <a href="https://careeros-merit.vercel.app">Mirror</a> ·
+  <a href="https://careeros-merit-314990470691.asia-southeast1.run.app/base-camp?demo=arjun">60-second demo</a> ·
+  <a href="docs/PROBLEM-STATEMENT.md">Problem statement map</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/api/README.md">API</a> ·
+  <a href="docs/testing/README.md">Testing</a>
+</p>
 
 > _"I don't know what career to choose, what to study, which skills to learn, which projects to
 > build, where to find internships or how to get my first job."_
@@ -13,8 +35,16 @@ parents**, **follow a roadmap that reroutes itself**, **prove skills with their 
 **close the gap to a real job**, **present themselves honestly** and **practise the interview**,
 while the student approves every decision.
 
-Built for **PromptWars × InTheLoop** with **Google Gemini**, **Google Antigravity**, **Google Cloud
-Run** and **Firebase**.
+Built for **PromptWars × InTheLoop** (AI-Powered Career OS) with **Google Gemini**, **Google
+Antigravity**, **Google Cloud Run** and **Firebase**.
+
+| In one line   |                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| **For**       | Indian students from Class 10 to their first job, and the parents who help them decide           |
+| **Covers**    | All eight areas of the problem statement, each mapped to live pages, API routes and tests        |
+| **AI**        | Gemini with structured output, function calling, Google Search grounding, PDF input and speech   |
+| **Principle** | The model writes, our code decides: scores, matches, dates and verified skills are deterministic |
+| **Trust**     | No login, local-first data, every agent action waits for the student's approval                  |
 
 - **Live app (Cloud Run):** https://careeros-merit-314990470691.asia-southeast1.run.app/
 - **Mirror (Vercel):** https://careeros-merit.vercel.app
@@ -65,27 +95,27 @@ One rule runs through the code: **the model writes, our code decides.** Scores, 
 dates, eligibility, verified skills and plan budgets come from deterministic, tested functions;
 Gemini writes the words around them and its output is validated before anything uses it.
 
-| Criterion                       | What is implemented                                                                                                                                                                                                                                             | Where                                                                                                                   |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → thin route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once        | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
-| **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings     | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
-| **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call            | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
-| **Testing**                     | 539 Vitest tests in 80 files: unit, route-handler, component, axe-core accessibility and colour-contrast tests; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 91%)                                 | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
-| **Accessibility**               | WCAG 2.1 AA target: skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `components/`, `app/globals.css`, `tests/a11y.test.tsx`                                                                 |
-| **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                     | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
+| Criterion                       | What is implemented                                                                                                                                                                                                                                                                                                                                                                          | Where                                                                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → thin route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once                                                                                                                                     | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
+| **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings                                                                                                                                  | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
+| **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call                                                                                                                                         | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
+| **Testing**                     | 543 Vitest tests in 81 files (unit, route-handler, contract, component, axe-core and colour-contrast) plus 34 Playwright browser tests with axe on desktop and a phone; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 91%)                                                                                                      | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
+| **Accessibility**               | WCAG 2.1 AA target, checked with axe in jsdom and in a real browser on desktop and a phone, colour contrast included (not an independent audit): skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `tests/e2e/accessibility.spec.ts`, `tests/a11y.test.tsx`, `tests/contrast.test.ts`                                      |
+| **Problem statement alignment** | All eight areas covered, point by point below; every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                                                                                                                                                  | `lib/career-areas.ts`, `lib/journey.ts`, [table below](#problem-statement-point-by-point)                               |
 
 **Code quality, measured** (run `npm run check` to reproduce):
 
-| Measure                                     | Value                                                                                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Source files / lines (app, components, lib) | 297 files, about 18,700 lines, 62 lines per file on average                                               |
-| Largest source file                         | 236 lines (`lib/demo.ts`, demo data); every file is under the 250-line limit                              |
-| ESLint limits, enforced as errors           | complexity 10, nesting depth 3, 4 parameters, 80 lines per function, 250 per file; zero warnings allowed  |
-| TypeScript                                  | `strict`, plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitOverride`, `noFallthroughCasesInSwitch` |
-| Escape hatches                              | 0 `any`, 0 `@ts-ignore`, 0 `eslint-disable` in app code                                                   |
-| Formatting                                  | Prettier, checked in CI; `.editorconfig` for editors                                                      |
-| Tests                                       | 539 tests in 80 files; `lib/` coverage about 91% (CI gate 90%, branches 80%)                              |
-| Dependencies                                | `npm audit`: 0 vulnerabilities                                                                            |
+| Measure                                     | Value                                                                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Source files / lines (app, components, lib) | 297 files, about 18,700 lines, 62 lines per file on average                                                         |
+| Largest source file                         | 236 lines (`lib/demo.ts`, demo data); every file is under the 250-line limit                                        |
+| ESLint limits, enforced as errors           | complexity 10, nesting depth 3, 4 parameters, 80 lines per function, 250 per file; zero warnings allowed            |
+| TypeScript                                  | `strict`, plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitOverride`, `noFallthroughCasesInSwitch`           |
+| Escape hatches                              | 0 `any`, 0 `@ts-ignore`, 0 `eslint-disable` in app code                                                             |
+| Formatting                                  | Prettier, checked in CI; `.editorconfig` for editors                                                                |
+| Tests                                       | 543 Vitest tests in 81 files and 34 Playwright browser tests; `lib/` coverage about 91% (CI gate 90%, branches 80%) |
+| Dependencies                                | `npm audit`: 0 vulnerabilities                                                                                      |
 
 ## Requirements traceability
 
@@ -110,6 +140,23 @@ Each requirement, the code that meets it, and the tests that prove it (all in `t
 | Resilient AI calls                           | `lib/ai-helpers.ts`, `lib/gemini/`                                    | `aiHelpers.test.ts` ("skips a cooling model on the next request"), `generateJson.test.ts`                                                         |
 | Student data stays theirs                    | `lib/store.tsx`, `lib/demo-session.ts`, `firestore.rules`             | `store.test.tsx`, `demoSession.test.tsx` ("restores it exactly on exit"), `firebase.test.ts`                                                      |
 | Accessible screens                           | `components/`                                                         | `a11y.test.tsx` (axe-core on every chapter page), `OnboardingForm.test.tsx` (focus on each step)                                                  |
+
+## How CareerOS works
+
+1. **Arrive.** No sign-up. The landing page tells the story of Priya, a student who has just
+   finished Class 10; one click opens her journey, or the student starts their own.
+2. **Tell it about yourself.** Four short onboarding steps with pick-lists, an optional
+   1-minute interest quiz, or a resume to fill everything in.
+3. **Try, then choose.** Career Test Drives score how the student thinks; Parallel Futures puts
+   two or three paths side by side to age 26, with a brief for parents in their language.
+4. **Follow a route.** A dated roadmap for the chosen path, with courses and certifications that
+   fit; when milestones slip, the Planner proposes a new route the student approves.
+5. **Prove it.** Proof of Work audits the student's own GitHub code and asks a viva on it; only
+   then does a skill count as verified.
+6. **Get selected.** The Gap Compiler scores the student against a real job description, Resume
+   Studio and Interview Coach prepare them, and the tracker keeps every deadline.
+7. **Stay on track.** Base Camp plans today and shows readiness; the weekly agent cycle finds
+   opportunities and writes the week's plan; Ask CareerOS answers on every page.
 
 ## The problem
 
@@ -249,6 +296,29 @@ internships or how to get my first job."_ This is Priya's route in CareerOS:
 
 The same question is a one-tap starter in **Ask CareerOS**, which answers with this route for
 the student's own stage and interests.
+
+## Technology stack
+
+| Layer        | Choice                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| App          | Next.js 16 (App Router), React 19, TypeScript (strict)                                                              |
+| Styling      | Tailwind CSS 4 with design tokens; Fraunces and Geist fonts; lucide icons                                           |
+| Validation   | zod 4 for every request, AI answer and stored record; OpenAPI generated from it                                     |
+| AI           | Google Gemini via `@google/genai`: structured output, function calling, Search grounding, PDF input, text-to-speech |
+| Data         | Browser `localStorage`; optional Firebase Auth (Google) and Cloud Firestore                                         |
+| Integrations | GitHub REST API, Telegram Bot API, Google Calendar links and `.ics` files                                           |
+| Quality      | ESLint 9 (size and complexity limits), Prettier, Vitest 4, Testing Library, axe-core, Playwright                    |
+| Delivery     | Docker (standalone build) on Google Cloud Run; Vercel mirror; GitHub Actions CI                                     |
+
+## Design decisions
+
+Each significant choice is written up as a short decision record in [`docs/adr`](docs/adr):
+
+1. [The student's profile lives in their browser](docs/adr/0001-local-first-student-profile.md)
+2. [The model writes, our code decides](docs/adr/0002-the-model-writes-our-code-decides.md)
+3. [One shape for every feature](docs/adr/0003-one-shape-per-feature.md)
+4. [Agents are defined once, propose, and wait for the student](docs/adr/0004-agents-propose-students-decide.md)
+5. [Quality is enforced by CI, not by review alone](docs/adr/0005-quality-gates.md)
 
 ## Architecture
 
@@ -403,7 +473,8 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 ## Testing
 
 ```bash
-npm test                # Vitest: 539 tests across 80 files
+npm test                # Vitest: 543 tests across 81 files
+npm run test:e2e        # Playwright: 34 browser tests, axe included (after npm run build)
 npm run test:coverage   # the same, failing if lib/ drops below 90% coverage (80% branches)
 npm run check           # lint + format check + typecheck + tests with coverage + build
 ```
@@ -428,6 +499,9 @@ Coverage includes:
 - store persistence and corruption recovery
 - component tests for key interactive UI (onboarding, resume import, Base Camp, Ask CareerOS,
   interview, resume, tracker, approvals and more)
+- **Playwright browser tests** (`tests/e2e`): a new student through every onboarding step, demo
+  safety, Ask CareerOS and axe with colour contrast on twelve pages, on desktop and a phone
+- the OpenAPI contract, which fails if a route or schema changes without the document
 - **automated accessibility checks with axe-core** on the app shell, Base Camp, the onboarding
   flow, the interest quiz, the Ask CareerOS panel and all eight chapter pages
 - the Career Agent orchestrator and the `/api/agent` handler, generateJSON's repair path, signed
@@ -523,6 +597,10 @@ lib/career-areas.ts  the problem statement's eight areas, mapped to chapters
 lib/demo-session.ts  keeps the student's own profile safe while a demo is open
 data/knowledge/      curated streams, exams, careers, opportunities, courses and certifications
 docs/ARCHITECTURE.md how the code is organised and how to add a feature
+docs/adr/            decision records for the main design choices
+docs/api/            the OpenAPI 3.1 contract, generated from the route schemas
+docs/testing/        what each kind of test covers, and what is not covered
+tests/e2e/           Playwright browser journeys and axe checks (playwright.config.ts)
 firestore.rules      Firestore security rules for synced journeys and public portfolios
 tests/               Vitest unit and component tests
 ```

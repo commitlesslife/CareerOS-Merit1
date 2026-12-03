@@ -124,4 +124,6 @@ exactly.
 | Tests  | `npm run test:coverage` | A failing test, or `lib/` coverage under 90% (branches 80%) |
 | Build  | `npm run build`         | Any build error                                             |
 
-CI (`.github/workflows/ci.yml`) runs all of these on every push and pull request.
+CI (`.github/workflows/ci.yml`) runs all of these on every push and pull request. A second
+workflow (`.github/workflows/e2e.yml`) builds the app and runs the Playwright browser tests,
+axe included, on desktop and a phone viewport.
