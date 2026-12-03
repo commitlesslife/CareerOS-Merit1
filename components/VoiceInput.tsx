@@ -51,12 +51,10 @@ export function VoiceInput({ lang = "en-IN", onTranscript, disabled = false }: V
       onClick={toggle}
       disabled={disabled}
       aria-pressed={listening}
-      aria-label={
-        listening ? `Stop voice input in ${langLabel}` : `Start voice input in ${langLabel}`
-      }
     >
       <Mic className={`h-3.5 w-3.5 ${listening ? "animate-pulse" : ""}`} aria-hidden="true" />
       <span>{listening ? "Stop Mic" : `Speak (${lang.split("-")[0].toUpperCase()})`}</span>
+      <span className="sr-only">: voice input in {langLabel}</span>
     </Button>
   );
 }

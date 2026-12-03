@@ -1,4 +1,4 @@
-import { AgentActivityFeed } from "@/components/AgentActivityFeed";
+import { AgentActivityFeed } from "./AgentActivityFeed";
 import { AgentChat } from "@/components/agent/AgentChat";
 import { ApprovalsPanel } from "@/components/agent/ApprovalsPanel";
 import { OpportunityList, type OpportunityListProps } from "@/components/agent/OpportunityList";

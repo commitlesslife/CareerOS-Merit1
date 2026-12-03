@@ -11,8 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { AgentEvent, AgentName } from "@/lib/types";
-import { Badge } from "./ui/Badge";
-import { LocalTime } from "./ui/LocalTime";
+import { Badge, LocalTime } from "@/components/ui";
 
 const AGENT_ICONS: Record<AgentName, LucideIcon> = {
   Explorer: Compass,

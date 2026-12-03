@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { Badge } from "@/components/ui";
+import { MilestoneStatusSchema } from "@/lib/schemas";
 import type { Milestone, MilestoneStatus } from "@/lib/types";
 
 const STATUS_STYLE: Record<MilestoneStatus, string> = {
@@ -52,7 +53,10 @@ function StatusSelect({
       <select
         id={selectId}
         value={milestone.status}
-        onChange={(e) => onStatusChange(milestone.id, e.target.value as MilestoneStatus)}
+        onChange={(e) => {
+          const status = MilestoneStatusSchema.safeParse(e.target.value);
+          if (status.success) onStatusChange(milestone.id, status.data);
+        }}
         className="h-8 rounded-lg border border-ink-700 bg-paper px-2 text-xs text-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
       >
         {STATUSES.map((s) => (

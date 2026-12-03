@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { OpportunityTypeSchema } from "./opportunity-types";
 import { IdentityKitSchema } from "./features/identity/records";
 import { InterviewSessionSchema } from "./features/interview/records";
 import { ApplicationSchema } from "./features/tracker/records";
@@ -13,16 +14,7 @@ export const MAX_ACTIVITY_LOG = 200;
 export const EducationLevelSchema = z.enum(["class10", "intermediate", "undergrad", "graduate"]);
 export const LanguageSchema = z.enum(["en", "hi", "te"]);
 export const MilestoneStatusSchema = z.enum(["todo", "done", "missed"]);
-export const OpportunityTypeSchema = z.enum([
-  "hackathon",
-  "competition",
-  "internship",
-  "scholarship",
-  "exam",
-  "fellowship",
-  "open-source",
-  "event",
-]);
+export { OpportunityTypeSchema } from "./opportunity-types";
 export const OpportunityStatusSchema = z.enum(["suggested", "approved", "dismissed", "applied"]);
 export const AgentNameSchema = z.enum([
   "Explorer",

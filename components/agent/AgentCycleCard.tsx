@@ -1,5 +1,5 @@
 import { LoaderCircle, Play } from "lucide-react";
-import { AgentActivityFeed } from "@/components/AgentActivityFeed";
+import { AgentActivityFeed } from "./AgentActivityFeed";
 import { AgentLiveLeads } from "@/components/agent/AgentLiveLeads";
 import { AgentTeam } from "@/components/agent/AgentTeam";
 import {
