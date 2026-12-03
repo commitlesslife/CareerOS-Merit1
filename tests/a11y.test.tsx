@@ -32,7 +32,7 @@ vi.mock("next/navigation", () => ({
 
 /**
  * axe-core checks the rendered DOM against WCAG rules. Colour contrast needs real layout,
- * which jsdom does not have, so it is checked by design tokens instead. "region" is off
+ * which jsdom does not have, so it is measured from the colour tokens in contrast.test.ts. "region" is off
  * because single components are tested outside the page landmarks they live in.
  */
 async function axeViolations(container: Element): Promise<string[]> {

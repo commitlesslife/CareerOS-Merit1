@@ -24,7 +24,7 @@ export function InterestsStep({ wizard }: { wizard: OnboardingFormState }) {
         value={form.interests}
         onChange={(v) => set("interests", v)}
       />
-      {errors.interests ? <p className="text-sm text-rose-400">{errors.interests}</p> : null}
+      {errors.interests ? <p className="text-sm text-rose-300">{errors.interests}</p> : null}
       <ChipField
         legend="Strengths"
         hint="What do friends or teachers say you're good at?"
