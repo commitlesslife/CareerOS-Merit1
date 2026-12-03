@@ -123,13 +123,23 @@ export function StoryChapters() {
   return (
     <section aria-labelledby="story-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
       <div className="max-w-2xl">
-        <p className="font-mono text-xs tracking-[0.2em] text-marigold-600 uppercase">The story</p>
+        <p className="font-mono text-xs tracking-[0.2em] text-marigold-600 uppercase">
+          The ultimate challenge
+        </p>
         <h2
           id="story-heading"
           className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink-50"
         >
           Not a dashboard of AI forms. <em className="font-normal italic">A journey.</em>
         </h2>
+        <p className="mt-4 text-base leading-relaxed text-ink-300">
+          The challenge: a student who has just finished Class 10 says{" "}
+          <q className="italic">
+            I don&apos;t know what career to choose, what to study, which skills to learn or how to
+            get my first job.
+          </q>{" "}
+          Here is how CareerOS walks Priya through every step.
+        </p>
       </div>
       <ol className="relative mt-12 space-y-10 border-l-2 border-dashed border-ink-700 pl-8 sm:pl-12">
         {STORY.map((chapter) => (

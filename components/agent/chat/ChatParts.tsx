@@ -8,6 +8,7 @@ import type { SpeechLang } from "@/lib/language";
 import type { ChatMessage } from "./useAgentChat";
 
 const SUGGESTIONS = [
+  "I don't know what career to choose. Guide me step by step.",
   "What should I focus on this week?",
   "Which hackathons or scholarships fit me right now?",
   "Explain the BiPC vs MPC choice for me",

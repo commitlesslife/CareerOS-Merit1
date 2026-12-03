@@ -54,6 +54,10 @@ describe("AskCareerOS", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("region", { name: "Ask CareerOS" })).toBeInTheDocument();
     expect(screen.getByLabelText("Ask your Career Agent")).toBeInTheDocument();
+    // The problem statement's "ultimate challenge" is one tap away.
+    expect(
+      screen.getByRole("button", { name: /I don't know what career to choose/ })
+    ).toBeInTheDocument();
 
     await user.click(screen.getByLabelText("Ask your Career Agent"));
     await user.keyboard("{Escape}");

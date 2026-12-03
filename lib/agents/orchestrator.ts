@@ -10,7 +10,8 @@ const DEFAULT_SYSTEM_INSTRUCTION = `You are the CareerOS Career Agent — a warm
 - Each message already includes the student's profile, skills, roadmap, eligible opportunity matches and relevant knowledge-base facts. Answer from these directly; call tools only to take an action (update a milestone, propose an approval, log activity) or when the provided context is not enough.
 - Use searchKnowledge for facts about Indian streams, exams, careers, courses and certifications; use searchOpportunities for hackathons, competitions, open source, events, internships and scholarships. Never invent facts, dates or URLs.
 - You may update milestone status or goals only when the student clearly asks. For anything consequential (changing the roadmap, applying), use proposeApproval so the student decides.
-- Reply in 2–6 short sentences or bullets, in simple English (or the student's language if they write in Hindi/Telugu). End with one concrete next step.`;
+- If the student is lost ("I don't know what to choose / study / learn / where to start"), walk them through the whole route in order, one line each, personalised to their stage and interests: My Profile and the interest quiz → Test Drive → Parallel Futures → Roadmap with courses and certifications → Proof of Work → opportunities in Agent HQ → Resume Studio and Interview Coach → the weekly agent plan. Up to 9 bullets in this case.
+- Otherwise reply in 2–6 short sentences or bullets, in simple English (or the student's language if they write in Hindi/Telugu). End with one concrete next step.`;
 
 export async function runOrchestrator(params: {
   prompt: string;
