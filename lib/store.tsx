@@ -4,15 +4,24 @@ import React, { createContext, useCallback, useContext, useSyncExternalStore } f
 import { DEMO_PERSONAS, EMPTY_PROFILE } from "./demo";
 import { stashOwnProfile, takeOwnProfile } from "./demo-session";
 import { StudentProfileSchema } from "./schemas";
-import type { DemoPersonaId, StudentProfile } from "./types";
+import type { AgentEvent, DemoPersonaId, StudentProfile } from "./types";
 
 export const STORAGE_KEY = "careeros_merit_profile_v1";
-const MAX_ACTIVITY_LOG = 200;
+export const MAX_ACTIVITY_LOG = 200;
+
+/**
+ * A change to the profile: the fields to set, or a function of the profile as it is when the
+ * change is saved. Use the function form after an `await`, when the rendered profile may be stale.
+ */
+export type ProfileChange =
+  Partial<StudentProfile> | ((current: StudentProfile) => Partial<StudentProfile>);
 
 interface ProfileContextValue {
   profile: StudentProfile;
   hydrated: boolean;
-  updateProfile: (partial: Partial<StudentProfile>) => void;
+  updateProfile: (change: ProfileChange) => void;
+  /** Adds events to the top of the activity feed, together with an optional profile change. */
+  recordActivity: (events: AgentEvent | readonly AgentEvent[], change?: ProfileChange) => void;
   setProfile: (next: StudentProfile) => void;
   resetProfile: () => void;
   loadDemo: (personaId: DemoPersonaId) => StudentProfile;
@@ -24,6 +33,10 @@ const ProfileContext = createContext<ProfileContextValue | null>(null);
 
 function cloneProfile(p: StudentProfile): StudentProfile {
   return JSON.parse(JSON.stringify(p)) as StudentProfile;
+}
+
+function resolveChange(change: ProfileChange, current: StudentProfile): Partial<StudentProfile> {
+  return typeof change === "function" ? change(current) : change;
 }
 
 function capProfile(p: StudentProfile): StudentProfile {
@@ -109,9 +122,22 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const updateProfile = useCallback(
-    (partial: Partial<StudentProfile>) => {
+    (change: ProfileChange) => {
       const current = getClientSnapshot();
-      persist({ ...current, ...partial });
+      persist({ ...current, ...resolveChange(change, current) });
+    },
+    [persist]
+  );
+
+  const recordActivity = useCallback(
+    (events: AgentEvent | readonly AgentEvent[], change: ProfileChange = {}) => {
+      const current = getClientSnapshot();
+      const added = Array.isArray(events) ? events : [events];
+      persist({
+        ...current,
+        ...resolveChange(change, current),
+        activityLog: [...added, ...current.activityLog],
+      });
     },
     [persist]
   );
@@ -151,6 +177,7 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
         profile,
         hydrated,
         updateProfile,
+        recordActivity,
         setProfile: persist,
         resetProfile,
         loadDemo,

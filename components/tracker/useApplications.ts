@@ -10,18 +10,14 @@ const MAX_APPLICATIONS = 50;
 
 /** The student's tracked applications plus actions to add, move and remove them. */
 export function useApplications() {
-  const { profile, hydrated, updateProfile } = useProfile();
+  const { profile, hydrated, updateProfile, recordActivity } = useProfile();
   const save = (applications: Application[]) => updateProfile({ applications });
 
   const add = (app: Application) => {
     if (profile.applications.some((a) => a.id === app.id)) return;
-    updateProfile({
-      applications: [app, ...profile.applications].slice(0, MAX_APPLICATIONS),
-      activityLog: [
-        makeEvent("Scout", "Started tracking an application", app.title),
-        ...profile.activityLog,
-      ],
-    });
+    recordActivity(makeEvent("Scout", "Started tracking an application", app.title), (current) => ({
+      applications: [app, ...current.applications].slice(0, MAX_APPLICATIONS),
+    }));
   };
 
   return {

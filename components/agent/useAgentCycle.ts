@@ -27,13 +27,12 @@ function mergeCycleResult(
       ...profile.opportunities,
     ].slice(0, 50),
     pendingApprovals: [...res.newApprovals, ...profile.pendingApprovals].slice(0, 50),
-    activityLog: [...[...res.events].reverse(), ...profile.activityLog],
   };
 }
 
 /** Runs the weekly agent cycle and reveals its events one by one for the audience. */
 export function useAgentCycle() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const [liveSearch, setLiveSearch] = useState(false);
   const [liveEvents, setLiveEvents] = useState<AgentEvent[]>([]);
   const [revealed, setRevealed] = useState(0);
@@ -52,7 +51,7 @@ export function useAgentCycle() {
     setRevealed(0);
     const res = await api.run({ profile, liveSearch });
     if (!res) return;
-    updateProfile(mergeCycleResult(profile, res));
+    recordActivity([...res.events].reverse(), (current) => mergeCycleResult(current, res));
     setLiveEvents(res.events);
     setRevealed(prefersReducedMotion() ? res.events.length : 1);
   };

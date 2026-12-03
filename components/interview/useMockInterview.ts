@@ -19,7 +19,7 @@ const MAX_SAVED_SESSIONS = 20;
 
 /** State and actions for the Interview Coach: start, answer, review, save. */
 export function useMockInterview() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const api = useApiAction<InterviewRequest, InterviewResponse>("/api/interview");
   const [state, dispatch] = useReducer(mockInterviewReducer, INITIAL_INTERVIEW);
   const [roleInput, setRoleInput] = useState<string | null>(null);
@@ -29,13 +29,9 @@ export function useMockInterview() {
   const saveSession = (answers: InterviewAnswer[]) => {
     const session = { id: newId("iv"), targetRole, createdAt: new Date().toISOString(), answers };
     const detail = `${targetRole}: average ${sessionScore(session)}/10 over ${answers.length} questions.`;
-    updateProfile({
-      interviewSessions: [session, ...profile.interviewSessions].slice(0, MAX_SAVED_SESSIONS),
-      activityLog: [
-        makeEvent("Verifier", "Mock interview completed", detail),
-        ...profile.activityLog,
-      ],
-    });
+    recordActivity(makeEvent("Verifier", "Mock interview completed", detail), (current) => ({
+      interviewSessions: [session, ...current.interviewSessions].slice(0, MAX_SAVED_SESSIONS),
+    }));
   };
 
   const start = async (jobDescription: string) => {

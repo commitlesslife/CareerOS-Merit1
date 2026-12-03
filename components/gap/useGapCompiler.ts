@@ -39,7 +39,7 @@ function compiledEvent(a: GapAnalysis): AgentEvent {
 
 /** Job-description input and the Gap Compiler call that saves each report to the profile. */
 export function useGapCompiler() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const [jd, setJd] = useState("");
   const [addedReportId, setAddedReportId] = useState<string | null>(null);
   const [reportId, setReportId] = useState<string | null>(null);
@@ -54,10 +54,9 @@ export function useGapCompiler() {
     if (!res) return;
     const report = toGapReport(res.analysis);
     setReportId(report.id);
-    updateProfile({
-      gapReports: [report, ...profile.gapReports].slice(0, 10),
-      activityLog: [compiledEvent(res.analysis), ...profile.activityLog],
-    });
+    recordActivity(compiledEvent(res.analysis), (current) => ({
+      gapReports: [report, ...current.gapReports].slice(0, 10),
+    }));
   };
 
   return {

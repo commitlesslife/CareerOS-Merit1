@@ -37,7 +37,7 @@ function rerouteDecisionEvent(proposal: RerouteProposal, accept: boolean): Agent
 
 /** Roadmap state and Planner actions: flag overdue milestones, generate, reroute and approve. */
 export function useRoadmap() {
-  const { profile, hydrated, updateProfile } = useProfile();
+  const { profile, hydrated, updateProfile, recordActivity } = useProfile();
   const api = useApiAction<RoadmapRequest, RoadmapResponse>("/api/roadmap");
   const milestones = profile.roadmap.milestones;
   const proposal = api.data?.kind === "reroute" ? api.data.proposal : null;
@@ -53,37 +53,31 @@ export function useRoadmap() {
     const res = await api.run({ action: "generate", ...plannerContext(profile) });
     if (res?.kind !== "generated") return;
     const detail = `${res.milestones.length} milestones for ${profile.chosenPath}. ${res.summary}`;
-    updateProfile({
-      roadmap: { milestones: applyReroute(milestones, res.milestones) },
-      activityLog: [makeEvent("Planner", "Roadmap generated", detail), ...profile.activityLog],
-    });
+    recordActivity(makeEvent("Planner", "Roadmap generated", detail), (current) => ({
+      roadmap: { milestones: applyReroute(current.roadmap.milestones, res.milestones) },
+    }));
   };
 
   const reroute = () => api.run({ action: "reroute", ...plannerContext(profile), milestones });
 
   const decide = (accept: boolean) => {
     if (!proposal) return;
-    updateProfile({
-      ...(accept ? { roadmap: { milestones: applyReroute(milestones, proposal.milestones) } } : {}),
-      activityLog: [rerouteDecisionEvent(proposal, accept), ...profile.activityLog],
-    });
+    recordActivity(
+      rerouteDecisionEvent(proposal, accept),
+      accept ? { roadmap: { milestones: applyReroute(milestones, proposal.milestones) } } : {}
+    );
     api.reset();
   };
 
   const setStatus = (id: string, status: MilestoneStatus) => {
     const target = milestones.find((m) => m.id === id);
     const completed = target && status === "done";
-    updateProfile({
+    const change = {
       roadmap: { milestones: milestones.map((m) => (m.id === id ? { ...m, status } : m)) },
-      ...(completed
-        ? {
-            activityLog: [
-              makeEvent("Planner", "Milestone completed", target.title),
-              ...profile.activityLog,
-            ],
-          }
-        : {}),
-    });
+    };
+    if (completed)
+      recordActivity(makeEvent("Planner", "Milestone completed", target.title), change);
+    else updateProfile(change);
   };
 
   return {

@@ -11,7 +11,7 @@ import { useProfile } from "@/lib/store";
 
 /** State and actions for the Resume Studio: draft the identity kit and keep it on the profile. */
 export function useIdentityKit() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const api = useApiAction<IdentityRequest, IdentityResponse>("/api/identity");
   const [roleInput, setRoleInput] = useState<string | null>(null);
   const targetRole = roleInput ?? suggestTargetRole(profile);
@@ -25,13 +25,10 @@ export function useIdentityKit() {
       education: formatEducation(profile),
     });
     if (!res) return;
-    updateProfile({
-      identityKit: res.kit,
-      activityLog: [
-        makeEvent("Advocate", "Drafted resume and LinkedIn copy", `Aimed at ${targetRole}.`),
-        ...profile.activityLog,
-      ],
-    });
+    recordActivity(
+      makeEvent("Advocate", "Drafted resume and LinkedIn copy", `Aimed at ${targetRole}.`),
+      { identityKit: res.kit }
+    );
   };
 
   return {

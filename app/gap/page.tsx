@@ -12,7 +12,7 @@ import { applyReroute, sprintToMilestones, todayIso } from "@/lib/features/roadm
 import { useProfile } from "@/lib/store";
 
 export default function GapPage() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const gap = useGapCompiler();
   const { analysis, reportId, setAddedReportId } = gap;
 
@@ -25,18 +25,19 @@ export default function GapPage() {
       startDate: todayIso(),
       makeId: (week) => newId(`m-sprint-w${week}`),
     });
-    const pending = profile.roadmap.milestones.filter((m) => m.status !== "done");
-    updateProfile({
-      roadmap: { milestones: applyReroute(profile.roadmap.milestones, [...pending, ...sprint]) },
-      activityLog: [
-        makeEvent(
-          "Planner",
-          "Sprint added to roadmap",
-          `${sprint.length} weekly milestones for ${analysis.targetRole} added to the roadmap.`
-        ),
-        ...profile.activityLog,
-      ],
-    });
+    recordActivity(
+      makeEvent(
+        "Planner",
+        "Sprint added to roadmap",
+        `${sprint.length} weekly milestones for ${analysis.targetRole} added to the roadmap.`
+      ),
+      (p) => {
+        const pending = p.roadmap.milestones.filter((m) => m.status !== "done");
+        return {
+          roadmap: { milestones: applyReroute(p.roadmap.milestones, [...pending, ...sprint]) },
+        };
+      }
+    );
     setAddedReportId(reportId);
   };
 

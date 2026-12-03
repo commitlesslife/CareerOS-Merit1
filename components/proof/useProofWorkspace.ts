@@ -34,7 +34,7 @@ function vivaEventDetail(repoLabel: string, audit: RepoAudit, score: number, pas
 
 /** State and actions for the Proof of Work flow: load repos, audit one, run the viva. */
 export function useProofWorkspace() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, updateProfile, recordActivity } = useProfile();
   const [username, setUsername] = useState(profile.githubUsername);
   const [repos, setRepos] = useState<RepoListItem[] | null>(null);
   const [selectedRepo, setSelectedRepo] = useState<string | null>(null);
@@ -64,9 +64,7 @@ export function useProofWorkspace() {
     if (res?.kind !== "audit") return;
     setStage({ name: "audited", audit: res.audit, filesReviewed: res.filesReviewed });
     const detail = `Found ${skillNames(res.audit)}. Viva questions ready.`;
-    updateProfile({
-      activityLog: [makeEvent("Verifier", `Audited ${repoLabel}`, detail), ...profile.activityLog],
-    });
+    recordActivity(makeEvent("Verifier", `Audited ${repoLabel}`, detail));
   };
 
   const startViva = () => {
@@ -76,17 +74,16 @@ export function useProofWorkspace() {
   const finishViva = (auditResult: RepoAudit, scores: number[]) => {
     const score = averageScore(scores);
     const passed = score >= VIVA_PASS_SCORE;
-    updateProfile({
-      skills: mergeAuditedSkills(profile.skills, auditResult.skills, passed, repoLabel),
-      activityLog: [
-        makeEvent(
-          "Verifier",
-          passed ? "Skills verified" : "Viva not passed yet",
-          vivaEventDetail(repoLabel, auditResult, score, passed)
-        ),
-        ...profile.activityLog,
-      ],
-    });
+    recordActivity(
+      makeEvent(
+        "Verifier",
+        passed ? "Skills verified" : "Viva not passed yet",
+        vivaEventDetail(repoLabel, auditResult, score, passed)
+      ),
+      (current) => ({
+        skills: mergeAuditedSkills(current.skills, auditResult.skills, passed, repoLabel),
+      })
+    );
     setStage({ name: "done", audit: auditResult, score, passed });
   };
 

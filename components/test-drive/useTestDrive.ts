@@ -65,9 +65,22 @@ function withAnswer(phase: PlayingPhase, answer: string): TestDriveTurn[] {
   return [...phase.turns, { situation, question, answer }];
 }
 
+/** Keeps one result per role, newest first, at most 20. */
+function withLatestResult(results: TestDriveResult[], result: TestDriveResult): TestDriveResult[] {
+  return [result, ...results.filter((r) => r.roleId !== result.roleId)].slice(0, 20);
+}
+
+function completedEvent(roleTitle: string, evaluation: TestDriveEvaluation) {
+  return makeEvent(
+    "Explorer",
+    `Completed ${roleTitle} test drive`,
+    `Instinct score ${evaluation.instinctScore}/100 (${evaluation.fitVerdict}). ${evaluation.nextStep}`
+  );
+}
+
 /** State and actions for the Career Test Drive: start a role, answer rounds, save the result. */
 export function useTestDrive() {
-  const { profile, updateProfile } = useProfile();
+  const { profile, recordActivity } = useProfile();
   const [phase, setPhase] = useState<TestDrivePhase>({ name: "pick" });
   const [pendingRoleId, setPendingRoleId] = useState<string | null>(null);
   const api = useApiAction<TestDriveRequest, TestDriveResponse>("/api/test-drive");
@@ -102,16 +115,9 @@ export function useTestDrive() {
     const role = getTestDriveRole(roleId);
     if (!role) return;
     const result = toResult(roleId, role.title, scenario, evaluation);
-    const event = makeEvent(
-      "Explorer",
-      `Completed ${role.title} test drive`,
-      `Instinct score ${evaluation.instinctScore}/100 (${evaluation.fitVerdict}). ${evaluation.nextStep}`
-    );
-    const others = profile.testDriveResults.filter((r) => r.roleId !== roleId);
-    updateProfile({
-      testDriveResults: [result, ...others].slice(0, 20),
-      activityLog: [event, ...profile.activityLog],
-    });
+    recordActivity(completedEvent(role.title, evaluation), (current) => ({
+      testDriveResults: withLatestResult(current.testDriveResults, result),
+    }));
   };
 
   const answer = async (text: string) => {
