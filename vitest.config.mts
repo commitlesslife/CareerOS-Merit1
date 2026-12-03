@@ -11,5 +11,13 @@ export default defineConfig({
   test: {
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      // The rules, scoring, prompts and services live in lib/; screens are covered by
+      // component tests but are not held to a number.
+      include: ["lib/**/*.{ts,tsx}"],
+      reporter: ["text-summary", "html"],
+      thresholds: { statements: 80, lines: 80, functions: 80, branches: 70 },
+    },
   },
 });

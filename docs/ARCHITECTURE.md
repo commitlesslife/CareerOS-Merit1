@@ -1,0 +1,115 @@
+# CareerOS architecture
+
+How the code is organised, why, and how to add to it without making it worse. The
+README explains what CareerOS does; this file is for the people changing it.
+
+## Principles
+
+1. **The student owns their data.** The profile lives in the browser (`lib/store.tsx`).
+   The server is stateless: every API call sends what it needs and gets a result back.
+   Sign-in and cloud sync (Firebase) are optional and never required to use the app.
+2. **AI proposes, the student decides.** Agents can suggest roadmap changes, opportunities
+   and applications, but anything consequential becomes a pending approval
+   (`lib/features/agent/approvals.ts`).
+3. **Deterministic first, AI where it adds judgement.** Matching, scoring, readiness,
+   course picks and the interest quiz are plain functions with reasons attached, so they
+   are testable, explainable and free. Gemini is used for language, simulation and
+   judgement: test drives, futures, roadmaps, gap reports, interviews and the agents.
+4. **Validate at every boundary.** Zod schemas describe every request, every AI response
+   and the stored profile. Nothing crosses a boundary unchecked.
+5. **Small units.** ESLint fails the build on functions over 80 lines, files over 250
+   lines, complexity over 10, nesting deeper than 3, more than 4 parameters and nested
+   ternaries (`eslint.config.mjs`). CI rejects any warning.
+
+## Layers
+
+```
+app/                     Next.js App Router: pages and thin API routes
+  <chapter>/page.tsx     one page per chapter, composed from components
+  api/<feature>/route.ts one line each: withApi(RequestSchema, service)
+components/
+  <feature>/             screens and cards for one feature, plus use<Feature> hooks
+  ui/                    shared primitives (Button, Card, Badge, Progress, Alert…)
+  shell/                 app frame: route rail, mobile nav, demo banner
+lib/
+  features/<feature>/    the feature's logic (see below)
+  agents/                the agent team: orchestrator, agents, tools
+  gemini.ts, gemini/     the only code that talks to Gemini
+  api.ts                 withApi: rate limit, body cap, validation, error shape
+  schemas.ts, types.ts   the profile model and shared types
+  store.tsx              the local-first profile store
+  journey.ts             chapters and the order a student moves through them
+  career-areas.ts        the problem statement's eight areas, mapped to chapters
+data/knowledge/          curated catalog: streams, exams, careers, opportunities, courses
+tests/                   Vitest unit, component and route tests
+```
+
+## A feature, end to end
+
+Every AI feature has the same five parts, so once you have read one you can read them all.
+Base Camp's "Plan my day" is a small example:
+
+| Part     | File                                                       | Job                                                          |
+| -------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Schemas  | `lib/features/base-camp/schemas.ts`                        | Zod for the request and for the model's answer               |
+| Prompts  | `lib/features/base-camp/prompts.ts`                        | System instruction and prompt builder; student text fenced   |
+| Service  | `lib/features/base-camp/service.ts`                        | Calls `generateJSON`, then enforces rules the model can miss |
+| Route    | `app/api/today-plan/route.ts`                              | `withApi(TodayPlanRequestSchema, planToday)`, nothing else   |
+| Hook, UI | `components/base-camp/useTodayPlan.ts`, `TodayPlanner.tsx` | Request state in the hook; the component only renders        |
+
+Services are `server-only`. They never trust the model: `generateJSON` asks Gemini for
+JSON that matches the Zod schema, validates it, retries once with the error, and falls back
+through a chain of models (`GEMINI_MODELS`). Student-written text is wrapped with `asData`
+(`lib/ai-helpers.ts`) so it is treated as data, not instructions.
+
+## The request pipeline (`lib/api.ts`)
+
+`withApi(schema, handler, options)` runs the same steps for every route, in order:
+
+1. Rate limit by client IP, before the body is read.
+2. Reject bodies over the size cap (256 KB by default; 3 MB for resume PDFs).
+3. Parse JSON and validate it against the schema; the first failing field comes back as a 400.
+4. Run the handler. User-facing errors keep their message; an unavailable model becomes a
+   503; anything else is logged and returned as a generic 500, so internals never leak.
+
+Every failure has the shape `{ ok: false, error }`, so the client handles one format
+(`lib/client/http.ts`).
+
+## The agent team (`lib/agents`)
+
+The orchestrator runs Gemini function calling with a registry of typed tools
+(`lib/agents/tools`). Each tool validates its own arguments with Zod. The agents in
+`lib/agents` (Explorer, Planner, Scout, Advocate) are each a name, a role, a system
+instruction and the tools they may use; the Verifier, which checks GitHub proof of work,
+lives with its feature in `lib/features/proof`. Tool calls that would change something important create a pending approval
+instead of acting. The weekly cycle (`lib/features/agent/cycle.ts`) runs the agents in
+sequence and returns events for the activity feed.
+
+## Profile data and demos
+
+The profile is one Zod-validated object in `localStorage`. Fields added after launch have
+defaults, so older saved profiles still load. A damaged profile falls back to an empty one
+instead of crashing. Demo students share the same slot, so opening a demo first sets the
+student's own profile aside (`lib/demo-session.ts`) and "Back to my profile" restores it
+exactly.
+
+## Adding a feature
+
+1. Write the schemas, then a test for the logic you can test without the model.
+2. Add the prompt and service under `lib/features/<feature>/`.
+3. Add a one-line route with `withApi`.
+4. Add a `use<Feature>` hook and small components; keep request state out of markup.
+5. If the student will see it as a step in the journey, add it to `lib/journey.ts` and
+   map it to its area in `lib/career-areas.ts`.
+6. Run `npm run check`: lint, types, tests with coverage, and a production build.
+
+## Quality gates
+
+| Gate  | Command                 | Fails on                                                    |
+| ----- | ----------------------- | ----------------------------------------------------------- |
+| Lint  | `npm run lint`          | Any ESLint error or warning, including the size limits      |
+| Types | `npm run typecheck`     | Any TypeScript error (strict mode)                          |
+| Tests | `npm run test:coverage` | A failing test, or `lib/` coverage under 80% (branches 70%) |
+| Build | `npm run build`         | Any build error                                             |
+
+CI (`.github/workflows/ci.yml`) runs all four on every push and pull request.
