@@ -1,0 +1,5108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CareerOS API",
+    "version": "1.0.0",
+    "description": "Stateless JSON API behind CareerOS. Every POST route is rate limited, size capped and validated with zod, and every error has the same shape."
+  },
+  "servers": [
+    {
+      "url": "https://careeros-merit-314990470691.asia-southeast1.run.app",
+      "description": "Cloud Run"
+    },
+    {
+      "url": "https://careeros-merit.vercel.app",
+      "description": "Vercel mirror"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Liveness check",
+        "tags": [
+          "Platform"
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok: true, status: healthy, time }"
+          }
+        }
+      }
+    },
+    "/api/firebase-config": {
+      "get": {
+        "summary": "Public Firebase web config",
+        "tags": [
+          "Platform"
+        ],
+        "responses": {
+          "200": {
+            "description": "{ enabled: false }, or { enabled: true, config } when accounts are switched on"
+          }
+        }
+      }
+    },
+    "/api/test-drive": {
+      "post": {
+        "summary": "Start, continue or evaluate a Career Test Drive",
+        "tags": [
+          "Explorer"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "start"
+                      },
+                      "roleId": {
+                        "type": "string",
+                        "enum": [
+                          "er-doctor",
+                          "medical-illustrator",
+                          "software-engineer",
+                          "ux-designer",
+                          "data-scientist",
+                          "chartered-accountant",
+                          "lawyer",
+                          "civil-engineer",
+                          "biotech-researcher",
+                          "product-manager",
+                          "cybersecurity-analyst",
+                          "climate-analyst"
+                        ]
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "roleId",
+                      "student"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "respond"
+                      },
+                      "roleId": {
+                        "type": "string",
+                        "enum": [
+                          "er-doctor",
+                          "medical-illustrator",
+                          "software-engineer",
+                          "ux-designer",
+                          "data-scientist",
+                          "chartered-accountant",
+                          "lawyer",
+                          "civil-engineer",
+                          "biotech-researcher",
+                          "product-manager",
+                          "cybersecurity-analyst",
+                          "climate-analyst"
+                        ]
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      },
+                      "scenario": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "setting": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "setting"
+                        ]
+                      },
+                      "turns": {
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "situation": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 900
+                            },
+                            "question": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 300
+                            },
+                            "answer": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 600
+                            }
+                          },
+                          "required": [
+                            "situation",
+                            "question",
+                            "answer"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "roleId",
+                      "student",
+                      "scenario",
+                      "turns"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/futures": {
+      "post": {
+        "summary": "Compare two or three career paths as parallel futures",
+        "tags": [
+          "Planner"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "student": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "testDriveHighlights": {
+                        "default": [],
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals"
+                    ]
+                  },
+                  "paths": {
+                    "minItems": 2,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 2,
+                      "maxLength": 120
+                    }
+                  }
+                },
+                "required": [
+                  "student",
+                  "paths"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/parent-brief": {
+      "post": {
+        "summary": "Write a parent brief in English, Hindi or Telugu",
+        "tags": [
+          "Advocate"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "studentName": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "hi",
+                      "te"
+                    ]
+                  },
+                  "future": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "streamOrDegree": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "keyExams": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "estimatedCostInr": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "yearsToEarning": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 20
+                      },
+                      "salaryRangeInr": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "riskLevel": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high"
+                        ]
+                      },
+                      "dayInLifeAt25": {
+                        "type": "string",
+                        "maxLength": 4000
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "streamOrDegree",
+                      "keyExams",
+                      "estimatedCostInr",
+                      "yearsToEarning",
+                      "salaryRangeInr",
+                      "riskLevel",
+                      "dayInLifeAt25"
+                    ]
+                  },
+                  "concern": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "studentName",
+                  "language",
+                  "future"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/roadmap": {
+      "post": {
+        "summary": "Generate a dated roadmap or propose a reroute",
+        "tags": [
+          "Planner"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "generate"
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      },
+                      "chosenPath": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 200
+                      },
+                      "skills": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "verified": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "verified"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "student",
+                      "chosenPath",
+                      "skills"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "reroute"
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      },
+                      "chosenPath": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 200
+                      },
+                      "skills": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "verified": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "verified"
+                          ]
+                        }
+                      },
+                      "milestones": {
+                        "minItems": 1,
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "dueDate": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "todo",
+                                "done",
+                                "missed"
+                              ]
+                            },
+                            "skills": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "learn",
+                                "build",
+                                "apply",
+                                "exam",
+                                "explore"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "dueDate",
+                            "status",
+                            "skills"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "student",
+                      "chosenPath",
+                      "skills",
+                      "milestones"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/today-plan": {
+      "post": {
+        "summary": "Turn the time a student has today into a short plan",
+        "tags": [
+          "Planner"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "student": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "testDriveHighlights": {
+                        "default": [],
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals"
+                    ]
+                  },
+                  "minutes": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "nextChapter": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "milestone": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "deadlines": {
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "skillsToBuild": {
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  }
+                },
+                "required": [
+                  "student",
+                  "minutes",
+                  "nextChapter",
+                  "milestone",
+                  "deadlines",
+                  "skillsToBuild"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proof": {
+      "post": {
+        "summary": "List repositories, audit one, or grade a viva answer",
+        "tags": [
+          "Verifier"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "repos"
+                      },
+                      "username": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "username"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "audit"
+                      },
+                      "owner": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$"
+                      },
+                      "repo": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9._-]{1,100}$"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "owner",
+                      "repo"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "viva"
+                      },
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "snippet": {
+                        "type": "string",
+                        "maxLength": 1200
+                      },
+                      "file": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "answer": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1500
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "question",
+                      "snippet",
+                      "file",
+                      "answer"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gap": {
+      "post": {
+        "summary": "Hireability report and four-week sprint for a job description",
+        "tags": [
+          "Planner"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "student": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "testDriveHighlights": {
+                        "default": [],
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals"
+                    ]
+                  },
+                  "skills": {
+                    "maxItems": 50,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "level": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "verified": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "level",
+                        "verified"
+                      ]
+                    }
+                  },
+                  "jobDescription": {
+                    "type": "string",
+                    "minLength": 80,
+                    "maxLength": 8000
+                  }
+                },
+                "required": [
+                  "student",
+                  "skills",
+                  "jobDescription"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/identity": {
+      "post": {
+        "summary": "Resume, LinkedIn copy and pitch for a target role",
+        "tags": [
+          "Advocate"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "student": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "testDriveHighlights": {
+                        "default": [],
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 300
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals"
+                    ]
+                  },
+                  "targetRole": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 120
+                  },
+                  "verifiedSkills": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "learningSkills": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 60
+                    }
+                  },
+                  "evidence": {
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "education": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "student",
+                  "targetRole",
+                  "verifiedSkills",
+                  "learningSkills",
+                  "evidence",
+                  "education"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/interview": {
+      "post": {
+        "summary": "Write a mock-interview question set or evaluate an answer",
+        "tags": [
+          "Coach"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "questions"
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      },
+                      "targetRole": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 120
+                      },
+                      "skills": {
+                        "maxItems": 30,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 60
+                        }
+                      },
+                      "jobDescription": {
+                        "default": "",
+                        "type": "string",
+                        "maxLength": 6000
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "student",
+                      "targetRole",
+                      "skills"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "evaluate"
+                      },
+                      "student": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "age": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 99
+                          },
+                          "educationLevel": {
+                            "type": "string",
+                            "enum": [
+                              "class10",
+                              "intermediate",
+                              "undergrad",
+                              "graduate"
+                            ]
+                          },
+                          "branch": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "city": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "state": {
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "language": {
+                            "type": "string",
+                            "enum": [
+                              "en",
+                              "hi",
+                              "te"
+                            ]
+                          },
+                          "interests": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "strengths": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "favouriteSubjects": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "goals": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "testDriveHighlights": {
+                            "default": [],
+                            "maxItems": 5,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 300
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "age",
+                          "educationLevel",
+                          "branch",
+                          "city",
+                          "state",
+                          "language",
+                          "interests",
+                          "strengths",
+                          "favouriteSubjects",
+                          "goals"
+                        ]
+                      },
+                      "targetRole": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 120
+                      },
+                      "question": {
+                        "type": "object",
+                        "properties": {
+                          "question": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "technical",
+                              "behavioural",
+                              "situational"
+                            ]
+                          },
+                          "lookFor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                          }
+                        },
+                        "required": [
+                          "question",
+                          "kind",
+                          "lookFor"
+                        ]
+                      },
+                      "answer": {
+                        "type": "string",
+                        "minLength": 10,
+                        "maxLength": 4000
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "student",
+                      "targetRole",
+                      "question",
+                      "answer"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/resume-import": {
+      "post": {
+        "summary": "Read a pasted or uploaded resume into onboarding answers",
+        "tags": [
+          "Explorer"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "text"
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 80,
+                        "maxLength": 20000
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "text"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "pdf"
+                      },
+                      "data": {
+                        "type": "string",
+                        "maxLength": 2796204,
+                        "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "data"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent": {
+      "post": {
+        "summary": "Career Agent chat with tools and the recent conversation",
+        "tags": [
+          "Orchestrator"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "college": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "githubUsername": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "telegramChatId": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "testDriveResults": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "role": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "scenarioTitle": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "completedAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "instinctScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "summary": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "strengthsObserved": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "roleId": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "traits": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            },
+                            "fitVerdict": {
+                              "type": "string",
+                              "enum": [
+                                "strong",
+                                "promising",
+                                "explore-more"
+                              ]
+                            },
+                            "growthAreas": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "realityCheck": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "nextStep": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "role",
+                            "scenarioTitle",
+                            "completedAt",
+                            "instinctScore",
+                            "summary",
+                            "strengthsObserved"
+                          ]
+                        }
+                      },
+                      "futures": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "streamOrDegree": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "keyExams": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "estimatedCostInr": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "yearsToEarning": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 20
+                            },
+                            "salaryRangeInr": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "riskLevel": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "medium",
+                                "high"
+                              ]
+                            },
+                            "dayInLifeAt25": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "transferableSkills": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "fitScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "fitReason": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "pros": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "cons": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "timeline": {
+                              "maxItems": 12,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "age": {
+                                    "type": "integer",
+                                    "minimum": 10,
+                                    "maximum": 40
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "age",
+                                  "title"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "streamOrDegree",
+                            "keyExams",
+                            "estimatedCostInr",
+                            "yearsToEarning",
+                            "salaryRangeInr",
+                            "riskLevel",
+                            "dayInLifeAt25"
+                          ]
+                        }
+                      },
+                      "futuresInsight": {
+                        "type": "object",
+                        "properties": {
+                          "verdict": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "sharedSkills": {
+                            "maxItems": 12,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "switchNote": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "comparedAt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "verdict",
+                          "sharedSkills",
+                          "switchNote",
+                          "comparedAt"
+                        ]
+                      },
+                      "chosenPath": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "roadmap": {
+                        "type": "object",
+                        "properties": {
+                          "milestones": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "dueDate": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "todo",
+                                    "done",
+                                    "missed"
+                                  ]
+                                },
+                                "skills": {
+                                  "maxItems": 50,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  }
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "learn",
+                                    "build",
+                                    "apply",
+                                    "exam",
+                                    "explore"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "title",
+                                "dueDate",
+                                "status",
+                                "skills"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "milestones"
+                        ]
+                      },
+                      "skills": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "verified": {
+                              "type": "boolean"
+                            },
+                            "evidence": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "verified"
+                          ]
+                        }
+                      },
+                      "gapReports": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "targetRole": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "company": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "hireabilityScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "missingSkills": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "sprintWeeks": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "week": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 52
+                                  },
+                                  "focus": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  "deliverable": {
+                                    "type": "string",
+                                    "maxLength": 4000
+                                  },
+                                  "tasks": {
+                                    "maxItems": 10,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 500
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "week",
+                                  "focus",
+                                  "deliverable"
+                                ]
+                              }
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "verdict": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "matchedSkills": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "resumeBullets": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "projectIdea": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "stack": {
+                                  "maxItems": 10,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 80
+                                  }
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "description",
+                                "stack"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "targetRole",
+                            "hireabilityScore",
+                            "missingSkills",
+                            "sprintWeeks",
+                            "createdAt"
+                          ]
+                        }
+                      },
+                      "weeklyPlans": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "weekOf": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "focus": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "tasks": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "done": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "title",
+                                  "done"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "weekOf",
+                            "focus",
+                            "tasks"
+                          ]
+                        }
+                      },
+                      "opportunities": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "hackathon",
+                                "competition",
+                                "internship",
+                                "scholarship",
+                                "exam",
+                                "fellowship",
+                                "open-source",
+                                "event"
+                              ]
+                            },
+                            "deadline": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "window": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "link": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "matchScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "matchReason": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "suggested",
+                                "approved",
+                                "dismissed",
+                                "applied"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "type",
+                            "deadline",
+                            "link",
+                            "matchScore",
+                            "matchReason",
+                            "status"
+                          ]
+                        }
+                      },
+                      "pendingApprovals": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "agent": {
+                              "type": "string",
+                              "enum": [
+                                "Explorer",
+                                "Planner",
+                                "Scout",
+                                "Advocate",
+                                "Verifier",
+                                "Orchestrator"
+                              ]
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "actionType": {
+                              "type": "string",
+                              "enum": [
+                                "reroute_roadmap",
+                                "apply_opportunity",
+                                "send_telegram",
+                                "update_goal",
+                                "other"
+                              ]
+                            },
+                            "payload": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "additionalProperties": {}
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "pending",
+                                "approved",
+                                "rejected"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "agent",
+                            "title",
+                            "description",
+                            "actionType",
+                            "createdAt",
+                            "status"
+                          ]
+                        }
+                      },
+                      "activityLog": {
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "timestamp": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "agent": {
+                              "type": "string",
+                              "enum": [
+                                "Explorer",
+                                "Planner",
+                                "Scout",
+                                "Advocate",
+                                "Verifier",
+                                "Orchestrator"
+                              ]
+                            },
+                            "action": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "detail": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "timestamp",
+                            "agent",
+                            "action",
+                            "detail"
+                          ]
+                        }
+                      },
+                      "identityKit": {
+                        "type": "object",
+                        "properties": {
+                          "headline": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 220
+                          },
+                          "about": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000
+                          },
+                          "elevatorPitch": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "summary": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "verifiedSkills": {
+                            "maxItems": 20,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            }
+                          },
+                          "learningSkills": {
+                            "maxItems": 20,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            }
+                          },
+                          "projects": {
+                            "maxItems": 4,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "bullets": {
+                                  "minItems": 1,
+                                  "maxItems": 4,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 220
+                                  }
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "bullets"
+                              ]
+                            }
+                          },
+                          "education": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "generatedAt": {
+                            "type": "string",
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "headline",
+                          "about",
+                          "elevatorPitch",
+                          "summary",
+                          "verifiedSkills",
+                          "learningSkills",
+                          "projects",
+                          "education",
+                          "generatedAt"
+                        ]
+                      },
+                      "interviewSessions": {
+                        "default": [],
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "targetRole": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "answers": {
+                              "maxItems": 5,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "question": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 400
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "technical",
+                                      "behavioural",
+                                      "situational"
+                                    ]
+                                  },
+                                  "answer": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4000
+                                  },
+                                  "score": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 10
+                                  },
+                                  "strengths": {
+                                    "maxItems": 4,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    }
+                                  },
+                                  "improvements": {
+                                    "maxItems": 4,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    }
+                                  },
+                                  "modelAnswer": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 1200
+                                  }
+                                },
+                                "required": [
+                                  "question",
+                                  "kind",
+                                  "answer",
+                                  "score",
+                                  "strengths",
+                                  "improvements",
+                                  "modelAnswer"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "targetRole",
+                            "createdAt",
+                            "answers"
+                          ]
+                        }
+                      },
+                      "applications": {
+                        "default": [],
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "organisation": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "hackathon",
+                                "competition",
+                                "internship",
+                                "scholarship",
+                                "exam",
+                                "fellowship",
+                                "open-source",
+                                "event",
+                                "job"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "saved",
+                                "applied",
+                                "interview",
+                                "offer",
+                                "rejected"
+                              ]
+                            },
+                            "deadline": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": ""
+                                }
+                              ]
+                            },
+                            "url": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "const": ""
+                                },
+                                {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              ]
+                            },
+                            "notes": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "organisation",
+                            "kind",
+                            "status",
+                            "deadline",
+                            "url",
+                            "notes",
+                            "updatedAt"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "college",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals",
+                      "githubUsername",
+                      "telegramChatId",
+                      "testDriveResults",
+                      "futures",
+                      "chosenPath",
+                      "roadmap",
+                      "skills",
+                      "gapReports",
+                      "weeklyPlans",
+                      "opportunities",
+                      "pendingApprovals",
+                      "activityLog"
+                    ]
+                  },
+                  "history": {
+                    "default": [],
+                    "maxItems": 6,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "student",
+                            "agent"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "text"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "prompt",
+                  "profile"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent/cycle": {
+      "post": {
+        "summary": "Run the weekly multi-agent cycle (returns proposals only)",
+        "tags": [
+          "Orchestrator"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                      },
+                      "name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "age": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 99
+                      },
+                      "educationLevel": {
+                        "type": "string",
+                        "enum": [
+                          "class10",
+                          "intermediate",
+                          "undergrad",
+                          "graduate"
+                        ]
+                      },
+                      "branch": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "college": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "city": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "state": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "language": {
+                        "type": "string",
+                        "enum": [
+                          "en",
+                          "hi",
+                          "te"
+                        ]
+                      },
+                      "interests": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "strengths": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "favouriteSubjects": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 500
+                        }
+                      },
+                      "goals": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "githubUsername": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "telegramChatId": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "testDriveResults": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "role": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "scenarioTitle": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "completedAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "instinctScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "summary": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "strengthsObserved": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "roleId": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "traits": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100
+                              }
+                            },
+                            "fitVerdict": {
+                              "type": "string",
+                              "enum": [
+                                "strong",
+                                "promising",
+                                "explore-more"
+                              ]
+                            },
+                            "growthAreas": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "realityCheck": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "nextStep": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "role",
+                            "scenarioTitle",
+                            "completedAt",
+                            "instinctScore",
+                            "summary",
+                            "strengthsObserved"
+                          ]
+                        }
+                      },
+                      "futures": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "streamOrDegree": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "keyExams": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "estimatedCostInr": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "yearsToEarning": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 20
+                            },
+                            "salaryRangeInr": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "riskLevel": {
+                              "type": "string",
+                              "enum": [
+                                "low",
+                                "medium",
+                                "high"
+                              ]
+                            },
+                            "dayInLifeAt25": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "transferableSkills": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "fitScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "fitReason": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "pros": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "cons": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "timeline": {
+                              "maxItems": 12,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "age": {
+                                    "type": "integer",
+                                    "minimum": 10,
+                                    "maximum": 40
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  }
+                                },
+                                "required": [
+                                  "age",
+                                  "title"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "streamOrDegree",
+                            "keyExams",
+                            "estimatedCostInr",
+                            "yearsToEarning",
+                            "salaryRangeInr",
+                            "riskLevel",
+                            "dayInLifeAt25"
+                          ]
+                        }
+                      },
+                      "futuresInsight": {
+                        "type": "object",
+                        "properties": {
+                          "verdict": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "sharedSkills": {
+                            "maxItems": 12,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 500
+                            }
+                          },
+                          "switchNote": {
+                            "type": "string",
+                            "maxLength": 4000
+                          },
+                          "comparedAt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 500
+                          }
+                        },
+                        "required": [
+                          "verdict",
+                          "sharedSkills",
+                          "switchNote",
+                          "comparedAt"
+                        ]
+                      },
+                      "chosenPath": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "roadmap": {
+                        "type": "object",
+                        "properties": {
+                          "milestones": {
+                            "maxItems": 50,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "dueDate": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 500
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "todo",
+                                    "done",
+                                    "missed"
+                                  ]
+                                },
+                                "skills": {
+                                  "maxItems": 50,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  }
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": [
+                                    "learn",
+                                    "build",
+                                    "apply",
+                                    "exam",
+                                    "explore"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "title",
+                                "dueDate",
+                                "status",
+                                "skills"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "milestones"
+                        ]
+                      },
+                      "skills": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "verified": {
+                              "type": "boolean"
+                            },
+                            "evidence": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "verified"
+                          ]
+                        }
+                      },
+                      "gapReports": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "targetRole": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "company": {
+                              "type": "string",
+                              "maxLength": 80
+                            },
+                            "hireabilityScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "missingSkills": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "sprintWeeks": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "week": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 52
+                                  },
+                                  "focus": {
+                                    "type": "string",
+                                    "maxLength": 500
+                                  },
+                                  "deliverable": {
+                                    "type": "string",
+                                    "maxLength": 4000
+                                  },
+                                  "tasks": {
+                                    "maxItems": 10,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 500
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "week",
+                                  "focus",
+                                  "deliverable"
+                                ]
+                              }
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "verdict": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "matchedSkills": {
+                              "maxItems": 30,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "resumeBullets": {
+                              "maxItems": 10,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 500
+                              }
+                            },
+                            "projectIdea": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "stack": {
+                                  "maxItems": 10,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 80
+                                  }
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "description",
+                                "stack"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "targetRole",
+                            "hireabilityScore",
+                            "missingSkills",
+                            "sprintWeeks",
+                            "createdAt"
+                          ]
+                        }
+                      },
+                      "weeklyPlans": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "weekOf": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "focus": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "tasks": {
+                              "maxItems": 50,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "title": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 500
+                                  },
+                                  "done": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "title",
+                                  "done"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "weekOf",
+                            "focus",
+                            "tasks"
+                          ]
+                        }
+                      },
+                      "opportunities": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "hackathon",
+                                "competition",
+                                "internship",
+                                "scholarship",
+                                "exam",
+                                "fellowship",
+                                "open-source",
+                                "event"
+                              ]
+                            },
+                            "deadline": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "window": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "link": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "matchScore": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "matchReason": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "suggested",
+                                "approved",
+                                "dismissed",
+                                "applied"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "type",
+                            "deadline",
+                            "link",
+                            "matchScore",
+                            "matchReason",
+                            "status"
+                          ]
+                        }
+                      },
+                      "pendingApprovals": {
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "agent": {
+                              "type": "string",
+                              "enum": [
+                                "Explorer",
+                                "Planner",
+                                "Scout",
+                                "Advocate",
+                                "Verifier",
+                                "Orchestrator"
+                              ]
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "description": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "actionType": {
+                              "type": "string",
+                              "enum": [
+                                "reroute_roadmap",
+                                "apply_opportunity",
+                                "send_telegram",
+                                "update_goal",
+                                "other"
+                              ]
+                            },
+                            "payload": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "maxLength": 80
+                              },
+                              "additionalProperties": {}
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "pending",
+                                "approved",
+                                "rejected"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "agent",
+                            "title",
+                            "description",
+                            "actionType",
+                            "createdAt",
+                            "status"
+                          ]
+                        }
+                      },
+                      "activityLog": {
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "timestamp": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "agent": {
+                              "type": "string",
+                              "enum": [
+                                "Explorer",
+                                "Planner",
+                                "Scout",
+                                "Advocate",
+                                "Verifier",
+                                "Orchestrator"
+                              ]
+                            },
+                            "action": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 500
+                            },
+                            "detail": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "timestamp",
+                            "agent",
+                            "action",
+                            "detail"
+                          ]
+                        }
+                      },
+                      "identityKit": {
+                        "type": "object",
+                        "properties": {
+                          "headline": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 220
+                          },
+                          "about": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 2000
+                          },
+                          "elevatorPitch": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "summary": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "verifiedSkills": {
+                            "maxItems": 20,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            }
+                          },
+                          "learningSkills": {
+                            "maxItems": 20,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 60
+                            }
+                          },
+                          "projects": {
+                            "maxItems": 4,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "title": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 100
+                                },
+                                "bullets": {
+                                  "minItems": 1,
+                                  "maxItems": 4,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 220
+                                  }
+                                }
+                              },
+                              "required": [
+                                "title",
+                                "bullets"
+                              ]
+                            }
+                          },
+                          "education": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          },
+                          "generatedAt": {
+                            "type": "string",
+                            "maxLength": 40
+                          }
+                        },
+                        "required": [
+                          "headline",
+                          "about",
+                          "elevatorPitch",
+                          "summary",
+                          "verifiedSkills",
+                          "learningSkills",
+                          "projects",
+                          "education",
+                          "generatedAt"
+                        ]
+                      },
+                      "interviewSessions": {
+                        "default": [],
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "targetRole": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "createdAt": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "answers": {
+                              "maxItems": 5,
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "question": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 400
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "technical",
+                                      "behavioural",
+                                      "situational"
+                                    ]
+                                  },
+                                  "answer": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 4000
+                                  },
+                                  "score": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 10
+                                  },
+                                  "strengths": {
+                                    "maxItems": 4,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    }
+                                  },
+                                  "improvements": {
+                                    "maxItems": 4,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    }
+                                  },
+                                  "modelAnswer": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 1200
+                                  }
+                                },
+                                "required": [
+                                  "question",
+                                  "kind",
+                                  "answer",
+                                  "score",
+                                  "strengths",
+                                  "improvements",
+                                  "modelAnswer"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "targetRole",
+                            "createdAt",
+                            "answers"
+                          ]
+                        }
+                      },
+                      "applications": {
+                        "default": [],
+                        "maxItems": 50,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "organisation": {
+                              "type": "string",
+                              "maxLength": 120
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "hackathon",
+                                "competition",
+                                "internship",
+                                "scholarship",
+                                "exam",
+                                "fellowship",
+                                "open-source",
+                                "event",
+                                "job"
+                              ]
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "saved",
+                                "applied",
+                                "interview",
+                                "offer",
+                                "rejected"
+                              ]
+                            },
+                            "deadline": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": ""
+                                }
+                              ]
+                            },
+                            "url": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "const": ""
+                                },
+                                {
+                                  "type": "string",
+                                  "maxLength": 500
+                                }
+                              ]
+                            },
+                            "notes": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "updatedAt": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "title",
+                            "organisation",
+                            "kind",
+                            "status",
+                            "deadline",
+                            "url",
+                            "notes",
+                            "updatedAt"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "age",
+                      "educationLevel",
+                      "branch",
+                      "college",
+                      "city",
+                      "state",
+                      "language",
+                      "interests",
+                      "strengths",
+                      "favouriteSubjects",
+                      "goals",
+                      "githubUsername",
+                      "telegramChatId",
+                      "testDriveResults",
+                      "futures",
+                      "chosenPath",
+                      "roadmap",
+                      "skills",
+                      "gapReports",
+                      "weeklyPlans",
+                      "opportunities",
+                      "pendingApprovals",
+                      "activityLog"
+                    ]
+                  },
+                  "liveSearch": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "profile"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/telegram": {
+      "post": {
+        "summary": "Telegram config, chat linking, test alert or deadline reminder",
+        "tags": [
+          "Advocate"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "config"
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "link"
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9]{6,32}$"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "code"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "test"
+                      },
+                      "chatId": {
+                        "type": "string",
+                        "pattern": "^-?\\d{1,20}\\.[A-Za-z0-9_-]{43}$"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "chatId"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "const": "remind"
+                      },
+                      "chatId": {
+                        "type": "string",
+                        "pattern": "^-?\\d{1,20}\\.[A-Za-z0-9_-]{43}$"
+                      },
+                      "items": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "title": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "days": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 60
+                            }
+                          },
+                          "required": [
+                            "title",
+                            "days"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "chatId",
+                      "items"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tts": {
+      "post": {
+        "summary": "Gemini text-to-speech for one sentence (audio/wav)",
+        "tags": [
+          "Advocate"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 760
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "hi",
+                      "te"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "language"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success: a JSON body with ok: true"
+          },
+          "400": {
+            "description": "Invalid JSON, or the body failed validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body larger than the route allows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited; see the Retry-After header",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error; details are logged, never returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The AI service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "ok",
+          "error"
+        ],
+        "properties": {
+          "ok": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
