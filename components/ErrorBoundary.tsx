@@ -2,8 +2,7 @@
 
 import React from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
-import { Button } from "./ui/Button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/Card";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
 
 interface ErrorBoundaryProps {
   title?: string;
@@ -24,7 +23,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     return { hasError: true };
   }
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       return (
         <Card className="border-rose-500/30">
