@@ -47,6 +47,11 @@ describe("optional account", () => {
     expect(screen.getByText(/Everything already works without an account/)).toBeInTheDocument();
   });
 
+  it("shows a Sign in button in the top bar and landing header when accounts are on", async () => {
+    await renderWithConfig(true, "button");
+    expect(await screen.findByRole("button", { name: "Sign in" })).toBeEnabled();
+  });
+
   it("renders nothing outside an AccountProvider", async () => {
     const { AccountButton } = await import("@/components/account/AccountButton");
     const { container } = render(<AccountButton />);

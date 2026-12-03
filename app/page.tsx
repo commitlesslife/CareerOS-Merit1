@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { AccountButton } from "@/components/account/AccountButton";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CareerAreasGrid } from "@/components/career-areas/CareerAreasGrid";
 import { CareerRibbon } from "@/components/landing/CareerRibbon";
@@ -19,10 +20,14 @@ function LandingHeader() {
         >
           <BrandLogo size="lg" />
         </Link>
-        <LinkButton href="/base-camp" variant="ghost" size="sm">
-          Open workspace
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </LinkButton>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <AccountButton prominent />
+          <LinkButton href="/base-camp" variant="ghost" size="sm" className="whitespace-nowrap">
+            <span className="sm:hidden">Workspace</span>
+            <span className="hidden sm:inline">Open workspace</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </LinkButton>
+        </div>
       </div>
     </header>
   );
