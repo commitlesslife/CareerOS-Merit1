@@ -23,15 +23,18 @@ export function CardHeader({
   );
 }
 
-/** Card heading; accepts a ref so a flow can move focus to it. */
-export function CardTitle({ className = "", children, ...props }: React.ComponentProps<"h3">) {
+/**
+ * Card heading. Cards are the sections of a page, so their titles sit one level under the
+ * page's h1. Accepts a ref so a flow can move focus to it.
+ */
+export function CardTitle({ className = "", children, ...props }: React.ComponentProps<"h2">) {
   return (
-    <h3
+    <h2
       className={`font-display text-lg font-semibold tracking-tight text-ink-100 ${className}`}
       {...props}
     >
       {children}
-    </h3>
+    </h2>
   );
 }
 

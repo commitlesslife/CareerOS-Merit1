@@ -31,7 +31,7 @@ export function ApplicationRow({ app, today, onStatusChange, onRemove }: Applica
     <li className="space-y-3 rounded-xl border border-ink-800 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h4 className="text-sm font-semibold text-ink-100">{app.title}</h4>
+          <h3 className="text-sm font-semibold text-ink-100">{app.title}</h3>
           {app.organisation ? <p className="text-xs text-ink-400">{app.organisation}</p> : null}
         </div>
         <div className="flex flex-wrap gap-1.5">

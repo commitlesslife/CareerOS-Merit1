@@ -51,7 +51,7 @@ export function FutureTimeline({ future }: FutureProps) {
   if (!future.timeline || future.timeline.length === 0) return null;
   return (
     <section aria-label={`${future.title} timeline`}>
-      <h4 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Timeline</h4>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-400">Timeline</h3>
       <ol className="mt-2 space-y-2 border-l border-brand-500/30 pl-4">
         {future.timeline.map((t) => (
           <li key={`${t.age}-${t.title}`} className="text-sm text-ink-200">
@@ -72,7 +72,7 @@ interface PointListProps {
 function PointList({ title, tone, items }: PointListProps) {
   return (
     <div>
-      <h4 className={`text-xs font-semibold ${tone}`}>{title}</h4>
+      <h3 className={`text-xs font-semibold ${tone}`}>{title}</h3>
       <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-ink-300">
         {items?.map((item) => (
           <li key={item}>{item}</li>
