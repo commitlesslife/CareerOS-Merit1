@@ -81,7 +81,7 @@ The app is told as **nine chapters of one story**, each answering one question t
 | **Agent HQ + Application Tracker** | A weekly cycle: Planner (reroute) → Scout (explainable matching over hackathons, competitions, open source, events, scholarships, fellowships and internships, plus optional live Google Search) → Planner (weekly plan) → Advocate (Telegram digest). Every consequential action is a **proposal awaiting approval**. Matches can be **tracked** through saved → applied → interview → offer, with deadline countdowns and Telegram reminders. | Proactive, connected, and the student stays in control.                                      |
 | **Base Camp**                      | Home dashboard: journey progress, next chapter and milestone, deadlines, latest interview score, approvals, verified skills, and the eight Career OS areas. **Plan my day** turns 15 min – 2 hr into a short plan the server trims to the time chosen. A **career-readiness score** adds six weighted, explained parts (direction, proven skills, roadmap, applications, interview, resume).                                                    | Answers "what do I do today?" and "how ready am I?" in one screen, honestly.                 |
 | **Courses & certifications**       | A curated catalog of courses, certifications and coding-practice sites (NPTEL, SWAYAM, DIKSHA, CS50, freeCodeCamp, Google, AWS, Azure, Kaggle, LeetCode, HackerRank, NISM). A deterministic recommender picks by stage, then by the skill gaps from the last job check, then by interests, and says why.                                                                                                                                        | Learning that fits the student, free first, with no invented links.                          |
-| **Ask CareerOS**                   | A floating button on every workspace page that opens the tool-using Career Agent chat. The conversation carries across pages. Hidden on the landing page, public portfolios and onboarding.                                                                                                                                                                                                                                                     | Help exactly where the student is stuck.                                                     |
+| **Ask CareerOS**                   | A floating button on every workspace page that opens the tool-using Career Agent chat. The conversation carries across pages, and the agent remembers the last few messages so follow-up questions work. Hidden on the landing page, public portfolios and onboarding.                                                                                                                                                                          | Help exactly where the student is stuck.                                                     |
 | **Safe demos**                     | Demo students never overwrite a real profile: the student's own answers are set aside first, a banner marks the sample, and **Back to my profile** restores them exactly.                                                                                                                                                                                                                                                                       | Judges and families can explore freely without losing work.                                  |
 | **Account + public portfolio**     | Optional Google sign-in syncs the journey across devices (the student chooses whether to restore or keep), and a one-click **public portfolio** link shows verified skills and projects to recruiters.                                                                                                                                                                                                                                          | Local-first by default; cloud only when the student wants it.                                |
 
@@ -243,10 +243,12 @@ flowchart LR
   metadata, never from model text.
 - **Multimodal input.** An uploaded resume PDF is sent to Gemini as an inline file part next to
   the prompt, read once, and never stored.
-- **Agentic and multi-agent.** Specialist agents (Explorer, Planner, Scout, Verifier, Advocate)
-  coordinated by an Orchestrator, plus an interview Coach. The chat agent uses **Gemini function
-  calling** with typed, zod-validated tools (`searchKnowledge`, `searchOpportunities`, `updateMilestone`,
-  `proposeApproval`…).
+- **Agentic and multi-agent.** Specialist agents (Explorer, Planner, Scout, Verifier, Advocate,
+  plus an interview Coach) are defined once in `lib/agents/team.ts`; every feature prompt and the
+  weekly cycle start from that definition. The cycle runs Planner → Scout → Planner → Advocate,
+  with independent model calls in parallel. The chat agent uses **Gemini function calling** with
+  typed, zod-validated tools (`searchKnowledge`, `searchOpportunities`, `updateMilestone`,
+  `proposeApproval`…) and the recent conversation as context.
 - **Human in the loop.** Agents create `PendingApproval`s. Payloads are re-validated when the
   student approves, so a malformed proposal can never corrupt their plan.
 - **Explainable recommendations.** The Scout's matcher is deterministic: stage eligibility,
@@ -279,7 +281,7 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 
 - The Gemini, GitHub and Telegram secrets live only in server env vars (Secret Manager in
   production). They are never sent to the client, and they are redacted from logs (`lib/log.ts`).
-- Every API route goes through `withApi` (`lib/api.ts`): per-IP rate limiting, a body cap (256 KB
+- Every POST route goes through `withApi` (`lib/api.ts`): per-IP rate limiting, a body cap (256 KB
   by default, 3 MB for resume import; header and actual size), safe JSON parsing, zod validation
   with bounded strings and arrays, and generic error responses. Stack traces and internal messages
   never leak; only explicit `UserFacingError`s are shown.
@@ -289,8 +291,11 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 - **Resume import** accepts only real PDFs (checked by file signature) up to 2 MB or plain text.
   Phone numbers and emails are not part of the extraction schema, so they can never be copied.
 - Outbound calls are allow-listed (`api.github.com`, `api.telegram.org`, Firebase endpoints in the
-  CSP) and use strict username, repo and chat-id validation, timeouts and byte caps. Rendered links
+  CSP) and use strict username, repo and chat validation, timeouts and byte caps. Rendered links
   must pass `isSafeHttpsUrl` (https only, no credentials, no private hosts).
+- **Telegram can only reach linked chats.** Linking returns a chat handle signed with an HMAC of
+  the chat id; reminders, test alerts and digests check the signature, so a request cannot make the
+  bot message someone else.
 - Security headers on every route: CSP, `X-Frame-Options: DENY`, `nosniff`, a strict referrer
   policy, a Permissions-Policy that allows the microphone on our own origin only, and no
   `X-Powered-By`.
@@ -308,8 +313,9 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
   it has its own quota.
 - 30 s per-call timeouts. Low "thinking" for the multi-step tool loop. Chat context is
   pre-fetched so most answers take a single model call.
-- The client sends a **compact profile brief**, not the whole profile. In-flight guards stop
-  duplicate submits, and requests abort on unmount.
+- Feature routes receive a **compact profile brief**, not the whole profile; only the agent chat
+  and weekly cycle take the full profile, because their tools change it. In-flight guards stop
+  duplicate submits, and requests abort on unmount. One Gemini client is reused per key.
 - The Firebase SDK is loaded lazily, only for students who sign in, so it costs nothing for
   everyone else. Base Camp's summary is computed locally from the profile with no network call.
 
@@ -341,7 +347,7 @@ organised and how to extend it is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 ## Testing
 
 ```bash
-npm test                # Vitest: 462 tests across 71 files
+npm test                # Vitest: 494 tests across 75 files
 npm run test:coverage   # the same, failing if lib/ drops below 80% coverage (70% branches)
 npm run check           # lint + typecheck + tests with coverage + production build
 ```
@@ -366,6 +372,10 @@ Coverage includes:
 - store persistence and corruption recovery
 - component tests for key interactive UI (onboarding, resume import, Base Camp, Ask CareerOS,
   interview, resume, tracker, approvals and more)
+- **automated accessibility checks with axe-core** on the app shell, Base Camp, the onboarding
+  flow, the interest quiz, the Ask CareerOS panel and all eight chapter pages
+- the Career Agent orchestrator and the `/api/agent` handler, generateJSON's repair path, signed
+  Telegram chat handles, and back-to-back profile saves that must not overwrite each other
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests with the coverage gate and a production
 build on every push and pull request.
@@ -470,6 +480,8 @@ tests/               Vitest unit and component tests
   truly autonomous digests.
 - Live voice conversation for onboarding and the Interview Coach (talk-back mode), and more Indian
   languages.
+- GitHub sign-in for Proof of Work, so a verified skill is also tied to the student's own GitHub
+  account (today the viva on the code is the check).
 - Partnerships: verified-skill portfolios as a hiring signal for startups, and school counsellor
   cohorts.
 

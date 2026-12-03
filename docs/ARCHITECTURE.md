@@ -26,7 +26,7 @@ README explains what CareerOS does; this file is for the people changing it.
 ```
 app/                     Next.js App Router: pages and thin API routes
   <chapter>/page.tsx     one page per chapter, composed from components
-  api/<feature>/route.ts one line each: withApi(RequestSchema, service)
+  api/<feature>/route.ts thin: withApi(RequestSchema, service), most in one line
 components/
   <feature>/             screens and cards for one feature, plus use<Feature> hooks
   ui/                    shared primitives (Button, Card, Badge, Progress, Alert…)
@@ -73,21 +73,31 @@ through a chain of models (`GEMINI_MODELS`). Student-written text is wrapped wit
    503; anything else is logged and returned as a generic 500, so internals never leak.
 
 Every failure has the shape `{ ok: false, error }`, so the client handles one format
-(`lib/client/http.ts`).
+(`lib/client/http.ts`). The one GET route, `/api/firebase-config`, returns public settings and
+needs no body, so it does not use `withApi`.
 
 ## The agent team (`lib/agents`)
 
-The orchestrator runs Gemini function calling with a registry of typed tools
-(`lib/agents/tools`). Each tool validates its own arguments with Zod. The agents in
-`lib/agents` (Explorer, Planner, Scout, Advocate) are each a name, a role, a system
-instruction and the tools they may use; the Verifier, which checks GitHub proof of work,
-lives with its feature in `lib/features/proof`. Tool calls that would change something important create a pending approval
-instead of acting. The weekly cycle (`lib/features/agent/cycle.ts`) runs the agents in
-sequence and returns events for the activity feed.
+Every agent (Explorer, Planner, Scout, Advocate, Verifier, the interview Coach and the
+Career Agent that coordinates them) is defined once in `lib/agents/team.ts`. Feature prompts
+start from that identity with `agentInstruction(agent, task)`, so an agent is the same in its
+chapter, in the weekly cycle and in the activity feed.
+
+The Career Agent chat (`lib/agents/orchestrator.ts`) runs Gemini function calling with a typed
+registry of tools (`lib/agents/tools`); each tool validates its own arguments with Zod, and a
+misspelt tool name fails to compile. The chat prompt carries pre-fetched context and the last
+few messages. Tool calls that would change something important create a pending approval
+instead of acting.
+
+The weekly cycle (`lib/features/agent/cycle.ts`, prompts in `prompts.ts`) runs Planner →
+Scout → Planner → Advocate. Steps that do not depend on each other run in parallel; each keeps
+its own event list, so the activity feed still reads in step order.
 
 ## Profile data and demos
 
-The profile is one Zod-validated object in `localStorage`. Fields added after launch have
+The profile is one Zod-validated object in `localStorage`. Changes go through the store:
+`updateProfile(change)` and `recordActivity(events, change)`, where `change` may be a function of
+the profile at save time, so a save after an `await` never overwrites newer data. Fields added after launch have
 defaults, so older saved profiles still load. A damaged profile falls back to an empty one
 instead of crashing. Demo students share the same slot, so opening a demo first sets the
 student's own profile aside (`lib/demo-session.ts`) and "Back to my profile" restores it
