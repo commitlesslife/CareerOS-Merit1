@@ -1,7 +1,7 @@
 # How CareerOS is tested
 
-Two suites, both run in CI on every push: **Vitest** for logic, routes and components (579
-tests), and **Playwright** for the real app in a browser (34 tests on desktop and a phone).
+Two suites, both run in CI on every push: **Vitest** for logic, routes and components (596
+tests), and **Playwright** for the real app in a browser (38 tests on desktop and a phone).
 
 ## Commands
 
@@ -24,8 +24,8 @@ tests), and **Playwright** for the real app in a browser (34 tests on desktop an
 | Contract      | `openapi.test.ts`                                                                                                                                 | The committed OpenAPI file matches the code, and every route is documented                                                                                             |
 | Security      | `securityHeaders.test.ts`, `log.test.ts`, `url.test.ts`, `telegramSigning.test.ts`                                                                | CSP and headers, secret redaction, safe URLs, HMAC-signed Telegram handles                                                                                             |
 | Component     | `tests/*.test.tsx` (jsdom)                                                                                                                        | Interactive UI: onboarding steps and focus, the quiz, Base Camp, Ask CareerOS, tracker, interview, resume, demo safety                                                 |
-| Accessibility | `a11y.test.tsx`, `contrast.test.ts`, `tests/e2e/accessibility.spec.ts`                                                                            | axe on every chapter page in jsdom; every text colour measured against its background; axe with colour contrast in a real browser on twelve pages                      |
-| End to end    | `tests/e2e/journey.spec.ts`                                                                                                                       | A new student through all four onboarding steps; demo marking; area labels and course picks; Ask CareerOS; the health endpoint                                         |
+| Accessibility | `a11y.test.tsx`, `contrast.test.ts`, `tests/e2e/accessibility.spec.ts`                                                                            | axe on every chapter page in jsdom; every text colour measured against its background; axe with colour contrast in a real browser on twelve pages and the tour         |
+| End to end    | `tests/e2e/journey.spec.ts`                                                                                                                       | A new student through all four onboarding steps; demo marking; area labels and course picks; Ask CareerOS; the night-sky tour; the health endpoint                     |
 
 ## What is mocked, and what is not covered
 

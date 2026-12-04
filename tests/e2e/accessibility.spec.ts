@@ -33,3 +33,17 @@ for (const path of PAGES) {
     expect(violations).toEqual([]);
   });
 }
+
+test("the night-sky tour has no WCAG 2.1 A or AA violations", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Tap the star/ }).click();
+  const tour = page.getByRole("dialog", { name: /Eight areas/ });
+  await tour.getByRole("button", { name: "Pause the tour" }).click();
+  // Let the opening animation finish so colours are measured at full opacity.
+  await page.waitForTimeout(900);
+  const results = await new AxeBuilder({ page })
+    .include("dialog")
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+});

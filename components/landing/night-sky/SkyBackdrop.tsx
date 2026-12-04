@@ -16,12 +16,16 @@ export function FallingStars() {
   );
 }
 
-/** Twinkling background stars, in three GPU-composited layers. */
-export function TwinklingStars() {
+/**
+ * Twinkling background stars, in three GPU-composited layers. `cover` fills any shape
+ * (cropping the edges) instead of fitting the hero's proportions.
+ */
+export function TwinklingStars({ cover = false }: { cover?: boolean }) {
   return STAR_LAYERS.map((layer, i) => (
     <svg
       key={i}
       viewBox="0 0 520 460"
+      preserveAspectRatio={cover ? "xMidYMid slice" : undefined}
       aria-hidden="true"
       className="animate-twinkle pointer-events-none absolute inset-0 h-full w-full will-change-[opacity] motion-reduce:opacity-60"
       style={{ animationDelay: layer.delay, animationDuration: layer.duration }}

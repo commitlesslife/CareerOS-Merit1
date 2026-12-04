@@ -7,11 +7,19 @@ import { CareerRibbon } from "@/components/landing/CareerRibbon";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { LandingPillars } from "@/components/landing/LandingPillars";
 import { StoryChapters } from "@/components/landing/StoryChapters";
+import { AdviceStory } from "@/components/landing/AdviceStory";
+import { LandingAgents } from "@/components/landing/LandingAgents";
+import { LandingFaq } from "@/components/landing/LandingFaq";
+import { LandingStats } from "@/components/landing/LandingStats";
+import { LandingShowcase } from "@/components/landing/showcase/LandingShowcase";
+import { TourProvider } from "@/components/landing/tour/TourProvider";
+import { TourButton } from "@/components/landing/tour/TourTriggers";
 import { LinkButton } from "@/components/ui";
+import "./landing.css";
 
 function LandingHeader() {
   return (
-    <header className="border-b border-ink-800">
+    <header className="sticky top-0 z-30 border-b border-ink-800 bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-8">
         <Link
           href="/"
@@ -29,6 +37,10 @@ function LandingHeader() {
           </LinkButton>
         </div>
       </div>
+      <span
+        aria-hidden="true"
+        className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-marigold-400"
+      />
     </header>
   );
 }
@@ -54,18 +66,28 @@ export default function LandingPage() {
     <div className="bg-topo paper-grain relative flex min-h-screen flex-col text-ink-100">
       <LandingHeader />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <LandingHero />
-        <CareerRibbon />
-        <StoryChapters />
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
-          <CareerAreasGrid
-            headingId="landing-areas"
-            title="One Career OS, eight areas"
-            intro="Discover, plan, learn, build, find opportunities, present yourself, get selected, and an AI agent that keeps it all connected."
-          />
-        </div>
-        <LandingPillars />
-        <ClosingCallToAction />
+        <TourProvider>
+          <LandingHero />
+          <LandingStats />
+          <CareerRibbon />
+          <AdviceStory />
+          <StoryChapters />
+          <LandingShowcase />
+          <LandingAgents />
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+            <CareerAreasGrid
+              headingId="landing-areas"
+              title="One Career OS, eight areas"
+              intro="Discover, plan, learn, build, find opportunities, present yourself, get selected, and an AI agent that keeps it all connected."
+            />
+            <div className="mt-8 flex justify-center">
+              <TourButton />
+            </div>
+          </div>
+          <LandingPillars />
+          <LandingFaq />
+          <ClosingCallToAction />
+        </TourProvider>
       </main>
       <footer className="border-t border-ink-800 py-6 text-center text-xs text-ink-400">
         Built by Sunil Dehru for PromptWars × InTheLoop · Google Gemini · Google Cloud Run

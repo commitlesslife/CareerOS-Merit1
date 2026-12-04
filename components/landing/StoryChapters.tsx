@@ -85,7 +85,7 @@ function ChapterItem({ chapter }: { chapter: StoryChapter }) {
       <Reveal>
         <span
           aria-hidden="true"
-          className="absolute top-1 -left-[2.65rem] flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-500 bg-surface font-mono text-xs text-brand-400 sm:-left-[3.65rem]"
+          className="story-dot absolute top-1 -left-[2.65rem] flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-500 bg-surface font-mono text-xs text-brand-400 sm:-left-[3.65rem]"
         >
           {chapter.n}
         </span>
@@ -118,7 +118,7 @@ function ChapterItem({ chapter }: { chapter: StoryChapter }) {
   );
 }
 
-/** Landing-page story section: the product chapters as a dashed timeline. */
+/** Landing-page story section: the chapters as a timeline that fills in as you scroll. */
 export function StoryChapters() {
   return (
     <section aria-labelledby="story-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
@@ -141,11 +141,17 @@ export function StoryChapters() {
           Here is how CareerOS walks Priya through every step.
         </p>
       </div>
-      <ol className="relative mt-12 space-y-10 border-l-2 border-dashed border-ink-700 pl-8 sm:pl-12">
-        {STORY.map((chapter) => (
-          <ChapterItem key={chapter.n} chapter={chapter} />
-        ))}
-      </ol>
+      <div className="story-list relative mt-12">
+        <span
+          aria-hidden="true"
+          className="story-line absolute inset-y-0 left-0 w-0.5 rounded-full bg-brand-500"
+        />
+        <ol className="space-y-10 border-l-2 border-dashed border-ink-700 pl-8 sm:pl-12">
+          {STORY.map((chapter) => (
+            <ChapterItem key={chapter.n} chapter={chapter} />
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

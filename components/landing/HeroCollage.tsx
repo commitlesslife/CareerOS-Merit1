@@ -1,5 +1,7 @@
 import { Send, ShieldCheck } from "lucide-react";
 import { NightSkyMap } from "./NightSkyMap";
+import { TiltCard } from "./TiltCard";
+import { NorthStarTrigger } from "./tour/TourTriggers";
 
 /**
  * Field-notebook collage around the route map: a test-drive ticket, a
@@ -10,7 +12,10 @@ export function HeroCollage() {
   return (
     <div className="relative mx-auto w-full max-w-xl pt-10 pb-12">
       <div className="sm:w-[84%]">
-        <NightSkyMap />
+        <TiltCard>
+          <NightSkyMap />
+          <NorthStarTrigger />
+        </TiltCard>
       </div>
 
       <div aria-hidden="true" className="pointer-events-none hidden select-none sm:block">

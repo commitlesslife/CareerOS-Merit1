@@ -1,0 +1,246 @@
+/*
+ * Landing page motion.
+ *
+ * Scroll-linked effects use CSS scroll-driven animations, so they need no JavaScript. They run
+ * only where the browser supports them and the visitor has not asked for reduced motion.
+ * Everywhere else every element is shown in its final state, so older browsers, screenshots
+ * and screen readers never meet hidden or half-faded content.
+ */
+
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Counters show their final value by default; ::after prints it. */
+.count-up {
+  counter-reset: count var(--count);
+}
+.count-up::after {
+  content: counter(count);
+}
+
+/* Reading progress bar under the sticky header. */
+.scroll-progress {
+  transform-origin: left;
+  scale: 0 1;
+}
+
+/* Story timeline: the solid line only appears where it can fill in with the scroll. */
+.story-line {
+  scale: 1 0;
+}
+
+/* The scroll story: a static, readable scene unless scroll-linked motion is available. */
+.advice-route-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Agent orbit: a slow, constant turn that pauses while the visitor hovers or focuses it. */
+@keyframes orbit-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.orbit-ring {
+  animation: orbit-turn 48s linear infinite;
+}
+.orbit-ring .orbit-badge {
+  animation: orbit-turn 48s linear infinite reverse;
+}
+.orbit:hover .orbit-ring,
+.orbit:hover .orbit-badge {
+  animation-play-state: paused;
+}
+
+/* The night-sky tour opens out of the North Star the visitor clicked. */
+@keyframes tour-open {
+  from {
+    opacity: 0;
+    transform: scale(0.06);
+    border-radius: 50%;
+  }
+}
+.tour-dialog[open] {
+  animation: tour-open 650ms var(--ease-enter) both;
+  transform-origin: var(--tour-origin-x, 60%) var(--tour-origin-y, 20%);
+}
+.tour-dialog::backdrop {
+  background: rgb(5 9 26 / 0.7);
+}
+.tour-star {
+  offset-rotate: 0deg;
+  transition: offset-distance 1100ms var(--ease-route);
+}
+
+@keyframes north-star-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(240 168 48 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgb(240 168 48 / 0);
+  }
+}
+.north-star-pulse {
+  animation: north-star-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes landing-count {
+  from {
+    --count: 0;
+  }
+}
+@keyframes landing-fill-y {
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes landing-fill-x {
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes landing-light {
+  to {
+    background-color: var(--color-brand-500);
+    border-color: var(--color-brand-500);
+    color: var(--color-ink-950);
+  }
+}
+@keyframes advice-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.85);
+  }
+}
+@keyframes advice-out {
+  to {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+    filter: blur(6px);
+  }
+}
+@keyframes advice-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes advice-dim {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: landing-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .count-up {
+      animation: landing-count linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    .scroll-progress {
+      animation: landing-fill-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Story timeline: the line fills as the middle of the screen moves down the chapters. */
+    .story-line {
+      transform-origin: top;
+      animation: landing-fill-y linear both;
+      animation-timeline: --story;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+    .story-list {
+      view-timeline-name: --story;
+    }
+    .story-dot {
+      animation: landing-light linear both;
+      animation-timeline: view();
+      animation-range: cover 40vh cover 50vh;
+    }
+
+    /* Advice story: bubbles crowd in, fall away, then one route draws itself. */
+    .advice-scene {
+      height: 240vh;
+      view-timeline-name: --advice;
+    }
+    .advice-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 40rem;
+    }
+    .advice-bubble {
+      animation:
+        advice-in linear both,
+        advice-out linear both;
+      animation-timeline: --advice, --advice;
+      animation-range:
+        contain calc(var(--i) * 3.5%) contain calc(var(--i) * 3.5% + 10%),
+        contain 46% contain 60%;
+    }
+    .advice-question {
+      animation: advice-dim linear both;
+      animation-timeline: --advice;
+      animation-range: contain 55% contain 65%;
+    }
+    .advice-route-line {
+      animation: advice-draw linear both;
+      animation-timeline: --advice;
+      animation-range: contain 58% contain 80%;
+    }
+    .advice-answer {
+      animation: landing-rise linear both;
+      animation-timeline: --advice;
+      animation-range: contain 72% contain 88%;
+    }
+
+    /* Telegram teaser: messages arrive one by one as the phone scrolls into view. */
+    .chat-phone {
+      view-timeline-name: --phone;
+    }
+    .chat-message {
+      animation: landing-rise linear both;
+      animation-timeline: --phone;
+      animation-range: entry calc(30% + var(--i) * 18%) entry calc(60% + var(--i) * 18%);
+    }
+  }
+}
+
+/* Product showcase: a thin bar under the active tab counts down to the next screen. */
+@keyframes showcase-timer {
+  from {
+    scale: 0 1;
+  }
+}
+.showcase-timer {
+  transform-origin: left;
+  animation: showcase-timer linear both;
+}
+
+/* Hero card tilt towards the mouse (TiltCard sets the angles). */
+.tilt-card {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 450ms var(--ease-enter);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transform: none;
+  }
+}

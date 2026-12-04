@@ -202,7 +202,8 @@ html,
 body {
   background-color: var(--color-paper);
   color: var(--color-ink-100);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make <body> a scroll container and break sticky elements. */
+  overflow-x: clip;
 }
 
 /* Faint topographic contour lines — the "map" texture behind every page. */
@@ -211,19 +212,6 @@ body {
   background-image:
     radial-gradient(ellipse 60% 40% at 85% -5%, rgba(240, 168, 48, 0.14), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%23c9b896' stroke-opacity='0.28' stroke-width='1'%3E%3Cpath d='M-20 120c60-40 120 30 180 0s100-80 170-50 120 60 170 30'/%3E%3Cpath d='M-20 160c60-40 120 30 180 0s100-80 170-50 120 60 170 30'/%3E%3Cpath d='M-20 300c80-30 110 40 190 10s90-70 160-40 110 50 170 20'/%3E%3Cpath d='M-20 340c80-30 110 40 190 10s90-70 160-40 110 50 170 20'/%3E%3Cpath d='M-20 380c80-30 110 40 190 10s90-70 160-40 110 50 170 20'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* Scroll reveal: elements start hidden and rise in when [data-visible] is set. */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity var(--duration-story) var(--ease-enter),
-    transform var(--duration-story) var(--ease-enter);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
 }
 
 /* Fine paper grain over the topo texture. */
@@ -250,10 +238,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 

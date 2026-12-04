@@ -91,3 +91,20 @@ test("the API reports healthy", async ({ request }) => {
   expect(res.ok()).toBe(true);
   expect(await res.json()).toMatchObject({ ok: true, status: "healthy" });
 });
+
+test("the hero's North Star opens the night-sky tour of the eight areas", async ({ page }) => {
+  const errors = watchForPageErrors(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: /Tap the star/ }).click();
+
+  const tour = page.getByRole("dialog", { name: /Eight areas/ });
+  await expect(tour).toBeVisible();
+  await expect(tour.getByText(/Area 1 of 8/)).toBeVisible();
+  await tour.getByRole("button", { name: "Pause the tour" }).click();
+  await tour.getByRole("button", { name: "Next area" }).click();
+  await expect(tour.getByText(/Area 2 of 8/)).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(tour).toBeHidden();
+  expect(errors).toEqual([]);
+});
