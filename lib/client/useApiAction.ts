@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiError, postJson } from "./http";
+import { ApiError, postJsonWithRetry } from "./http";
 
 export interface ApiActionState<TResponse> {
   data: TResponse | null;
@@ -10,8 +10,8 @@ export interface ApiActionState<TResponse> {
 }
 
 /**
- * Wraps a POST API call with loading/error state, an in-flight guard that
- * ignores duplicate submissions, and abort-on-unmount.
+ * Wraps a POST API call with loading/error state, one automatic retry when the AI is busy,
+ * an in-flight guard that ignores duplicate submissions, and abort-on-unmount.
  */
 export function useApiAction<TBody, TResponse>(url: string) {
   const [state, setState] = useState<ApiActionState<TResponse>>({
@@ -35,7 +35,7 @@ export function useApiAction<TBody, TResponse>(url: string) {
       setState((s) => ({ ...s, loading: true, error: null }));
 
       try {
-        const data = await postJson<TResponse>(url, body, controller.signal);
+        const data = await postJsonWithRetry<TResponse>(url, body, controller.signal);
         setState({ data, error: null, loading: false });
         return data;
       } catch (err) {

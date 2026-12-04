@@ -45,6 +45,42 @@ export async function postJson<TResponse>(
   return json as TResponse;
 }
 
+/** How long to wait before the one automatic retry when the AI is briefly unavailable. */
+export const AI_RETRY_DELAY_MS = 3_000;
+
+/** Waits, but stops early (rejecting) if the request is aborted meanwhile. */
+function wait(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms);
+    signal?.addEventListener(
+      "abort",
+      () => {
+        clearTimeout(timer);
+        reject(signal.reason);
+      },
+      { once: true }
+    );
+  });
+}
+
+/**
+ * Like postJson, but tries once more after a 503: the server has already tried every model and
+ * key, and quotas often recover within seconds. A 503 means nothing was changed, so it is safe.
+ */
+export async function postJsonWithRetry<TResponse>(
+  url: string,
+  body: unknown,
+  signal?: AbortSignal
+): Promise<TResponse> {
+  try {
+    return await postJson<TResponse>(url, body, signal);
+  } catch (err) {
+    if (!(err instanceof ApiError) || err.status !== 503 || signal?.aborted) throw err;
+    await wait(AI_RETRY_DELAY_MS, signal);
+    return postJson<TResponse>(url, body, signal);
+  }
+}
+
 /** Creates a random id usable in both browser and server runtimes. */
 export function newId(prefix: string): string {
   return `${prefix}-${crypto.randomUUID()}`;
