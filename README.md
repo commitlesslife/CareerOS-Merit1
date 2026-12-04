@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/e2e.yml"><img alt="Browser tests" src="https://github.com/sunildehru/CareerOS-Merit/actions/workflows/e2e.yml/badge.svg" /></a>
-  <img alt="Tests: 574 unit and component, 34 browser" src="https://img.shields.io/badge/tests-574%20%2B%2034%20browser-2f6f5e" />
+  <img alt="Tests: 579 unit and component, 34 browser" src="https://img.shields.io/badge/tests-579%20%2B%2034%20browser-2f6f5e" />
   <img alt="Coverage of lib: 92%" src="https://img.shields.io/badge/coverage%20(lib)-92%25-2f6f5e" />
   <img alt="Accessibility: WCAG 2.1 AA checked with axe" src="https://img.shields.io/badge/a11y-WCAG%202.1%20AA%20(axe)-2f6f5e" />
   <img alt="npm audit: 0 vulnerabilities" src="https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-2f6f5e" />
@@ -100,7 +100,7 @@ Gemini writes the words around them and its output is validated before anything 
 | **Code quality**                | TypeScript strict; zod for every request, AI answer and stored record; one shape per feature (schemas → prompts → service → thin route → hook → components); ESLint size and complexity limits as errors with zero warnings allowed; agents defined once                                                                                                                                     | `eslint.config.mjs`, `lib/features/*`, `lib/agents/team.ts`, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)             |
 | **Security**                    | `withApi` on every POST route (rate limit, body cap, validation, safe errors); prompt-injection fencing; CSP and security headers; signed Telegram chat handles; outbound allow-list and `isSafeHttpsUrl`; owner-only Firestore rules; 0 npm audit findings                                                                                                                                  | `lib/api.ts`, `lib/ai-helpers.ts`, `next.config.ts`, `lib/telegram.ts`, `firestore.rules`, [`SECURITY.md`](SECURITY.md) |
 | **Efficiency**                  | Model fallback chain with a shared circuit breaker; 30 s timeouts; compact profile briefs; pre-fetched chat context; parallel agent-cycle steps; one reused Gemini client; Firebase loaded only on sign-in; deterministic scoring with no model call                                                                                                                                         | `lib/ai-helpers.ts`, `lib/gemini/`, `lib/agents/context.ts`, `lib/features/agent/cycle.ts`                              |
-| **Testing**                     | 574 Vitest tests in 84 files (unit, route-handler, contract, component, axe-core and colour-contrast) plus 34 Playwright browser tests with axe on desktop and a phone; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 92%)                                                                                                      | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
+| **Testing**                     | 579 Vitest tests in 85 files (unit, route-handler, contract, component, axe-core and colour-contrast) plus 34 Playwright browser tests with axe on desktop and a phone; Gemini, GitHub, Telegram and Firebase mocked; CI fails if `lib/` coverage drops below 90% (currently about 92%)                                                                                                      | `tests/`, `vitest.config.mts`, `.github/workflows/ci.yml`                                                               |
 | **Accessibility**               | WCAG 2.1 AA target, checked with axe in jsdom and in a real browser on desktop and a phone, colour contrast included (not an independent audit): skip link, landmarks, one `h1` and ordered headings, labelled controls, focus moved to each new step, live regions, labelled progress bars, reduced motion, three languages with voice input and read-aloud; axe-core on every chapter page | `tests/e2e/accessibility.spec.ts`, `tests/a11y.test.tsx`, `tests/contrast.test.ts`                                      |
 | **Problem statement alignment** | All eight areas covered (coverage table below, every bullet in docs/PROBLEM-STATEMENT.md); every chapter names its area; the "ultimate challenge" (a lost Class 10 student) is the landing story, a demo persona and a one-tap question                                                                                                                                                      | `lib/career-areas.ts`, `lib/journey.ts`, [coverage table](#problem-statement-coverage)                                  |
 
@@ -114,7 +114,7 @@ Gemini writes the words around them and its output is validated before anything 
 | TypeScript                                  | `strict`, plus `noUnusedLocals`, `noUnusedParameters`, `noImplicitOverride`, `noFallthroughCasesInSwitch`           |
 | Escape hatches                              | 0 `any`, 0 `@ts-ignore`, 0 `eslint-disable` in app code                                                             |
 | Formatting                                  | Prettier, checked in CI; `.editorconfig` for editors                                                                |
-| Tests                                       | 574 Vitest tests in 84 files and 34 Playwright browser tests; `lib/` coverage about 92% (CI gate 90%, branches 80%) |
+| Tests                                       | 579 Vitest tests in 85 files and 34 Playwright browser tests; `lib/` coverage about 92% (CI gate 90%, branches 80%) |
 | Dependencies                                | `npm audit`: 0 vulnerabilities                                                                                      |
 
 ## Requirements traceability
@@ -315,7 +315,7 @@ flowchart LR
 ## Testing
 
 ```bash
-npm test                # Vitest: 574 tests across 84 files
+npm test                # Vitest: 579 tests across 85 files
 npm run test:coverage   # the same, failing if lib/ drops below 90% coverage (80% branches)
 npm run test:e2e        # Playwright: 34 browser tests with axe, desktop and phone (after npm run build)
 npm run check           # lint + format check + typecheck + tests with coverage + build

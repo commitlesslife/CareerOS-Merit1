@@ -4,6 +4,7 @@ import { useId } from "react";
 import { LoaderCircle, Send } from "lucide-react";
 import { VoiceInput } from "@/components/VoiceInput";
 import { Button } from "@/components/ui";
+import { toTextRuns } from "@/lib/client/emphasis";
 import type { SpeechLang } from "@/lib/language";
 import type { ChatMessage } from "./useAgentChat";
 
@@ -45,7 +46,9 @@ function MessageBubble({ message }: { message: ChatMessage }) {
       className={`max-w-[90%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-sm ${bubble.className}`}
     >
       <span className="sr-only">{bubble.speaker}</span>
-      {message.text}
+      {toTextRuns(message.text).map((run, i) =>
+        run.bold ? <strong key={i}>{run.text}</strong> : <span key={i}>{run.text}</span>
+      )}
     </div>
   );
 }
