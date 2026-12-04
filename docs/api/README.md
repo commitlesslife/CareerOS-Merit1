@@ -22,21 +22,22 @@ the document cannot describe a field the code does not accept.
 
 ## Routes
 
-| Method | Route                  | Purpose                                              | Agent        |
-| ------ | ---------------------- | ---------------------------------------------------- | ------------ |
-| GET    | `/api/health`          | Liveness check                                       |              |
-| GET    | `/api/firebase-config` | Public Firebase web config, or `enabled: false`      |              |
-| POST   | `/api/test-drive`      | Start, continue or evaluate a Career Test Drive      | Explorer     |
-| POST   | `/api/resume-import`   | Read a resume into onboarding answers                | Explorer     |
-| POST   | `/api/futures`         | Compare two or three paths as parallel futures       | Planner      |
-| POST   | `/api/roadmap`         | Generate a roadmap or propose a reroute              | Planner      |
-| POST   | `/api/today-plan`      | Turn today's free time into a plan                   | Planner      |
-| POST   | `/api/gap`             | Hireability report and four-week sprint              | Planner      |
-| POST   | `/api/proof`           | List repos, audit one, grade a viva answer           | Verifier     |
-| POST   | `/api/identity`        | Resume, LinkedIn copy and pitch                      | Advocate     |
-| POST   | `/api/parent-brief`    | Parent brief in English, Hindi or Telugu             | Advocate     |
-| POST   | `/api/telegram`        | Config, chat linking, test alert, deadline reminder  | Advocate     |
-| POST   | `/api/tts`             | Text-to-speech for one sentence                      | Advocate     |
-| POST   | `/api/interview`       | Mock-interview questions or answer feedback          | Coach        |
-| POST   | `/api/agent`           | Career Agent chat with tools and recent conversation | Career Agent |
-| POST   | `/api/agent/cycle`     | Weekly multi-agent cycle; returns proposals only     | Career Agent |
+| Method | Route                   | Purpose                                                           | Agent        |
+| ------ | ----------------------- | ----------------------------------------------------------------- | ------------ |
+| GET    | `/api/health`           | Liveness check                                                    |              |
+| GET    | `/api/firebase-config`  | Public Firebase web config, or `enabled: false`                   |              |
+| POST   | `/api/test-drive`       | Start, continue or evaluate a Career Test Drive                   | Explorer     |
+| POST   | `/api/resume-import`    | Read a resume into onboarding answers                             | Explorer     |
+| POST   | `/api/futures`          | Compare two or three paths as parallel futures                    | Planner      |
+| POST   | `/api/roadmap`          | Generate a roadmap or propose a reroute                           | Planner      |
+| POST   | `/api/today-plan`       | Turn today's free time into a plan                                | Planner      |
+| POST   | `/api/gap`              | Hireability report and four-week sprint                           | Planner      |
+| POST   | `/api/proof`            | List repos, audit one, grade a viva answer                        | Verifier     |
+| POST   | `/api/identity`         | Resume, LinkedIn copy and pitch                                   | Advocate     |
+| POST   | `/api/parent-brief`     | Parent brief in English, Hindi or Telugu                          | Advocate     |
+| POST   | `/api/telegram`         | Config, chat linking, test alert, deadline reminder               | Advocate     |
+| POST   | `/api/telegram/webhook` | Messages to the Assistant bot, from Telegram only (secret header) | Career Agent |
+| POST   | `/api/tts`              | Text-to-speech for one sentence                                   | Advocate     |
+| POST   | `/api/interview`        | Mock-interview questions or answer feedback                       | Coach        |
+| POST   | `/api/agent`            | Career Agent chat with tools and recent conversation              | Career Agent |
+| POST   | `/api/agent/cycle`      | Weekly multi-agent cycle; returns proposals only                  | Career Agent |

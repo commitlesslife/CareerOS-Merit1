@@ -1,4 +1,10 @@
-const SECRET_ENV_KEYS = ["GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "GITHUB_TOKEN"] as const;
+const SECRET_ENV_KEYS = [
+  "GEMINI_API_KEY",
+  "TELEGRAM_BOT_TOKEN",
+  "TELEGRAM_ASSISTANT_BOT_TOKEN",
+  "TELEGRAM_WEBHOOK_SECRET",
+  "GITHUB_TOKEN",
+] as const;
 
 export function sanitizeForLog(input: unknown): string {
   let text: string;

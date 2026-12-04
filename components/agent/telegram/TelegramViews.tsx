@@ -1,6 +1,6 @@
 "use client";
 
-import { BellRing, Send } from "lucide-react";
+import { BellRing, MessageCircle, Send } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Alert, Badge, Button } from "@/components/ui";
 
@@ -150,5 +150,27 @@ export function TelegramLinkFlow({
       )}
       <Feedback notice={notice} error={error} tone="text-amber-200" />
     </div>
+  );
+}
+
+/** A link to the two-way CareerOS Assistant bot, for quick questions from a phone. */
+export function AssistantInvite({ username }: { username: string }) {
+  return (
+    <p className="flex items-start gap-2 text-sm text-ink-300">
+      <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" aria-hidden="true" />
+      <span>
+        Quick question on the go?{" "}
+        <a
+          href={`https://t.me/${username}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-brand-300 underline hover:text-brand-200"
+        >
+          Chat with @{username}
+          <span className="sr-only"> (opens in new tab)</span>
+        </a>{" "}
+        on Telegram: try /hackathons, or ask anything.
+      </span>
+    </p>
   );
 }

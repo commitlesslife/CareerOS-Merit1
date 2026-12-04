@@ -104,15 +104,15 @@ Each bullet under these areas is mapped one by one in
 
 **8. Your personal AI career agent: make everything connected**
 
-| Asked for                                                            | In CareerOS                                                                                                            |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Understand evolving goals                                            | One living profile that every agent reads and updates; the agent can update goals on request                           |
-| Proactively recommend learning and opportunities                     | Weekly cycle: Scout matches, Planner writes the week; courses picked from skill gaps                                   |
-| Automate discovery and notifications                                 | Agent cycle and Telegram digests and reminders. The cycle runs when the student starts it; a scheduler is future scope |
-| Weekly career action plans                                           | Planner's weekly plan with tasks the student ticks off                                                                 |
-| Track progress across learning, projects, competitions, applications | Base Camp, readiness score, activity feed across every chapter, tracker                                                |
-| AI agents and automation connecting the journey                      | Explorer, Planner, Scout, Advocate and Verifier, coordinated with Gemini function calling                              |
-| Keep users in control of decisions and applications                  | Every consequential action is a pending approval; demos never overwrite the student's work                             |
+| Asked for                                                            | In CareerOS                                                                                                                                                                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Understand evolving goals                                            | One living profile that every agent reads and updates; the agent can update goals on request                                                                                                           |
+| Proactively recommend learning and opportunities                     | Weekly cycle: Scout matches, Planner writes the week; courses picked from skill gaps                                                                                                                   |
+| Automate discovery and notifications                                 | Agent cycle and Telegram digests and reminders; a two-way Assistant bot answers `/hackathons` and career questions in Telegram. The cycle runs when the student starts it; a scheduler is future scope |
+| Weekly career action plans                                           | Planner's weekly plan with tasks the student ticks off                                                                                                                                                 |
+| Track progress across learning, projects, competitions, applications | Base Camp, readiness score, activity feed across every chapter, tracker                                                                                                                                |
+| AI agents and automation connecting the journey                      | Explorer, Planner, Scout, Advocate and Verifier, coordinated with Gemini function calling                                                                                                              |
+| Keep users in control of decisions and applications                  | Every consequential action is a pending approval; demos never overwrite the student's work                                                                                                             |
 
 ## The expected deliverables
 

@@ -6,13 +6,19 @@ import { TelegramConnect } from "@/components/agent/TelegramConnect";
 type Body = { action: string; code?: string };
 
 /** Fake /api/telegram: configured bot; the /start message arrives after `linkAfter` link checks. */
-function stubTelegramApi(linkAfter: number) {
+function stubTelegramApi(linkAfter: number, assistantUsername: string | null = null) {
   let linkChecks = 0;
   const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
     const body = JSON.parse(String(init.body)) as Body;
     const json =
       body.action === "config"
-        ? { ok: true, kind: "config", enabled: true, botUsername: "careeros_test_bot" }
+        ? {
+            ok: true,
+            kind: "config",
+            enabled: true,
+            botUsername: "careeros_test_bot",
+            assistantUsername,
+          }
         : { ok: true, kind: "link", chatId: ++linkChecks >= linkAfter ? "424242" : null };
     return new Response(JSON.stringify(json), { status: 200 });
   });
@@ -80,5 +86,19 @@ describe("TelegramConnect", () => {
     });
     // 1 config call + at most 45 link checks.
     expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(46);
+  });
+
+  it("links to the Assistant bot for questions when it is set up, and not otherwise", async () => {
+    stubTelegramApi(Infinity, "careeros_assistant_bot");
+    const { unmount } = render(<TelegramConnect chatId="" onLinked={vi.fn()} onUnlink={vi.fn()} />);
+    await flush();
+    const link = screen.getByRole("link", { name: /Chat with @careeros_assistant_bot/ });
+    expect(link.getAttribute("href")).toBe("https://t.me/careeros_assistant_bot");
+    unmount();
+
+    stubTelegramApi(Infinity);
+    render(<TelegramConnect chatId="" onLinked={vi.fn()} onUnlink={vi.fn()} />);
+    await flush();
+    expect(screen.queryByRole("link", { name: /Chat with @/ })).toBeNull();
   });
 });

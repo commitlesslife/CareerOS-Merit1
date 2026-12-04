@@ -91,3 +91,15 @@ export const telegramRateLimiter = createRateLimiter({
   windowMs: 60_000,
   maxRequests: 40,
 });
+
+/** Webhook calls all come from Telegram's servers, so the per-address budget is generous. */
+export const assistantWebhookRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 300,
+});
+
+/** Each Telegram chat may ask the Assistant a few AI questions a minute. */
+export const assistantChatRateLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 6,
+});

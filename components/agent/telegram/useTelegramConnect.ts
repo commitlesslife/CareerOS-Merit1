@@ -10,7 +10,11 @@ import {
 } from "@/lib/features/agent/telegram-schemas";
 import { startLinkPolling } from "./linkPolling";
 
-export type TelegramConfig = { enabled: boolean; botUsername: string | null } | null;
+export type TelegramConfig = {
+  enabled: boolean;
+  botUsername: string | null;
+  assistantUsername: string | null;
+} | null;
 
 const NOT_FOUND_NOTICE =
   "We couldn't find your /start message yet. Tap Start in Telegram, then try again.";
@@ -22,10 +26,12 @@ function useTelegramConfig(): TelegramConfig {
     const controller = new AbortController();
     postJson<TelegramResponse>("/api/telegram", { action: "config" }, controller.signal)
       .then((res) => {
-        if (res.kind === "config")
-          setConfig({ enabled: res.enabled, botUsername: res.botUsername });
+        if (res.kind === "config") {
+          const { enabled, botUsername, assistantUsername } = res;
+          setConfig({ enabled, botUsername, assistantUsername });
+        }
       })
-      .catch(() => setConfig({ enabled: false, botUsername: null }));
+      .catch(() => setConfig({ enabled: false, botUsername: null, assistantUsername: null }));
     return () => controller.abort();
   }, []);
   return config;
@@ -77,3 +83,5 @@ export function useTelegramConnect(chatId: string, onLinked: (chatId: string) =>
 
   return { config, code, notice, api, startLink, checkLink, sendTest };
 }
+
+export type TelegramConnection = ReturnType<typeof useTelegramConnect>;

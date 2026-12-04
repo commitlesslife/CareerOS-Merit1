@@ -32,7 +32,13 @@ export const TelegramRequestSchema = z.discriminatedUnion("action", [
 export type TelegramRequest = z.infer<typeof TelegramRequestSchema>;
 
 export type TelegramResponse =
-  | { ok: true; kind: "config"; enabled: boolean; botUsername: string | null }
+  | {
+      ok: true;
+      kind: "config";
+      enabled: boolean;
+      botUsername: string | null;
+      assistantUsername: string | null;
+    }
   | { ok: true; kind: "link"; chatId: string | null }
   | { ok: true; kind: "test"; sent: boolean }
   | { ok: true; kind: "remind"; sent: boolean };

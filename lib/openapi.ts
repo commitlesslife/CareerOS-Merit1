@@ -2,6 +2,7 @@ import { z, type ZodType } from "zod";
 import { AgentChatRequestSchema } from "@/lib/agents/chat-schemas";
 import { AgentCycleRequestSchema } from "@/lib/features/agent/cycle-schemas";
 import { TelegramRequestSchema } from "@/lib/features/agent/telegram-schemas";
+import { TelegramUpdateSchema } from "@/lib/features/assistant/schemas";
 import { TodayPlanRequestSchema } from "@/lib/features/base-camp/schemas";
 import { FuturesRequestSchema } from "@/lib/features/futures/schemas";
 import { GapRequestSchema } from "@/lib/features/gap/schemas";
@@ -25,6 +26,8 @@ interface PostRoute {
   /** The agent that owns the route, used as the OpenAPI tag. */
   agent: string;
   schema: ZodType;
+  /** Set for the Telegram webhook, which also refuses calls without Telegram's secret header. */
+  secretHeader?: string;
 }
 
 const route = (path: string, agent: string, summary: string, schema: ZodType): PostRoute => ({
@@ -113,6 +116,15 @@ export const POST_ROUTES: readonly PostRoute[] = [
     "Telegram config, chat linking, test alert or deadline reminder",
     TelegramRequestSchema
   ),
+  {
+    ...route(
+      "/api/telegram/webhook",
+      "Orchestrator",
+      "Telegram delivers messages to the CareerOS Assistant bot (catalog commands and questions)",
+      TelegramUpdateSchema
+    ),
+    secretHeader: "X-Telegram-Bot-Api-Secret-Token",
+  },
   route(
     "/api/tts",
     "Advocate",
@@ -140,16 +152,31 @@ function requestSchema(schema: ZodType) {
   return z.toJSONSchema(schema, { io: "input", unrepresentable: "any" });
 }
 
+/** The secret header a route requires, and the 401 it returns without it. */
+function secretHeaderParts(header: string | undefined) {
+  if (!header) return { parameters: undefined, unauthorized: {} };
+  return {
+    parameters: [{ name: header, in: "header", required: true, schema: { type: "string" } }],
+    unauthorized: { "401": errorResponse("Missing or wrong secret header") },
+  };
+}
+
 function postOperation(r: PostRoute) {
+  const secret = secretHeaderParts(r.secretHeader);
   return {
     post: {
       summary: r.summary,
       tags: [r.agent],
+      ...(secret.parameters ? { parameters: secret.parameters } : {}),
       requestBody: {
         required: true,
         content: { "application/json": { schema: requestSchema(r.schema) } },
       },
-      responses: { "200": { description: "Success: a JSON body with ok: true" }, ...POST_ERRORS },
+      responses: {
+        "200": { description: "Success: a JSON body with ok: true" },
+        ...secret.unauthorized,
+        ...POST_ERRORS,
+      },
     },
   };
 }
