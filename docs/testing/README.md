@@ -1,6 +1,6 @@
 # How CareerOS is tested
 
-Two suites, both run in CI on every push: **Vitest** for logic, routes and components (543
+Two suites, both run in CI on every push: **Vitest** for logic, routes and components (547
 tests), and **Playwright** for the real app in a browser (34 tests on desktop and a phone).
 
 ## Commands

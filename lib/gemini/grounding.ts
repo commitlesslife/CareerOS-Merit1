@@ -42,14 +42,13 @@ export async function generateGrounded(
   prompt: string,
   opts: Omit<GenerateOptions, "useSearchGrounding"> = {}
 ): Promise<GroundedResult> {
-  const ai = getGeminiClient();
   const systemInstruction = buildSystemInstruction(opts.systemInstruction);
 
   return runWithModelFallback({
     health: groundedModelHealth,
     models: getModelChain(),
     call: async (model) => {
-      const response = await ai.models.generateContent({
+      const response = await getGeminiClient().models.generateContent({
         model,
         contents: prompt,
         config: {

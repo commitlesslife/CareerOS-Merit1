@@ -56,24 +56,40 @@ export function preferModel(chain: string[], preferred?: string): string[] {
   return preferred ? [preferred, ...chain.filter((m) => m !== preferred)] : chain;
 }
 
-/** Reads the API key lazily so builds and tests never need it. */
-export function getGeminiApiKey(): string {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is not set in environment variables.");
-  }
-  return apiKey;
+/**
+ * Every configured key. GEMINI_API_KEY may list several, comma-separated, to spread load;
+ * quotas are per Google Cloud project, so each key should come from its own project.
+ */
+export function getGeminiApiKeys(): string[] {
+  return parseModelList(process.env.GEMINI_API_KEY ?? "");
 }
 
-let cachedClient: { apiKey: string; client: GoogleGenAI } | null = null;
+let keyTurn = 0;
+
+/**
+ * Reads the key lazily so builds and tests never need it. With several keys, each call takes
+ * the next one in turn, so a retry or model fallback after a quota error uses a different key.
+ */
+export function getGeminiApiKey(): string {
+  const keys = getGeminiApiKeys();
+  if (keys.length === 0) {
+    throw new Error("GEMINI_API_KEY is not set in environment variables.");
+  }
+  keyTurn = (keyTurn + 1) % keys.length;
+  return keys[keyTurn];
+}
+
+const clients = new Map<string, GoogleGenAI>();
 
 /** One shared client per API key, so requests reuse its connection setup. */
 export function getGeminiClient(): GoogleGenAI {
   const apiKey = getGeminiApiKey();
-  if (cachedClient?.apiKey !== apiKey) {
-    cachedClient = { apiKey, client: new GoogleGenAI({ apiKey }) };
+  let client = clients.get(apiKey);
+  if (!client) {
+    client = new GoogleGenAI({ apiKey });
+    clients.set(apiKey, client);
   }
-  return cachedClient.client;
+  return client;
 }
 
 /** Appends the untrusted-data rule to every system prompt so it can never be forgotten. */

@@ -5,7 +5,6 @@ import {
   type FunctionCall,
   type FunctionDeclaration,
   type GenerateContentResponse,
-  type GoogleGenAI,
   type Part,
 } from "@google/genai";
 import { runWithModelFallback } from "@/lib/ai-helpers";
@@ -35,7 +34,6 @@ export interface FunctionCallingLoopOptions {
 
 /** Everything one model turn needs; `contents` grows as the conversation proceeds. */
 interface TurnContext {
-  ai: GoogleGenAI;
   models: string[];
   systemInstruction: string;
   declarations: FunctionDeclaration[];
@@ -56,12 +54,13 @@ function indexTools(tools: FunctionCallHandler[]): {
 
 /** Asks the model for its next turn (text or tool calls), with model failover. */
 function requestTurn(turn: TurnContext): Promise<GenerateContentResponse> {
-  const { ai, contents, systemInstruction, declarations } = turn;
+  const { contents, systemInstruction, declarations } = turn;
   return runWithModelFallback({
     health: modelHealth,
     models: turn.models,
+    // A client per attempt, so a retry after a quota error moves on to the next key.
     call: (model) =>
-      ai.models.generateContent({
+      getGeminiClient().models.generateContent({
         model,
         contents,
         config: {
@@ -108,7 +107,6 @@ export async function runFunctionCallingLoop(
 ): Promise<{ text: string; stepsUsed: number }> {
   const { toolMap, declarations } = indexTools(opts.tools);
   const turn: TurnContext = {
-    ai: getGeminiClient(),
     models: preferModel(getModelChain(), opts.model),
     systemInstruction: buildSystemInstruction(opts.systemInstruction),
     declarations,

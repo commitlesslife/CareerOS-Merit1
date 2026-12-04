@@ -25,4 +25,17 @@ describe("sanitizeForLog", () => {
       else process.env.TELEGRAM_BOT_TOKEN = prevTg;
     }
   });
+
+  it("redacts each key when several are configured", () => {
+    const prev = process.env.GEMINI_API_KEY;
+    process.env.GEMINI_API_KEY = "first-secret-value,second-secret-value";
+    try {
+      const out = sanitizeForLog("tried first-secret-value then second-secret-value");
+      expect(out).not.toContain("first-secret-value");
+      expect(out).not.toContain("second-secret-value");
+    } finally {
+      if (prev === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prev;
+    }
+  });
 });

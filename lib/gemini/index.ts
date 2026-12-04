@@ -44,13 +44,13 @@ export async function generateJSON<T>(
   zodSchema: ZodType<T>,
   opts: GenerateOptions = {}
 ): Promise<T> {
-  const ai = getGeminiClient();
   const models = preferModel(getModelChain(), opts.model);
   const jsonSchema = z.toJSONSchema(zodSchema) as Record<string, unknown>;
   const systemInstruction = buildSystemInstruction(opts.systemInstruction);
 
+  // A client per attempt, so a retry after a quota error moves on to the next key.
   const callModelOnce = async (model: string, attemptPrompt: string): Promise<string> => {
-    const response = await ai.models.generateContent({
+    const response = await getGeminiClient().models.generateContent({
       model,
       contents: promptContents(attemptPrompt, opts.attachments),
       config: {

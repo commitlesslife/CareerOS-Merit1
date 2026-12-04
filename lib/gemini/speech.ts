@@ -71,10 +71,9 @@ async function requestSpeech(req: SpeechRequest): Promise<GeneratedSpeech> {
  * no voice for the language (common for Telugu and Hindi on desktop).
  */
 export async function generateSpeech(text: string, languageCode: string): Promise<GeneratedSpeech> {
-  const apiKey = getGeminiApiKey();
   return runWithModelFallback({
     health: speechModelHealth,
     models: getSpeechModelChain(),
-    call: (model) => requestSpeech({ model, apiKey, text, languageCode }),
+    call: (model) => requestSpeech({ model, apiKey: getGeminiApiKey(), text, languageCode }),
   });
 }

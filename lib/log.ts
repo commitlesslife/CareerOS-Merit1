@@ -15,9 +15,9 @@ export function sanitizeForLog(input: unknown): string {
   }
 
   for (const key of SECRET_ENV_KEYS) {
-    const val = process.env[key];
-    if (val && val.length >= 6) {
-      text = text.split(val).join(`[REDACTED:${key}]`);
+    // A value may list several secrets, comma-separated (e.g. more than one Gemini key).
+    for (const val of (process.env[key] ?? "").split(",")) {
+      if (val.trim().length >= 6) text = text.split(val.trim()).join(`[REDACTED:${key}]`);
     }
   }
 
